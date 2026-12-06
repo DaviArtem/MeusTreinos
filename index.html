@@ -102,6 +102,11 @@ svg{width:100%;height:auto;display:block}.gl{stroke:var(--line)}.gt{fill:var(--m
 .tabs{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:none}.tab{flex:1 0 72px}
 #dvsel{flex:1;min-width:0;height:40px;border:0;border-radius:12px;background:var(--card);color:var(--ink);font:600 15px Barlow,sans-serif;padding:0 10px}
 #dv,#ds{width:min(94vw,460px);max-height:90vh;overflow:auto}
+.set{grid-template-columns:34px 1fr 14px 1fr 62px}.f.r input{font-size:20px;padding:0 26px 0 4px}
+.rir{width:100%;height:52px;border:2px solid transparent;border-radius:12px;background:var(--field);color:var(--mut);font:700 18px "Barlow Condensed",sans-serif;text-align:center;text-align-last:center;-webkit-appearance:none;appearance:none;padding:0 2px}
+.rir:focus{outline:none;border-color:var(--acc)}.rir.bad{border-color:var(--bad)}.rir option{background:var(--card);color:var(--ink)}
+.rir[data-v="0"]{background:#e11d48;color:#fff}.rir[data-v="1"]{background:#f97316;color:#fff}.rir[data-v="2"]{background:#eab308;color:#1a1a1a}
+.rir[data-v="3"]{background:#84cc16;color:#1a1a1a}.rir[data-v="4"]{background:#10b981;color:#fff}.rir[data-v="5"]{background:#0ea5e9;color:#fff}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
 </head>
@@ -168,11 +173,11 @@ function tabs(){ $('#tabs').innerHTML=WK().map(w=>`<button class="tab" role="tab
 function render(){
   document.body.dataset.t=T; document.body.style.setProperty('--acc',T==='_p'?'#8b5cf6':COLS[Math.max(0,WK().findIndex(w=>w.k===T))%COLS.length]); tabs(); renderDivBar(); if(T==='_p')return painel(); const d=dr(); let h='';
   if(!J('cfg',{}).url) h+='<div class="banner">Falta ligar a planilha. Toque em <b>Config</b> e cole o link do Apps Script. Enquanto isso, o que você digitar fica salvo no celular.</div>';
-  h+='<p class="hint">Números em cinza = última vez que você fez aquela série.</p>';
+  h+='<p class="hint">Números em cinza = última vez que você fez aquela série. RIR = repetições que sobraram: 0 = falha, 5 = muito folgado.</p>';
   cur().ex.forEach(([ex,n,meta,nota],i)=>{
-    h+=`<section class="card" data-i="${i}"><div class="ch"><h2>${ex}</h2><span class="meta">meta ${meta}</span><button class="rep" data-rep="${i}">Repetir última</button></div>${nota?`<div class="note">${nota}</div>`:''}`;
-    for(let s=1;s<=n;s++){const l=last[ex+'|'+s]||{},v=d[ex+'|'+s]||['',''];
-      h+=`<div class="set ${v[1]!==''?'done':''}"><div class="n">${s}</div><div class="f"><input inputmode="decimal" data-k="${ex}|${s}" data-j="0" value="${v[0]}" placeholder="${l.peso??''}" aria-label="Peso série ${s}"><i>kg</i></div><span class="x">×</span><div class="f"><input inputmode="numeric" data-k="${ex}|${s}" data-j="1" value="${v[1]}" placeholder="${l.reps??''}" aria-label="Repetições série ${s}"><i>reps</i></div></div>`}
+    h+=`<section class="card" data-i="${i}"><div class="ch"><h2>${ex}</h2><span class="meta">${meta} reps</span><button class="rep" data-rep="${i}">Repetir última</button></div>${nota?`<div class="note">${nota}</div>`:''}`;
+    for(let s=1;s<=n;s++){const l=last[ex+'|'+s]||{},v=d[ex+'|'+s]||['','',''];
+      h+=`<div class="set ${v[1]!==''?'done':''}"><div class="n">${s}</div><div class="f"><input inputmode="decimal" data-k="${ex}|${s}" data-j="0" value="${v[0]}" placeholder="${l.peso??''}" aria-label="Peso série ${s}"><i>kg</i></div><span class="x">×</span><div class="f"><input inputmode="numeric" data-k="${ex}|${s}" data-j="1" value="${v[1]}" placeholder="${l.reps??''}" aria-label="Repetições série ${s}"><i>reps</i></div><div class="f r"><select class="rir" data-k="${ex}|${s}" data-j="2" data-v="${v[2]??''}" aria-label="RIR série ${s}"><option value="">RIR</option>${[0,1,2,3,4,5].map(x=>`<option value="${x}"${String(v[2]??'')===String(x)?' selected':''}>${x}</option>`).join('')}</select></div></div>`}
     h+=`<input class="obs" data-o="${ex}" value="${(d['o:'+ex]||'').replace(/"/g,'&quot;')}" placeholder="Observação (opcional)"></section>`});
   h+='<button class="edit" id="edit">Editar este treino</button>';
   $('#main').innerHTML=h; count();
@@ -182,12 +187,12 @@ function pend(){const p=J('pend',[]),b=$('#pend');b.hidden=!p.length;b.textConte
 
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;T=b.dataset.k;localStorage.setItem('t',T);render();scrollTo(0,0)});
 $('#main').addEventListener('input',e=>{const t=e.target,d=dr();
-  if(t.dataset.k){const v=d[t.dataset.k]||['',''];v[t.dataset.j]=t.value;d[t.dataset.k]=v;t.classList.remove('bad');t.closest('.set').classList.toggle('done',v[1]!=='')}
+  if(t.dataset.k){const v=d[t.dataset.k]||['',''];v[t.dataset.j]=t.value;d[t.dataset.k]=v;if(t.tagName==='SELECT')t.dataset.v=t.value;t.classList.remove('bad');t.closest('.set').classList.toggle('done',v[1]!=='')}
   else if(t.dataset.o){d['o:'+t.dataset.o]=t.value}
   S(dk(),d);count()});
 $('#main').addEventListener('click',e=>{const b=e.target.closest('[data-rep]');if(!b)return;
   const [ex,n]=cur().ex[b.dataset.rep],d=dr();let any=false;
-  for(let s=1;s<=n;s++){const l=last[ex+'|'+s];if(l){d[ex+'|'+s]=[String(l.peso),String(l.reps)];any=true}}
+  for(let s=1;s<=n;s++){const l=last[ex+'|'+s];if(l){d[ex+'|'+s]=[String(l.peso),String(l.reps),l.rir!==undefined&&l.rir!==''&&l.rir!==null?String(l.rir):''];any=true}}
   if(!any)return toast('Ainda não há registro anterior desse exercício.');
   S(dk(),d);render()});
 
@@ -203,10 +208,10 @@ $('#go').onclick=async()=>{
   const d=dr(),rows=[];let bad=null;
   cur().ex.forEach(([ex,q,meta])=>{let o=d['o:'+ex]||'';
     for(let s=1;s<=q;s++){const v=d[ex+'|'+s]||['',''];if(v[0]===''&&v[1]==='')continue;
-      if(v[0]===''||v[1]===''||isNaN(num(v[0]))||isNaN(num(v[1]))){bad=bad||{k:ex+'|'+s,j:v[0]===''||isNaN(num(v[0]))?0:1};continue}
-      rows.push({data:$('#data').value,treino:DV().id==='abc'?T:DV().id+'/'+T,exercicio:ex,serie:s,meta,peso:num(v[0]),reps:num(v[1]),obs:o});o=''}});
+      if(v[0]===''||v[1]===''||isNaN(num(v[0]))||isNaN(num(v[1]))||(v[2]!==undefined&&v[2]!==''&&(isNaN(num(v[2]))||num(v[2])<0))){bad=bad||{k:ex+'|'+s,j:v[0]===''||isNaN(num(v[0]))?0:(v[1]===''||isNaN(num(v[1])))?1:2};continue}
+      rows.push({data:$('#data').value,treino:DV().id==='abc'?T:DV().id+'/'+T,exercicio:ex,serie:s,meta,peso:num(v[0]),reps:num(v[1]),rir:(v[2]===undefined||v[2]==='')?'':num(v[2]),obs:o});o=''}});
   if(bad){const i=document.querySelector(`[data-k="${bad.k}"][data-j="${bad.j}"]`);i.classList.add('bad');i.scrollIntoView({block:'center'});i.focus();
-    return toast(bad.j?'Falta o número de repetições.':'Falta o peso. Se for só o corpo, digite 0.')}
+    return toast(bad.j===2?'RIR inválido: escolha de 0 a 5.':bad.j?'Falta o número de repetições.':'Falta o peso. Se for só o corpo, digite 0.')}
   if(!rows.length)return;
   busy=true;count();
   try{
@@ -274,7 +279,7 @@ function barSVG(v,lb,ref){
   const W=340,H=150,L=8,R=8,Tp=18,B=24,n=v.length,bw=(W-L-R)/n,m=Math.max(1,...v),h=H-Tp-B;
   let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfico semanal">`;
   if(ref&&ref<=m){const y=Tp+h-ref/m*h;s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" class="goal"/>`}
-  v.forEach((x,i)=>{const bh=x/m*h,cx=L+i*bw+bw/2;
+  v.forEach((x,i)=>{const cx=L+i*bw+bw/2;if(x==null){s+=`<text x="${cx}" y="${Tp+h-5}" class="gt" text-anchor="middle">–</text><text x="${cx}" y="${H-7}" class="gt" text-anchor="middle">${lb[i]}</text>`;return}const bh=x/m*h;
     s+=`<rect x="${cx-bw*.3}" y="${Tp+h-bh}" width="${bw*.6}" height="${x?Math.max(bh,2):0}" rx="4" class="${ref&&x>=ref?'bar2':'bar1'}"/><text x="${cx}" y="${Tp+h-bh-5}" class="gt" text-anchor="middle">${fx(x)}</text><text x="${cx}" y="${H-7}" class="gt" text-anchor="middle">${lb[i]}</text>`});
   return s+'</svg>'}
 async function painel(){
@@ -288,7 +293,7 @@ async function painel(){
 function drawPainel(){
   const m=$('#main'),top=AV?`<div class="banner">${AV}</div>`:'';
   const nd=x=>{if(typeof x==='number'&&x>20000)return iso(new Date(1899,11,30+Math.floor(x)));const t=String(x).trim();if(/^\d{4}-\d\d-\d\d/.test(t))return t.slice(0,10);const q=t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(q)return q[3]+'-'+q[2].padStart(2,'0')+'-'+q[1].padStart(2,'0');const g=t.match(/^[A-Za-z]{3} ([A-Za-z]{3}) (\d{1,2}) (\d{4})/),MS={Jan:1,Feb:2,Mar:3,Apr:4,May:5,Jun:6,Jul:7,Aug:8,Sep:9,Oct:10,Nov:11,Dec:12};return g&&MS[g[1]]?g[3]+'-'+String(MS[g[1]]).padStart(2,'0')+'-'+g[2].padStart(2,'0'):''};
-  const raw=J('hist',[]),all=raw.map(v=>({d:nd(v[0]),ex:v[2],p:+v[5]||0,r:+v[6],rr:v[6],t:String(v[1]||'')})).filter(o=>o.d&&o.ex&&o.rr!==''&&isFinite(o.r));
+  const raw=J('hist',[]),all=raw.map(v=>({d:nd(v[0]),ex:v[2],p:+v[5]||0,r:+v[6],rr:v[6],t:String(v[1]||''),rir:(v[8]===''||v[8]==null)?null:+v[8]})).filter(o=>o.d&&o.ex&&o.rr!==''&&isFinite(o.r));
   if(!all.length){m.innerHTML=top+(raw.length?`<p class="hint">O painel recebeu ${raw.length} linhas da planilha, mas nenhuma com data e repetições válidas. Primeira linha recebida: data "${esc(String(raw[0][0]))}", exercício "${esc(String(raw[0][2]))}", reps "${esc(String(raw[0][6]))}".</p>`:'<p class="hint">A planilha não devolveu nenhuma linha. Confira se os treinos estão na aba "Banco de Dados" e se a implantação do Apps Script está na versão mais nova. Se você ainda não registrou nenhum treino, registre o primeiro e o painel aparece aqui.</p>');return}
   const h0=hoje(),dias=s=>Math.round((pd(h0)-pd(s))/864e5),rows=PER?all.filter(r=>dias(r.d)<PER):all,pl=PER?PER+' dias':'tudo';
   const dates=[...new Set(all.map(r=>r.d))].sort(),ult=dias(dates[dates.length-1]);
@@ -307,23 +312,26 @@ function drawPainel(){
   const up=[],keep=[],seen=new Set(),stag=[];
   WK().forEach(w=>w.ex.forEach(([n,q,meta])=>{if(seen.has(n)||!lst[n])return;seen.add(n);
     const ds=Object.keys(lst[n]).sort(),ld=ds[ds.length-1],a=lst[n][ld],w=Math.max(...a.map(r=>r.p)),tp=topo(meta);
-    if(dias(ld)<=60&&w&&tp){const st=a.filter(r=>r.p===w);if(st.length>=2){const mn=Math.min(...st.map(r=>r.r));if(mn>=tp)up.push({n,w,to:w+stp(w),tp});else keep.push({n,w,mn,al:Math.min(tp,mn+1)})}}
+    if(dias(ld)<=60&&w&&tp){const st=a.filter(r=>r.p===w);if(st.length>=2){const mn=Math.min(...st.map(r=>r.r)),rs=st.filter(r=>r.rir!=null).map(r=>r.rir),ri=rs.length?rs.reduce((x,y)=>x+y,0)/rs.length:null;if(mn>=tp)up.push({n,w,to:w+stp(w),tp,ri});else keep.push({n,w,mn,al:Math.min(tp,mn+1),ri})}}
     const ed=Object.keys(ea[n]).sort();if(ed.length>=4){let b=-1,bd='';ed.forEach(d=>{if(ea[n][d].e>b+1e-9){b=ea[n][d].e;bd=d}});
       const ap=ed.filter(d=>d>bd).length;if(dias(bd)>=28&&ap>=3&&dias(ed[ed.length-1])<21)stag.push({n,w:Math.round(dias(bd)/7),ap})}}));
   const row=(n,sp,chip,cl)=>`<div class="evo"><b>${esc(n)}</b><span>${sp}</span><em class="chip ${cl}" style="font-style:normal">${chip}</em></div>`;
-  h+=`<section class="card"><h2 class="ph">Próxima vez</h2><p class="sub">Dupla progressão: primeiro as repetições, depois a carga, com base na última vez de cada exercício do seu plano.</p>${up.map(o=>row(o.n,`${fx(o.w)} kg · todas as séries com ${o.tp}+ reps`,'subir para '+fx(o.to)+' kg','up')).join('')}${keep.map(o=>row(o.n,`${fx(o.w)} kg · mínimo de ${o.mn} reps`,'meta: '+o.al+' reps','eq')).join('')}${up.length||keep.length?'':'<p class="sub">Aparece aqui quando houver treinos recentes com exercícios do seu plano (pelo menos 2 séries com a mesma carga).</p>'}${stag.length?`<p class="sub" style="margin-top:12px"><b>Sem recorde há 4 semanas ou mais</b> (vale revisar carga, descanso ou técnica):</p>${stag.map(o=>row(o.n,o.ap+' treinos desde o último recorde',o.w+' sem','dn')).join('')}`:''}</section>`;
+  h+=`<section class="card"><h2 class="ph">Próxima vez</h2><p class="sub">Dupla progressão: primeiro as repetições, depois a carga, com base na última vez de cada exercício do seu plano.</p>${up.map(o=>row(o.n,`${fx(o.w)} kg · todas as séries com ${o.tp}+ reps${o.ri!=null?' · RIR '+fx(o.ri):''}`,'subir para '+fx(o.to)+' kg','up')).join('')}${keep.map(o=>row(o.n,`${fx(o.w)} kg · mínimo de ${o.mn} reps${o.ri!=null?' · RIR '+fx(o.ri):''}`,'tente '+o.al+' reps','eq')).join('')}${up.length||keep.length?'':'<p class="sub">Aparece aqui quando houver treinos recentes com exercícios do seu plano (pelo menos 2 séries com a mesma carga).</p>'}${stag.length?`<p class="sub" style="margin-top:12px"><b>Sem recorde há 4 semanas ou mais</b> (vale revisar carga, descanso ou técnica):</p>${stag.map(o=>row(o.n,o.ap+' treinos desde o último recorde',o.w+' sem','dn')).join('')}`:''}</section>`;
   // barra fixa (histórico todo)
   const bd={};all.filter(r=>r.ex==='Barra fixa'&&r.p===0).forEach(r=>{bd[r.d]=Math.max(bd[r.d]||0,r.r)});
   const bk=Object.keys(bd).sort(),best=bk.length?Math.max(...bk.map(k=>bd[k])):0;
-  h+=`<section class="card"><h2 class="ph">Barra fixa: rumo às 20</h2>`;
-  if(bk.length)h+=`<p class="sub">Melhor série por treino, sem carga extra. Última sessão: ${bd[bk[bk.length-1]]}.</p><div class="big">${best} <small>de 20 repetições</small></div><div class="prog"><i style="width:${Math.min(100,best/20*100)}%"></i></div>${lineSVG(bk.map(k=>({l:br(k),y:bd[k]})),{goal:20,zero:true})}`;
+  h+=`<section class="card"><h2 class="ph">Barra fixa</h2>`;
+  if(bk.length)h+=`<p class="sub">Melhor série por treino, sem carga extra. Última sessão: ${bd[bk[bk.length-1]]}.</p><div class="big">${best} <small>repetições na melhor série</small></div>${lineSVG(bk.map(k=>({l:br(k),y:bd[k]})),{zero:true})}`;
   else h+='<p class="sub">Registre a barra fixa com peso 0 (só o corpo) para acompanhar a evolução aqui.</p>';
   h+='</section>';
   // semanas
   const x=pd(wkKey(h0));x.setDate(x.getDate()-49);const wk=[];for(let i=0;i<8;i++){wk.push(iso(x));x.setDate(x.getDate()+7)}
   const val=wk.map(k=>{const a=all.filter(r=>wkKey(r.d)===k);return VOL==='t'?new Set(a.map(r=>r.d)).size:VOL==='s'?a.length:Math.round(a.reduce((s,r)=>s+r.p*r.r,0)/100)/10});
-  const med=val.reduce((a,b)=>a+b,0)/8,sub={t:`Média de ${fx(med)} por semana. Verde: 3 ou mais.`,s:`Média de ${fx(med)} séries por semana.`,v:`Peso × repetições, em toneladas. Média de ${fx(med)} t por semana. Exercícios sem carga contam 0.`}[VOL];
-  h+=`<section class="card"><h2 class="ph">Semana a semana</h2><div class="chps" style="margin:6px 0">${[['t','Treinos'],['s','Séries'],['v','Volume']].map(([k,l])=>`<button class="chp" data-vol="${k}" aria-pressed="${VOL===k}">${l}</button>`).join('')}</div><p class="sub">Últimas 8 semanas (começam na segunda). ${sub}</p>${barSVG(val,wk.map(br),VOL==='t'?3:0)}</section>`;
+  const med=val.reduce((a,b)=>a+b,0)/8,sub={t:`Média de ${fx(med)} por semana.`,s:`Média de ${fx(med)} séries por semana.`,v:`Peso × repetições, em toneladas. Média de ${fx(med)} t por semana. Exercícios sem carga contam 0.`}[VOL];
+  h+=`<section class="card"><h2 class="ph">Semana a semana</h2><div class="chps" style="margin:6px 0">${[['t','Treinos'],['s','Séries'],['v','Volume']].map(([k,l])=>`<button class="chp" data-vol="${k}" aria-pressed="${VOL===k}">${l}</button>`).join('')}</div><p class="sub">Últimas 8 semanas (começam na segunda). ${sub}</p>${barSVG(val,wk.map(br),0)}</section>`;
+  const rv=wk.map(k=>{const a=all.filter(r=>wkKey(r.d)===k&&r.rir!=null);return a.length?Math.round(a.reduce((x,r)=>x+r.rir,0)/a.length*10)/10:null});
+  const ra=all.filter(r=>r.rir!=null&&dias(r.d)<28),f0=ra.filter(r=>r.rir===0).length;
+  h+=`<section class="card"><h2 class="ph">Esforço (RIR)</h2>${rv.some(v=>v!=null)?`<p class="sub">RIR médio por semana, só nas séries com RIR anotado. Quanto menor, mais perto da falha.${ra.length?` Nas últimas 4 semanas, ${f0} de ${ra.length} séries foram até a falha (RIR 0).`:''}</p>${barSVG(rv,wk.map(br),0)}`:'<p class="sub">Anote o RIR (repetições que sobraram) nas séries para acompanhar aqui o quanto você chega perto da falha.</p>'}</section>`;
   // grupos
   if(rows.length){const ds=[...new Set(rows.map(r=>r.d))].sort(),span=PER?PER/7:Math.max(1,(pd(ds[ds.length-1])-pd(ds[0]))/6048e5+1),gc={};
     rows.forEach(r=>{const g=grp(r.ex);gc[g]=(gc[g]||0)+1});
