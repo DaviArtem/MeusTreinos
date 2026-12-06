@@ -107,6 +107,28 @@ svg{width:100%;height:auto;display:block}.gl{stroke:var(--line)}.gt{fill:var(--m
 .rir:focus{outline:none;border-color:var(--acc)}.rir.bad{border-color:var(--bad)}.rir option{background:var(--card);color:var(--ink)}
 .rir[data-v="0"]{background:#e11d48;color:#fff}.rir[data-v="1"]{background:#f97316;color:#fff}.rir[data-v="2"]{background:#eab308;color:#1a1a1a}
 .rir[data-v="3"]{background:#84cc16;color:#1a1a1a}.rir[data-v="4"]{background:#10b981;color:#fff}.rir[data-v="5"]{background:#0ea5e9;color:#fff}
+html{-webkit-text-size-adjust:100%}
+header,main,.bar{padding-left:max(14px,env(safe-area-inset-left),calc((100vw - 1040px)/2));padding-right:max(14px,env(safe-area-inset-right),calc((100vw - 1040px)/2))}
+.set>*{min-width:0}dialog{max-height:88vh;overflow:auto}.chp{min-height:40px}
+button:focus-visible,select:focus-visible,input:focus-visible,[role=button]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(hover:hover){.tab:hover,.chp:hover,.ic:hover,.rep:hover{filter:brightness(.96)}}
+@media(max-width:400px){
+  .evo{flex-wrap:wrap;row-gap:2px}.evo b{flex-basis:100%}.evo span{flex:1;white-space:normal}
+}
+@media(max-width:360px){
+  header,main,.bar{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+  h1{font-size:22px}.ic{min-width:36px;padding:0 9px;font-size:13px}input[type=date]{width:118px;font-size:13px;padding:0 6px}
+  .set{grid-template-columns:30px 1fr 10px 1fr 54px;gap:6px}.n{width:30px;height:30px}
+  .f input{font-size:21px;padding:0 24px 0 2px}.f i{right:6px;font-size:11px}.rir{font-size:16px}
+  .tile b{font-size:26px}.tile span{font-size:11px}.tab{flex-basis:64px}
+}
+@media(max-height:480px){header{position:static}html{scroll-padding-top:0}}
+@media(min-width:760px){
+  main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;align-items:start}
+  main>.hint,main>.banner,main>.edit,main>.row,main>.tiles{grid-column:1/-1}
+  #dvsel{max-width:360px}
+}
+@media(min-width:1100px){main{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
 </head>
