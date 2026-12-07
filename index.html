@@ -129,6 +129,12 @@ button:focus-visible,select:focus-visible,input:focus-visible,[role=button]:focu
   #dvsel{max-width:360px}
 }
 @media(min-width:1100px){main{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.er select{width:100%;height:42px;border:2px solid transparent;border-radius:10px;background:var(--card);color:var(--ink);font:500 16px Barlow,sans-serif;padding:0 10px;margin-top:8px}
+.er select:focus{outline:none;border-color:var(--acc)}
+.gb{grid-template-columns:92px 1fr 44px}.gb span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gb[data-g]{cursor:pointer}.gb[data-g] span::after{content:" ▸";color:var(--mut);font-size:11px}.gb.op[data-g] span::after{content:" ▾"}
+.gs{grid-template-columns:116px 1fr 44px;margin:5px 0 5px 10px;font-size:13px}.gs i{opacity:.5;height:9px}
+.e2 select{margin-top:0}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
 </head>
@@ -151,7 +157,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,[role=button]:focu
 <dialog id="ed">
   <h2 id="edt" style="margin:0;font:700 22px 'Barlow Condensed',sans-serif">Editar treino</h2>
   <label for="edn">Nome do treino</label><input id="edn" placeholder="Ex.: Push" autocomplete="off">
-  <div id="edl"></div>
+  <button class="add" id="edg" style="margin:0 0 4px">Sugerir grupo e subgrupo</button><p style="margin:2px 0 0">Preenche só o que estiver vazio, com base no nome do exercício. Você pode ajustar depois. Em "automático", o painel já usa essa sugestão.</p><div id="edl"></div>
   <button class="add" id="eda">+ Adicionar exercício</button>
   <p>Se você renomear um exercício, a "última vez" dele recomeça do zero. Mudar só séries ou reps não afeta o histórico.</p>
   <div class="btns"><button id="edx">Cancelar</button><button class="ok" id="eds">Salvar treino</button></div>
@@ -200,7 +206,7 @@ function render(){
     h+=`<section class="card" data-i="${i}"><div class="ch"><h2>${ex}</h2><span class="meta">${meta} reps</span><button class="rep" data-rep="${i}">Repetir última</button></div>${nota?`<div class="note">${nota}</div>`:''}`;
     for(let s=1;s<=n;s++){const l=last[ex+'|'+s]||{},v=d[ex+'|'+s]||['','',''];
       h+=`<div class="set ${v[1]!==''?'done':''}"><div class="n">${s}</div><div class="f"><input inputmode="decimal" data-k="${ex}|${s}" data-j="0" value="${v[0]}" placeholder="${l.peso??''}" aria-label="Peso série ${s}"><i>kg</i></div><span class="x">×</span><div class="f"><input inputmode="numeric" data-k="${ex}|${s}" data-j="1" value="${v[1]}" placeholder="${l.reps??''}" aria-label="Repetições série ${s}"><i>reps</i></div><div class="f r"><select class="rir" data-k="${ex}|${s}" data-j="2" data-v="${v[2]??''}" aria-label="RIR série ${s}"><option value="">RIR</option>${[0,1,2,3,4,5].map(x=>`<option value="${x}"${String(v[2]??'')===String(x)?' selected':''}>${x}</option>`).join('')}</select></div></div>`}
-    h+=`<input class="obs" data-o="${ex}" value="${(d['o:'+ex]||'').replace(/"/g,'&quot;')}" placeholder="Observação (opcional)"></section>`});
+    h+=`<input class="obs" data-o="${ex}" value="${(d['o:'+ex]||'').replace(/"/g,'&quot;')}" placeholder="${esc(last['o|'+ex]?'Última: '+last['o|'+ex]:'Observação (opcional)')}"></section>`});
   h+='<button class="edit" id="edit">Editar este treino</button>';
   $('#main').innerHTML=h; count();
 }
@@ -256,33 +262,53 @@ const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(
 async function sendPlano(){const c=J('cfg',{});if(!c.url)return false;
   try{const r=await fetch(c.url,{method:'POST',body:JSON.stringify({senha:c.tok,plano:P})});const j=await r.json();if(!j.ok)throw new Error(j.erro||'x');localStorage.removeItem('planoPend');return true}
   catch(e){localStorage.setItem('planoPend','1');return false}}
-function edList(){$('#edl').innerHTML=E.ex.map((r,i)=>`<div class="er" data-i="${i}"><input class="en" value="${esc(r[0])}" placeholder="Nome do exercício" aria-label="Exercício"><div class="e2"><div><label>Séries</label><input class="ns" type="number" inputmode="numeric" min="1" max="10" value="${esc(r[1])}"></div><div><label>Repetições</label><input class="em" value="${esc(r[2])}" placeholder="8–12"></div></div><input class="eo" value="${esc(r[3]||'')}" placeholder="Nota (opcional)"><div class="eb"><button data-m="up" aria-label="Subir">↑</button><button data-m="dn" aria-label="Descer">↓</button><button data-m="rm">Remover</button></div></div>`).join('')}
+function edList(){$('#edl').innerHTML=E.ex.map((r,i)=>`<div class="er" data-i="${i}"><input class="en" value="${esc(r[0])}" placeholder="Nome do exercício" aria-label="Exercício"><div class="e2"><div><label>Séries</label><input class="ns" type="number" inputmode="numeric" min="1" max="10" value="${esc(r[1])}"></div><div><label>Repetições</label><input class="em" value="${esc(r[2])}" placeholder="8–12"></div></div><input class="eo" value="${esc(r[3]||'')}" placeholder="Nota (opcional)"><div class="e2"><select class="eg" aria-label="Grupo muscular">${GOPT(r[4])}</select><select class="es" aria-label="Subgrupo">${SOPT(r[4]||gg(r[0]),r[5])}</select></div><div class="eb"><button data-m="up" aria-label="Subir">↑</button><button data-m="dn" aria-label="Descer">↓</button><button data-m="rm">Remover</button></div></div>`).join('')}
 function openEd(){E=JSON.parse(JSON.stringify(cur()));$('#edr').hidden=!(DV().id==='abc'&&!!DEF[T]);$('#edt').textContent='Editar treino '+T;$('#edn').value=E.n;edList();$('#ed').showModal()}
 $('#main').addEventListener('click',e=>{if(e.target.id==='edit')openEd()});
 $('#edn').addEventListener('input',e=>{E.n=e.target.value});
 $('#edl').addEventListener('input',e=>{const t=e.target,r=t.closest('.er');if(!r)return;const x=E.ex[r.dataset.i];
-  if(t.classList.contains('en'))x[0]=t.value;else if(t.classList.contains('ns'))x[1]=t.value;else if(t.classList.contains('em'))x[2]=t.value;else x[3]=t.value});
+  if(t.classList.contains('en'))x[0]=t.value;else if(t.classList.contains('ns'))x[1]=t.value;else if(t.classList.contains('em'))x[2]=t.value;else if(t.classList.contains('eg')){if(t.value==='__novo'){const n=newGroup();if(n)x[4]=n}else x[4]=t.value;x[5]='';edList()}else if(t.classList.contains('es')){if(t.value==='__novo'){const n=newSub(x[4]||gg(x[0]));if(n)x[5]=n;edList()}else x[5]=t.value}else x[3]=t.value});
 $('#edl').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const i=+b.closest('.er').dataset.i,m=b.dataset.m,a=E.ex;
   if(m==='rm')a.splice(i,1);else if(m==='up'&&i>0)[a[i-1],a[i]]=[a[i],a[i-1]];else if(m==='dn'&&i<a.length-1)[a[i+1],a[i]]=[a[i],a[i+1]];edList()});
 $('#eda').onclick=()=>{E.ex.push(['',3,'8–12','']);edList();const l=$('#edl').lastElementChild;l.scrollIntoView({block:'center'});l.querySelector('.en').focus()};
 $('#edx').onclick=()=>$('#ed').close();
 $('#edr').onclick=()=>{if(confirm('Voltar este treino para a versão original?')){E=JSON.parse(JSON.stringify(DEF[T]));$('#edn').value=E.n;edList()}};
 $('#eds').onclick=async()=>{
-  const ex=E.ex.map(r=>[String(r[0]).trim(),Math.min(10,Math.max(1,parseInt(r[1])||3)),String(r[2]).trim()||'8–12',String(r[3]||'').trim()]).filter(r=>r[0]);
+  const ex=E.ex.map(r=>[String(r[0]).trim(),Math.min(10,Math.max(1,parseInt(r[1])||3)),String(r[2]).trim()||'8–12',String(r[3]||'').trim(),String(r[4]||''),String(r[5]||'')]).filter(r=>r[0]);
   if(!ex.length)return toast('Deixe pelo menos um exercício no treino.');
   const nomes=ex.map(r=>r[0].toLowerCase());if(new Set(nomes).size!==nomes.length)return toast('Dois exercícios com o mesmo nome neste treino.');
-  const w=cur();w.n=(E.n||'').trim()||('Treino '+T);w.ex=ex.map(r=>r[3]?r:r.slice(0,3));P.t=Date.now();S('plano',P);
+  const w=cur();w.n=(E.n||'').trim()||('Treino '+T);w.ex=ex.map(r=>r[5]||r[4]?r:r[3]?r.slice(0,4):r.slice(0,3));P.t=Date.now();S('plano',P);
   $('#ed').close();render();
   toast(await sendPlano()?'Treino salvo e guardado na planilha.':'Treino salvo neste celular. A cópia na planilha vai quando der.')};
 
-let PER=J('per',90),VOL='t',OPEN=null,AV='';
+let PER=J('per',90),VOL='t',OPEN=null,OPENG=null,AV='';
 const fx=n=>Number(n).toLocaleString('pt-BR',{maximumFractionDigits:1});
 const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const br=s=>s.slice(8,10)+'/'+s.slice(5,7);
 const wkKey=s=>{const x=pd(s);x.setDate(x.getDate()-(x.getDay()+6)%7);return iso(x)};
-const GRP=[['Peito',/supino|crucifixo máquina|crossover|peck/i],['Ombros',/desenvolvimento|elevação lateral|elevação frontal|crucifixo inverso/i],['Costas',/barra fixa|remada|puxada|pulley/i],['Bíceps',/rosca/i],['Tríceps',/tríceps/i],['Abdômen',/abdom|crunch|elevação de pernas/i],['Pernas',/leg press|agachamento|extensora|flexora|stiff|hack|panturrilha|pélvica|abdutora|adutora|terra romeno/i]];
-const grp=n=>(GRP.find(g=>g[1].test(n))||['Outros'])[0];
+const GRP=[['Peito',/supino|crucifixo máquina|crossover|peck/i],['Ombros',/desenvolvimento|elevação lateral|elevação frontal|crucifixo inverso/i],['Costas',/barra fixa|remada|puxada|pulley/i],['Antebraço',/rosca inversa|punho|antebra|pegada|farmer/i],['Bíceps',/rosca/i],['Tríceps',/tríceps/i],['Abdômen',/abdom|crunch|elevação de pernas/i],['Pernas',/leg press|agachamento|extensora|flexora|stiff|hack|panturrilha|pélvica|abdutora|adutora|terra romeno/i]];
+const grp=n=>{const e=P.divs.flatMap(d=>d.treinos.flatMap(w=>w.ex)).find(x=>x[0]===n&&x[4]);return e?e[4]:((sug(n)||[])[0]||(GRP.find(g=>g[1].test(n))||['Outros'])[0])};
+const GBASE=['Peito','Ombros','Costas','Bíceps','Tríceps','Antebraço','Abdômen','Pernas'],GR=()=>P.grupos||(P.grupos=[]);
+const GOPT=g=>{const l=['',...GBASE,...GR(),'Outros'];if(g&&!l.includes(g))l.push(g);return l.map(x=>`<option value="${esc(x)}"${(g||'')===x?' selected':''}>${x||'Grupo muscular: automático'}</option>`).join('')+'<option value="__novo">+ Novo grupo…</option>'};
+function newGroup(){let n=(prompt('Nome do novo grupo muscular (ex.: Glúteos, Antebraço)')||'').trim();if(!n)return '';n=n[0].toUpperCase()+n.slice(1);
+  const ex=[...GBASE,'Outros',...GR()].find(x=>x.toLowerCase()===n.toLowerCase());if(ex)return ex;GR().push(n);return n}
+const SUBS={Peito:['Superior','Médio','Inferior'],Ombros:['Anterior','Lateral','Posterior'],Costas:['Dorsais','Meio das costas','Trapézio','Lombar'],'Bíceps':['Cabeça longa','Cabeça curta','Braquial'],'Tríceps':['Cabeça longa','Cabeça lateral','Cabeça medial'],Antebraço:['Flexores','Extensores','Pegada'],'Abdômen':['Reto abdominal','Oblíquos','Transverso'],Pernas:['Quadríceps','Posteriores','Glúteos','Adutores','Abdutores','Panturrilha']};
+const SUG=[[/elevação pélvica|hip thrust|glúteo|coice/i,'Pernas','Glúteos'],[/abdutora/i,'Pernas','Abdutores'],[/adutora/i,'Pernas','Adutores'],[/panturrilha|gêmeos/i,'Pernas','Panturrilha'],[/flexora|stiff|terra romeno/i,'Pernas','Posteriores'],[/leg press|agachamento|hack|extensora|passada|avanço|búlgaro/i,'Pernas','Quadríceps'],
+[/supino inclinado|dumbbel press|dumbbell press|supino 45|inclinado/i,'Peito','Superior'],[/declinado|paralelas|mergulho/i,'Peito','Inferior'],[/supino|crucifixo máquina|peck deck$|crossover|voador|peitoral/i,'Peito','Médio'],
+[/elevação lateral/i,'Ombros','Lateral'],[/elevação frontal|desenvolvimento/i,'Ombros','Anterior'],[/crucifixo inverso|peck deck invertido|face pull|posterior/i,'Ombros','Posterior'],
+[/barra fixa|puxada|pulley|pulldown|pullover/i,'Costas','Dorsais'],[/remada/i,'Costas','Meio das costas'],[/encolhimento|trapézio/i,'Costas','Trapézio'],[/lombar|hiperextensão|bom dia/i,'Costas','Lombar'],
+[/rosca inversa/i,'Antebraço','Extensores'],[/punho|antebra|farmer/i,'Antebraço','Flexores'],
+[/rosca 45|rosca inclinada/i,'Bíceps','Cabeça longa'],[/scott|concentrada/i,'Bíceps','Cabeça curta'],[/rosca martelo/i,'Bíceps','Braquial'],[/rosca/i,'Bíceps',''],
+[/tríceps (corda|polia|máquina|pushdown)/i,'Tríceps','Cabeça lateral'],[/francês|testa|tríceps/i,'Tríceps','Cabeça longa'],
+[/oblíquo|russian/i,'Abdômen','Oblíquos'],[/crunch|abdominal|prancha|infra|elevação de pernas/i,'Abdômen','Reto abdominal']];
+const sug=n=>{const m=SUG.find(x=>x[0].test(n));return m?[m[1],m[2]]:null};
+const SR=g=>((P.subs=P.subs||{})[g]=P.subs[g]||[]),gg=n=>(GRP.find(x=>x[1].test(n))||['Outros'])[0];
+const sgp=n=>{const e=P.divs.flatMap(d=>d.treinos.flatMap(w=>w.ex)).find(x=>x[0]===n&&x[5]);if(e)return e[5];const q=sug(n);return q&&q[0]===grp(n)?q[1]:''};
+const SOPT=(g,c)=>{const l=['',...(SUBS[g]||[]),...SR(g)];if(c&&!l.includes(c))l.push(c);return l.map(x=>`<option value="${esc(x)}"${(c||'')===x?' selected':''}>${x||'Subgrupo: opcional'}</option>`).join('')+'<option value="__novo">+ Novo subgrupo…</option>'};
+$('#edg').onclick=()=>{let n=0;E.ex.forEach(r=>{const q=sug(String(r[0]));if(!q)return;if(!r[4]){r[4]=q[0];n++}if(!r[5]&&q[1]&&q[0]===r[4]){r[5]=q[1];n++}});edList();toast(n?n+' campos preenchidos. Revise e salve.':'Nada novo para preencher.')};
+function newSub(g){let n=(prompt('Novo subgrupo de '+g+' (ex.: Peitoral superior)')||'').trim();if(!n)return '';n=n[0].toUpperCase()+n.slice(1);
+  const ex=[...(SUBS[g]||[]),...SR(g)].find(x=>x.toLowerCase()===n.toLowerCase());if(ex)return ex;SR(g).push(n);return n}
 function lineSVG(pts,o={}){
   const W=340,H=170,L=38,R=12,Tp=12,B=26,w=W-L-R,h=H-Tp-B,n=pts.length;
   let lo=o.zero?0:Math.min(...pts.map(p=>p.y)),hi=Math.max(...pts.map(p=>p.y),o.goal||0);
@@ -356,9 +382,9 @@ function drawPainel(){
   h+=`<section class="card"><h2 class="ph">Esforço (RIR)</h2>${rv.some(v=>v!=null)?`<p class="sub">RIR médio por semana, só nas séries com RIR anotado. Quanto menor, mais perto da falha.${ra.length?` Nas últimas 4 semanas, ${f0} de ${ra.length} séries foram até a falha (RIR 0).`:''}</p>${barSVG(rv,wk.map(br),0)}`:'<p class="sub">Anote o RIR (repetições que sobraram) nas séries para acompanhar aqui o quanto você chega perto da falha.</p>'}</section>`;
   // grupos
   if(rows.length){const ds=[...new Set(rows.map(r=>r.d))].sort(),span=PER?PER/7:Math.max(1,(pd(ds[ds.length-1])-pd(ds[0]))/6048e5+1),gc={};
-    rows.forEach(r=>{const g=grp(r.ex);gc[g]=(gc[g]||0)+1});
-    const od=[...GRP.map(g=>g[0]),'Outros'].filter(g=>gc[g]),mx=Math.max(...od.map(g=>gc[g]/span),1);
-    h+=`<section class="card"><h2 class="ph">Séries por grupo muscular</h2><p class="sub">Média por semana (${pl}).</p>${od.map(g=>{const v=gc[g]/span;return `<div class="gb"><span>${g}</span><i style="width:${Math.max(3,v/mx*100)}%"></i><em>${fx(v)}</em></div>`}).join('')}</section>`}
+    const sc={};rows.forEach(r=>{const g=grp(r.ex),b=sgp(r.ex)||'Sem subgrupo',o=(sc[g]=sc[g]||{});gc[g]=(gc[g]||0)+1;o[b]=(o[b]||0)+1});
+    const lst=[...GRP.map(g=>g[0]),...GR(),'Outros'],od=[...lst,...Object.keys(gc).filter(g=>!lst.includes(g))].filter(g=>gc[g]),mx=Math.max(...od.map(g=>gc[g]/span),1);
+    h+=`<section class="card"><h2 class="ph">Séries por grupo muscular</h2><p class="sub">Média por semana (${pl}). Toque num grupo para ver os subgrupos.</p>${od.map(g=>{const v=gc[g]/span,op=OPENG===g,sb=Object.entries(sc[g]||{}),so=sb.length===1&&sb[0][0]==='Sem subgrupo';return `<div class="gb${op?' op':''}" data-g="${esc(g)}" role="button" tabindex="0"><span>${esc(g)}</span><i style="width:${Math.max(3,v/mx*100)}%"></i><em>${fx(v)}</em></div>${op?(so?'<p class="sub" style="margin:0 0 6px 12px">Defina o subgrupo de cada exercício em Editar este treino.</p>':sb.sort((a,b)=>b[1]-a[1]).map(([k,c])=>`<div class="gb gs"><span>${esc(k)}</span><i style="width:${Math.max(3,c/span/mx*100)}%"></i><em>${fx(c/span)}</em></div>`).join('')):''}`}).join('')}</section>`}
   // recordes
   
   const prs=[];Object.keys(ea).forEach(n=>{let b=-1,first=true;Object.keys(ea[n]).sort().forEach(d=>{const o=ea[n][d];if(!first&&o.e>b+1e-9&&dias(d)<30)prs.push({n,d,p:o.p,r:o.r});if(o.e>b)b=o.e;first=false})});
@@ -373,9 +399,9 @@ function drawPainel(){
     if(op)ev+=`<div style="padding:2px 0 10px"><p class="sub">${kg?'Maior carga de cada treino (kg).':'Melhor série de cada treino (reps).'}</p>${lineSVG(ds.map(d=>({l:br(d),y:kg?ex[n][d].p:ex[n][d].r})))}</div>`});
   h+=`<section class="card"><h2 class="ph">Evolução por exercício</h2><p class="sub">Primeira vez até a mais recente no período (${pl}). Toque num exercício para ver o gráfico.</p>${ev||'<p class="sub">Aparece aqui depois de 2 treinos com o mesmo exercício no período.</p>'}</section>`;
   m.innerHTML=h}
-$('#main').addEventListener('click',e=>{if(T!=='_p')return;const t=e.target.closest('[data-per],[data-vol],[data-ex],#rf');if(!t)return;
+$('#main').addEventListener('click',e=>{if(T!=='_p')return;const t=e.target.closest('[data-per],[data-vol],[data-ex],[data-g],#rf');if(!t)return;
   if(t.id==='rf')return painel();
-  if(t.dataset.per!==undefined){PER=+t.dataset.per;S('per',PER)}else if(t.dataset.vol)VOL=t.dataset.vol;else OPEN=OPEN===t.dataset.ex?null:t.dataset.ex;
+  if(t.dataset.per!==undefined){PER=+t.dataset.per;S('per',PER)}else if(t.dataset.vol)VOL=t.dataset.vol;else if(t.dataset.g!==undefined)OPENG=OPENG===t.dataset.g?null:t.dataset.g;else OPEN=OPEN===t.dataset.ex?null:t.dataset.ex;
   const y=scrollY;drawPainel();scrollTo(0,y)});
 
 const slug=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'div';
