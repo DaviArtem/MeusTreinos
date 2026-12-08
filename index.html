@@ -157,7 +157,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,[role=button]:focu
   <h2 style="margin:0;font:700 22px 'Barlow Condensed',sans-serif">Ligação com a planilha</h2>
   <label for="url">Link do Apps Script (termina em /exec)</label><input id="url" inputmode="url" autocapitalize="off" autocomplete="off">
   <label for="tok">Senha</label><input id="tok" autocapitalize="off" autocomplete="off">
-  <p>A senha é a mesma que está no início do código do Apps Script (constante SENHA).</p>
+  <label for="edp">Senha de edição (opcional)</label><input id="edp" autocapitalize="off" autocomplete="off"><p>A senha é a mesma que está no início do código do Apps Script (constante SENHA). A senha de edição só é necessária se você preencher SENHA_EDICAO no código: sem ela, o aparelho registra treinos mas não altera o plano.</p>
   <div class="btns"><button id="x">Cancelar</button><button class="ok" id="save">Salvar e testar</button></div>
 </dialog>
 <dialog id="ed">
@@ -192,8 +192,9 @@ C:[['Barra fixa',3,'4–5','Primeiro, submáxima: pare com 2 reps na reserva. Pe
 const NOME={A:'Push',B:'Pull',C:'Legs'};
 const DEF=(()=>{const o={t:0};for(const k of 'ABC')o[k]={n:NOME[k],ex:EX[k]};return o})();
 const $=s=>document.querySelector(s), J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}}, S=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-let T=localStorage.getItem('t')||'A', last=J('last',{}), busy=false, P=mig(J('plano',null)), E=null;
+let T=localStorage.getItem('t')||'A', last=J('last',{}), busy=false, P=mig(J('plano',null)), E=null, ED=J('ed',false);
 function mig(p){if(p&&p.divs)return p;const g=k=>p&&p[k]?p[k]:DEF[k];return{t:(p&&p.t)||0,divs:[{id:'abc',nome:'ABC',treinos:['A','B','C'].map(k=>({k,n:g(k).n,ex:g(k).ex}))}]}}
+const canEdit=()=>!ED||!!J('cfg',{}).ed;
 const DV=()=>P.divs.find(d=>d.id===localStorage.getItem('ativa'))||P.divs[0],WK=()=>DV().treinos,cur=()=>WK().find(w=>w.k===T)||WK()[0];
 const COLS=['#f97316','#3b82f6','#10b981','#e11d48','#d97706','#0d9488','#8b5cf6'],dk=()=>'d'+DV().id+'|'+T;
 function fixT(){if(T!=='_p'&&!WK().some(w=>w.k===T))T=WK()[0].k;localStorage.setItem('t',T)}
@@ -213,7 +214,7 @@ function render(){
     for(let s=1;s<=n;s++){const l=last[ex+'|'+s]||{},v=d[ex+'|'+s]||['','',''];
       h+=`<div class="set ${v[1]!==''?'done':''}"><div class="n">${s}</div><div class="f"><input inputmode="decimal" data-k="${ex}|${s}" data-j="0" value="${v[0]}" placeholder="${l.peso??''}" aria-label="Peso série ${s}"><i>kg</i></div><span class="x">×</span><div class="f"><input inputmode="numeric" data-k="${ex}|${s}" data-j="1" value="${v[1]}" placeholder="${l.reps??''}" aria-label="Repetições série ${s}"><i>reps</i></div><div class="f r"${l.rir!==undefined&&l.rir!==null&&l.rir!==''?` data-last="últ. ${l.rir}"`:''}><select class="rir" data-k="${ex}|${s}" data-j="2" data-v="${v[2]??''}" aria-label="RIR série ${s}"><option value="">RIR</option>${[0,1,2,3,4,5].map(x=>`<option value="${x}"${String(v[2]??'')===String(x)?' selected':''}>${x}</option>`).join('')}</select></div></div>`}
     h+=`<input class="obs" data-o="${ex}" value="${(d['o:'+ex]||'').replace(/"/g,'&quot;')}" placeholder="${esc(last['o|'+ex]?'Última: '+last['o|'+ex]:'Observação (opcional)')}"></section>`});
-  h+='<button class="edit" id="edit">Editar este treino</button>';
+  h+=canEdit()?'<button class="edit" id="edit">Editar este treino</button>':'<p class="hint">A edição do plano está protegida por senha de edição.</p>';
   $('#main').innerHTML=h; count();
 }
 function count(){const d=dr();let n=0;cur().ex.forEach(([ex,q])=>{for(let s=1;s<=q;s++){const v=d[ex+'|'+s];if(v&&(v[0]!==''||v[1]!==''))n++}});const b=$('#go');b.disabled=!n||busy;b.textContent=n?`Registrar treino ${T} · ${n} ${n>1?'séries':'série'}`:'Registrar treino';return n}
@@ -234,7 +235,7 @@ async function post(rows){const c=J('cfg',{});
   const r=await fetch(c.url,{method:'POST',body:JSON.stringify({senha:c.tok,rows})});const j=await r.json();if(!j.ok)throw new Error(j.erro||'erro');return j}
 async function puxar(){const c=J('cfg',{});if(!c.url)return false;
   const r=await fetch(c.url+'?senha='+encodeURIComponent(c.tok||''));const j=await r.json();if(!j.ok)throw new Error(j.erro||'erro');
-  last=j.ultimas||{};S('last',last);if(j.plano&&j.plano.t>(P.t||0)){P=mig(j.plano);S('plano',P);fixT()}return true}
+  last=j.ultimas||{};S('last',last);ED=!!j.edicao;S('ed',ED);if(j.plano&&j.plano.t>(P.t||0)){P=mig(j.plano);S('plano',P);fixT()}return true}
 async function reenviar(){if(localStorage.getItem('planoPend'))sendPlano();const p=J('pend',[]);if(!p.length||!J('cfg',{}).url)return;
   try{await post(p.flat());S('pend',[]);pend();toast('Treinos pendentes enviados.');puxar().then(render).catch(()=>{})}catch(e){}}
 
@@ -259,14 +260,15 @@ $('#go').onclick=async()=>{
   busy=false;render();
 };
 $('#pend').onclick=reenviar;
-$('#cfg').onclick=()=>{const c=J('cfg',{});$('#url').value=c.url||'';$('#tok').value=c.tok||'';$('#dlg').showModal()};
+$('#cfg').onclick=()=>{const c=J('cfg',{});$('#url').value=c.url||'';$('#tok').value=c.tok||'';$('#edp').value=c.ed||'';$('#dlg').showModal()};
 $('#x').onclick=()=>$('#dlg').close();
-$('#save').onclick=async()=>{S('cfg',{url:$('#url').value.trim(),tok:$('#tok').value.trim()});$('#dlg').close();
+$('#save').onclick=async()=>{S('cfg',{url:$('#url').value.trim(),tok:$('#tok').value.trim(),ed:$('#edp').value.trim()});$('#dlg').close();
   try{await puxar();toast('Planilha conectada.');render();reenviar()}catch(e){toast('Não conectou: '+(e.message==='senha'?'senha incorreta.':'confira o link e a implantação.'))}};
 
 const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 async function sendPlano(){const c=J('cfg',{});if(!c.url)return false;
-  try{const r=await fetch(c.url,{method:'POST',body:JSON.stringify({senha:c.tok,plano:P})});const j=await r.json();if(!j.ok)throw new Error(j.erro||'x');localStorage.removeItem('planoPend');return true}
+  try{const r=await fetch(c.url,{method:'POST',body:JSON.stringify({senha:c.tok,edicao:c.ed||'',plano:P})});const j=await r.json();
+    if(j.erro==='edicao'){localStorage.removeItem('planoPend');toast('Senha de edição incorreta: a planilha não aceitou a alteração.');P.t=0;S('plano',P);puxar().catch(()=>{}).then(render);return false}if(!j.ok)throw new Error(j.erro||'x');localStorage.removeItem('planoPend');return true}
   catch(e){localStorage.setItem('planoPend','1');return false}}
 function edList(){$('#edl').innerHTML=E.ex.map((r,i)=>`<div class="er" data-i="${i}"><input class="en" value="${esc(r[0])}" placeholder="Nome do exercício" aria-label="Exercício"><div class="e2"><div><label>Séries</label><input class="ns" type="number" inputmode="numeric" min="1" max="10" value="${esc(r[1])}"></div><div><label>Repetições</label><input class="em" value="${esc(r[2])}" placeholder="8–12"></div></div><input class="eo" value="${esc(r[3]||'')}" placeholder="Nota (opcional)"><div class="e2"><select class="eg" aria-label="Grupo muscular">${GOPT(r[4])}</select><select class="es" aria-label="Subgrupo">${SOPT(r[4]||gg(r[0]),r[5])}</select></div><div class="eb"><button data-m="up" aria-label="Subir">↑</button><button data-m="dn" aria-label="Descer">↓</button><button data-m="rm">Remover</button></div></div>`).join('')}
 function openEd(){E=JSON.parse(JSON.stringify(cur()));$('#edr').hidden=!(DV().id==='abc'&&!!DEF[T]);$('#edt').textContent='Editar treino '+T;$('#edn').value=E.n;edList();$('#ed').showModal()}
@@ -427,7 +429,7 @@ const uid=nome=>{const b=slug(nome);let i=b,n=2;while(P.divs.some(d=>d.id===i))i
 function savePlan(){P.t=Date.now();S('plano',P);sendPlano()}
 function renderDivBar(){$('#dvsel').innerHTML=P.divs.map(d=>`<option value="${esc(d.id)}"${d.id===DV().id?' selected':''}>${esc(d.nome)}</option>`).join('')}
 $('#dvsel').onchange=e=>{localStorage.setItem('ativa',e.target.value);fixT();render();scrollTo(0,0)};
-$('#dvm').onclick=()=>{dvList();$('#dv').showModal()};
+$('#dvm').onclick=()=>{if(!canEdit())return toast('A edição das divisões exige a senha de edição (veja Config).');dvList();$('#dv').showModal()};
 $('#dvx').onclick=()=>{$('#dv').close();render()};
 function dvList(){$('#dvl').innerHTML=P.divs.map(d=>`<div class="er" data-id="${esc(d.id)}"><b>${esc(d.nome)}</b>${d.id===DV().id?' <span class="note">(em uso)</span>':''}<div class="note">${d.treinos.map(w=>w.k+' '+esc(w.n)).join(' · ')}</div><div class="eb"><button data-a="use">Usar</button><button data-a="edit">Editar</button><button data-a="dup">Duplicar</button><button data-a="del">Excluir</button></div></div>`).join('')}
 $('#dvl').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const id=b.closest('.er').dataset.id,d=P.divs.find(x=>x.id===id),a=b.dataset.a;
