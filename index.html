@@ -489,7 +489,7 @@ $('#eds').onclick=async()=>{
   $('#ed').close();render();
   toast(await sendPlano()?'Treino salvo e guardado na planilha.':'Treino salvo neste celular. A cópia na planilha vai quando der.')};
 
-let PER=J('per',90),VOL='t',OPEN=null,OPENG=null,GF='',PTAB=J('ptab','r'),AV='';
+let PER=J('per',90),EXS=J('exs',''),EMET=J('emet','c'),VOL='t',OPEN=null,OPENG=null,GF='',PTAB=J('ptab','r'),AV='';
 const fx=n=>Number(n).toLocaleString('pt-BR',{maximumFractionDigits:1});
 const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -612,12 +612,22 @@ function drawPainel(){
   h+=`<section class="card"><h2 class="ph">Recordes recentes</h2><p class="sub">Melhor série de cada exercício (carga e repetições combinadas), nos últimos 30 dias.</p>${prs.slice(0,6).map(o=>`<div class="evo"><b>${esc(o.n)}</b><span>${o.p>0?fx(o.p)+' kg × '+o.r:o.r+' reps'} · ${br(o.d)}</span><em class="chip up" style="font-style:normal">PR</em></div>`).join('')||'<p class="sub">Nenhum recorde nos últimos 30 dias. Eles aparecem quando você supera sua melhor série anterior.</p>'}</section>`;
   // evolução (toque para ver o gráfico)
   const ex={};rows.forEach(r=>{const o=(ex[r.ex]=ex[r.ex]||{}),q=(o[r.d]=o[r.d]||{p:0,r:0});q.p=Math.max(q.p,r.p);q.r=Math.max(q.r,r.r)});
-  let ev='';
-  Object.keys(ex).forEach(n=>{const ds=Object.keys(ex[n]).sort();if(ds.length<2)return;
-    const kg=ds.some(d=>ex[n][d].p>0),f=ex[n][ds[0]],l=ex[n][ds[ds.length-1]],a=kg?f.p:f.r,b=kg?l.p:l.r,dl=b-a,op=OPEN===n;
-    ev+=`<div class="evo${op?' op':''}" data-ex="${esc(n)}" role="button" tabindex="0"><b>${esc(n)}</b><span>${fx(a)} → ${fx(b)} ${kg?'kg':'reps'}</span><em class="chip ${dl>0?'up':dl<0?'dn':'eq'}" style="font-style:normal">${dl>0?'+':''}${fx(dl)}</em></div>`;
-    if(op)ev+=`<div style="padding:2px 0 10px"><p class="sub">${kg?'Maior carga de cada treino (kg).':'Melhor série de cada treino (reps).'}</p>${lineSVG(ds.map(d=>({l:br(d),y:kg?ex[n][d].p:ex[n][d].r})),{unit:kg?'kg':'reps'})}<p class="sub tipline">Toque num ponto para ver o valor.</p></div>`});
-  h+=`<section class="card"><h2 class="ph">Evolução por exercício</h2><p class="sub">Primeira vez até a mais recente no período (${pl}). Toque num exercício para ver o gráfico.</p>${ev||'<p class="sub">Aparece aqui depois de 2 treinos com o mesmo exercício no período.</p>'}</section>`;
+  const sd={};rows.forEach(r=>{const o=(sd[r.ex]=sd[r.ex]||{}),q=(o[r.d]=o[r.d]||{c:0,e:0,v:0,rp:0,tr:0}),e=r.p>0?r.p*(1+r.r/30):r.r;q.c=Math.max(q.c,r.p);q.e=Math.max(q.e,e);q.v+=r.p*r.r;q.rp=Math.max(q.rp,r.r);q.tr+=r.r});
+  const nm=Object.keys(sd);let evc='';
+  if(!nm.length)evc='<p class="sub">Aparece aqui depois de registrar treinos no período.</p>';
+  else{
+    const sel=sd[EXS]?EXS:[...nm].sort((a,b)=>Object.keys(sd[b]).length-Object.keys(sd[a]).length||a.localeCompare(b))[0],Dx=sd[sel],ds=Object.keys(Dx).sort(),kg=ds.some(d=>Dx[d].c>0);
+    let met=EMET;if(!kg&&met==='c')met='e';
+    const MT=kg?[['c','Carga'],['e','1RM est.'],['v','Volume']]:[['e','Melhor série'],['v','Total de reps']],un=kg?'kg':'reps',rd=v=>Math.round(v*10)/10,
+      pts=ds.map(d=>({l:br(d),d,y:rd(met==='c'?Dx[d].c:met==='v'?(kg?Dx[d].v:Dx[d].tr):(kg?Dx[d].e:Dx[d].rp))})),n=pts.length,f0=pts[0].y,l0=pts[n-1].y,bs=pts.reduce((a,b)=>b.y>a.y?b:a),dl=rd(l0-f0),pc=f0>0?Math.round((l0/f0-1)*100):null,
+      ex1={c:'A carga mais pesada de cada treino.',e:kg?'A melhor série de cada treino, combinando carga e repetições (1RM estimado, a mesma conta dos recordes).':'O maior número de repetições numa série, em cada treino.',v:kg?'Peso × repetições somados em cada treino.':'Repetições somadas em cada treino.'}[met],
+      gps={};nm.forEach(x=>{(gps[grp(x)]=gps[grp(x)]||[]).push(x)});
+    const og=[...GRP.map(g=>g[0]),...GR(),'Outros'],go=[...og,...Object.keys(gps).filter(g=>!og.includes(g))].filter(g=>gps[g]);
+    evc=`<div class="row" style="margin:6px 0 10px"><select id="esel" class="gsel" style="height:44px;font-size:16px" aria-label="Escolher exercício">${go.map(g=>`<optgroup label="${esc(g)}">${gps[g].sort((a,b)=>a.localeCompare(b)).map(x=>`<option value="${esc(x)}"${x===sel?' selected':''}>${esc(x)}</option>`).join('')}</optgroup>`).join('')}</select></div>`
+      +`<div class="chps" style="margin:0 0 12px">${MT.map(([k,l])=>`<button class="chp" data-em="${k}" aria-pressed="${met===k}">${l}</button>`).join('')}</div>`
+      +(n<2?`<p class="sub">Só ${n} treino deste exercício no período (${pl}). Aumente o período acima para ver a evolução.</p>`
+      :`<div class="big">${fx(l0)} <small>${un} no último treino</small> <em class="chip ${dl>0?'up':dl<0?'dn':'eq'}" style="font-style:normal;font-size:14px;vertical-align:middle">${dl>0?'+':''}${fx(dl)}${pc===null?'':' · '+(pc>0?'+':'')+pc+'%'}</em></div><p class="sub" style="margin-top:6px">${ex1} Começou em ${fx(f0)} ${un}; melhor: ${fx(bs.y)} ${un} (${bs.l}). ${n} treinos no período.</p>${lineSVG(pts,{unit:un})}<p class="sub tipline">Toque num ponto para ver o valor.</p>`)}
+  const evcard=`<section class="card"><h2 class="ph">Evolução por exercício</h2><p class="sub">Escolha um exercício para ver o gráfico (${pl}).</p>${evc}</section>`;
   const bt=[];Object.keys(ex).forEach(n=>{const ds=Object.keys(ex[n]).sort();if(ds.length<2)return;const kg=ds.some(d=>ex[n][d].p>0),a=kg?ex[n][ds[0]].p:ex[n][ds[0]].r,b=kg?ex[n][ds[ds.length-1]].p:ex[n][ds[ds.length-1]].r;if(a>0&&b>a)bt.push({n,pc:Math.round((b/a-1)*100),a,b,u:kg?'kg':'reps'})});
   bt.sort((x,y)=>y.pc-x.pc);
   const pg=new Set(P.divs.flatMap(d=>d.treinos.flatMap(w=>w.ex)).map(e=>e[4]||(sug(e[0])||[])[0]||'')),miss=[...pg].filter(g=>g&&rows.length&&!rows.some(r=>grp(r.ex)===g)),L=[];
@@ -626,13 +636,14 @@ function drawPainel(){
   if(prs.length)L.push(`${prs.length} ${prs.length>1?'recordes':'recorde'} nos últimos 30 dias.`);
   if(miss.length)L.push(`Sem séries de <b>${miss.map(esc).join(', ')}</b> neste período.`);
   if(L.length)h=h.replace('<section class="card"><h2 class="ph">Consistência',`<section class="card"><h2 class="ph">Destaques</h2>${L.map(t=>`<p class="sub" style="color:var(--ink);margin:4px 0">• ${t}</p>`).join('')}</section><section class="card"><h2 class="ph">Consistência`);
+  h=h.replace(/<section class="card"><h2 class="ph">(?:Sem recorde|Barra fixa)/,m0=>evcard+m0);
   const TB=t=>/^(Destaques|Último treino|Consistência|Semana a semana)/.test(t)?'r':/^(Barra fixa|Recordes|Sem recorde|Evolução)/.test(t)?'p':'c';
   h=h.replace(/<section class="card"><h2 class="ph">([^<]*)/g,(x0,t)=>`<section class="card" data-s="${TB(t)}"><h2 class="ph">${t}`);
   m.dataset.ptab=PTAB;m.innerHTML=h}
-$('#main').addEventListener('click',e=>{if(T!=='_p')return;const t=e.target.closest('[data-per],[data-vol],[data-ex],[data-g],[data-tip],[data-pt],#rf');if(!t)return;
+$('#main').addEventListener('click',e=>{if(T!=='_p')return;const t=e.target.closest('[data-per],[data-vol],[data-ex],[data-g],[data-tip],[data-pt],[data-em],#rf');if(!t)return;
   if(t.id==='rf')return painel();
   if(t.dataset.tip!==undefined){const l=t.closest('.card').querySelector('.tipline');if(l)l.textContent=t.dataset.tip;return}
-  if(t.dataset.per!==undefined){PER=+t.dataset.per;S('per',PER)}else if(t.dataset.vol)VOL=t.dataset.vol;else if(t.dataset.pt!==undefined){PTAB=t.dataset.pt;S('ptab',PTAB)}else if(t.dataset.g!==undefined)OPENG=OPENG===t.dataset.g?null:t.dataset.g;else OPEN=OPEN===t.dataset.ex?null:t.dataset.ex;
+  if(t.dataset.per!==undefined){PER=+t.dataset.per;S('per',PER)}else if(t.dataset.vol)VOL=t.dataset.vol;else if(t.dataset.pt!==undefined){PTAB=t.dataset.pt;S('ptab',PTAB)}else if(t.dataset.em){EMET=t.dataset.em;S('emet',EMET)}else if(t.dataset.g!==undefined)OPENG=OPENG===t.dataset.g?null:t.dataset.g;else OPEN=OPEN===t.dataset.ex?null:t.dataset.ex;
   const y=scrollY;drawPainel();scrollTo(0,y)});
 
 const slug=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'div';
@@ -668,7 +679,7 @@ $('#dsx').onclick=()=>$('#ds').close();
 $('#dss').onclick=()=>{const nome=$('#dsn').value.trim();if(!nome)return toast('Dê um nome à divisão.');if(!SE.treinos.length)return toast('Deixe pelo menos um treino.');
   SE.nome=nome;SE.treinos.forEach(w=>{w.n=(w.n||'').trim()||'Treino '+w.k});P.divs[P.divs.findIndex(x=>x.id===SE.id)]=SE;savePlan();$('#ds').close();dvList();if(NEWD===SE.id){NEWD=null;localStorage.setItem('ativa',SE.id);$('#dv').close();toast('Divisão criada. Abra um treino e toque em "Editar este treino" para adicionar os exercícios.')}fixT();render()};
 
-$('#main').addEventListener('change',e=>{if(e.target.id==='gsel'&&T==='_p'){GF=e.target.value;const y=scrollY;drawPainel();scrollTo(0,y)}});
+$('#main').addEventListener('change',e=>{if(e.target.id==='gsel'&&T==='_p'){GF=e.target.value;const y=scrollY;drawPainel();scrollTo(0,y)}else if(e.target.id==='esel'&&T==='_p'){EXS=e.target.value;S('exs',EXS);const y=scrollY;drawPainel();scrollTo(0,y)}});
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,ios=()=>/iphone|ipad|ipod/i.test(navigator.userAgent);
 let DIP=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();DIP=e;if(T!=='_p'&&(!document.activeElement||document.activeElement===document.body))render()});
