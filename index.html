@@ -723,7 +723,7 @@ function rtNext(){const t=cur();if(!t)return null;const L=rtLog(),all=[];
   t.ex.forEach(([ex,n])=>{for(let s=1;s<=n;s++){const k=ex+'|'+s;if(!rtFilled(k)&&!L.s[k])all.push({ex,s,n,k})}});
   return all.find(x=>x.ex===RX)||all[0]||null}
 function rtMark(k){document.querySelectorAll('.set.now').forEach(e=>e.classList.remove('now'));if(!k)return;
-  const i=document.querySelector('input[data-k="'+(window.CSS&&CSS.escape?CSS.escape(k):k)+'"][data-j="1"]'),r=i&&i.closest('.set');if(r){r.classList.add('now');const c=r.closest('.card');if(c)collapseDone(+c.dataset.i)}return r}
+  const i=document.querySelector('input[data-k="'+(window.CSS&&CSS.escape?CSS.escape(k):k)+'"][data-j="1"]'),r=i&&i.closest('.set');if(r){r.classList.add('now');const c=r.closest('.card'),ae=document.activeElement;if(c&&!(ae&&ae.closest&&ae.closest('#main .card')))collapseDone(+c.dataset.i)}return r}
 function rtShow(k){const r=rtMark(k);if(!r)return;const q=r.getBoundingClientRect(),hd=document.querySelector('header').offsetHeight,bh=$('#bar').offsetHeight;
   if(q.top<hd+8||q.bottom>innerHeight-bh-8)r.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 function rtTms(){const L=rtLog(),t=cur();document.querySelectorAll('.tms').forEach(e=>{const x=t&&t.ex[+e.dataset.tm];if(!x){e.textContent='';return}
