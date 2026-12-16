@@ -37,6 +37,14 @@ input[type=date]{height:40px;border:0;border-radius:12px;background:var(--card);
 .tab[aria-selected=true] small{color:#ffffffd9}
 main{padding:6px 14px}
 .hint{color:var(--mut);font-size:13px;margin:4px 2px 10px}
+.ses{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin:2px 2px 10px;font-size:14px;color:var(--mut)}.ses b{color:var(--ink,inherit);font-size:15px}.ses i{font-style:normal;opacity:.5}
+.banner.sm{display:flex;align-items:center;gap:8px;padding:7px 10px;font-size:13px;color:var(--mut)}.banner.sm span{flex:1 1 auto}.banner.sm button{flex:none;font:inherit;font-weight:700;font-size:13px;color:var(--acc);background:none;border:0;padding:6px 4px;cursor:pointer}
+.hint button{font:inherit;font-weight:700;color:var(--acc);background:none;border:0;padding:4px 2px 4px 8px;cursor:pointer}
+.card .sm{display:none}
+.card.fin .ch{cursor:pointer}.card.fin h2::after{content:" ✓";color:#16a34a;font-weight:800}
+.card.fin:not(.op) .sm{display:block;flex:1 0 100%;font-size:13px;color:var(--mut);margin-top:1px}
+.card.fin:not(.op) .set,.card.fin:not(.op) .obs,.card.fin:not(.op) .note,.card.fin:not(.op) .tms,.card.fin:not(.op) .dmx,.card.fin:not(.op) .rep,.card.fin:not(.op) .meta,.card.fin:not(.op) .dm{display:none}
+.card.fin:not(.op){padding-bottom:11px}
 .banner{background:var(--card);border-left:4px solid var(--bad);border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:14px}
 .card{background:var(--card);border-radius:18px;padding:12px 12px 10px;margin-bottom:12px}
 .ch{display:flex;align-items:baseline;gap:8px}
@@ -639,16 +647,18 @@ $('#dma').onclick=()=>dmSet(null);$('#dmn').onclick=()=>dmSet('-');$('#dmx').onc
 function tabs(){ $('#tabs').innerHTML=WK().map(w=>`<button class="tab" role="tab" data-k="${w.k}" aria-selected="${w.k==T}">${w.k}<small>${esc(w.n)}</small></button>`).join('')+`<button class="tab" role="tab" data-k="_p" aria-selected="${T=='_p'}">Painel<small>progresso</small></button>`;}
 function render(){
   document.body.dataset.t=T; document.body.style.setProperty('--acc',T==='_p'?'#8b5cf6':COLS[Math.max(0,WK().findIndex(w=>w.k===T))%COLS.length]); tabs(); renderDivBar(); if(T==='_p')return painel(); const d=dr(); let h='';
-  if(!J('cfg',{}).url) h+='<div class="banner">Falta ligar a planilha. Toque em <b>Config</b> e cole o link do Apps Script. Enquanto isso, o que você digitar fica salvo no celular.</div>';
+  if(!J('cfg',{}).url) h+='<div class="banner sm"><span>Sem planilha: treinos só neste celular.</span><button id="lig">Ligar</button></div>';
   if(!standalone()&&!J('noinst',false)&&(DIP||ios()))h+='<div class="banner inst"><span style="flex:1 1 180px">Instale o app na tela inicial para abrir mais rápido e usar sem internet.</span><button id="inst">'+(DIP?'Instalar':'Como instalar')+'</button><button class="sec" id="instx">Agora não</button></div>';
-  h+='<p class="hint">Números em cinza = última vez que você fez aquela série. RIR = repetições que sobraram: 0 = falha, 5 = muito folgado.</p>';
+  h+='<div class="ses" id="ses"></div>';
+  {let t0=J('hint0',0);if(!t0){t0=Date.now();S('hint0',t0)}
+   if(!J('hintx',false)&&Date.now()-t0<6048e5)h+='<p class="hint">Números em cinza = última vez que você fez aquela série. RIR = repetições que sobraram: 0 = falha, 5 = muito folgado.<button id="hintx">Entendi</button></p>';}
   cur().ex.forEach(([ex,n,meta,nota],i)=>{
-    h+=`<section class="card" data-i="${i}"><div class="ch"><h2>${ex}</h2>${dmBtn(ex,i)}<span class="meta">${meta} reps</span><button class="rep" data-rep="${i}">Repetir última</button></div><div class="tms" data-tm="${i}"></div>${nota?`<div class="note">${nota}</div>`:''}${DMO.has(ex)?dmPanel(ex):''}`;
+    h+=`<section class="card" data-i="${i}"><div class="ch"><h2>${ex}</h2>${dmBtn(ex,i)}<span class="meta">${meta} reps</span><button class="rep" data-rep="${i}">Repetir última</button><span class="sm"></span></div><div class="tms" data-tm="${i}"></div>${nota?`<div class="note">${nota}</div>`:''}${DMO.has(ex)?dmPanel(ex):''}`;
     for(let s=1;s<=n;s++){const l=last[ex+'|'+s]||{},v=d[ex+'|'+s]||['','',''];
       h+=`<div class="set ${v[1]!==''?'done':''}"><div class="n">${s}</div><div class="f"><input enterkeyhint="next" inputmode="decimal" data-k="${ex}|${s}" data-j="0" value="${v[0]}" placeholder="${l.peso??''}" aria-label="Peso série ${s}"><i>kg</i></div><span class="x">×</span><div class="f"><input enterkeyhint="next" inputmode="numeric" data-k="${ex}|${s}" data-j="1" value="${v[1]}" placeholder="${l.reps??''}" aria-label="Repetições série ${s}"><i>reps</i></div><div class="f r"${l.rir!==undefined&&l.rir!==null&&l.rir!==''?` data-last="últ. ${l.rir}"`:''}><button type="button" class="rir" data-k="${ex}|${s}" data-j="2" data-v="${v[2]??''}" aria-label="RIR série ${s}">${v[2]!==''&&v[2]!=null?v[2]:'RIR'}</button></div></div>`}
     h+=`<input class="obs" data-o="${ex}" value="${(d['o:'+ex]||'').replace(/"/g,'&quot;')}" placeholder="${esc(last['o|'+ex]?'Última: '+last['o|'+ex]:'Observação (opcional)')}"></section>`});
   h+=canEdit()?'<button class="edit" id="edit">Editar este treino</button>':'<p class="hint">A edição do plano está protegida por senha de edição.</p>';
-  $('#main').innerHTML=h; count(); try{rtUI()}catch(e){}
+  $('#main').innerHTML=h; count(); try{collapseDone(-1)}catch(e){} try{rtUI()}catch(e){}
 }
 let WL=null;
 async function wlSync(){const on=J('wl',true)&&T!=='_p'&&document.visibilityState==='visible';
@@ -656,7 +666,23 @@ async function wlSync(){const on=J('wl',true)&&T!=='_p'&&document.visibilityStat
 document.addEventListener('visibilitychange',wlSync);
 addEventListener('pointerdown',wlSync,{passive:true});
 $('#wlc').checked=J('wl',true);$('#wlc').addEventListener('change',e=>{S('wl',e.target.checked);wlSync()});
-function count(){const d=dr();let n=0;cur().ex.forEach(([ex,q])=>{for(let s=1;s<=q;s++){const v=d[ex+'|'+s];if(v&&(v[0]!==''||v[1]!==''))n++}});const b=$('#go');b.disabled=!n||busy;b.textContent=n?`Registrar treino ${T} · ${n} ${n>1?'séries':'série'}`:'Registrar treino';const tot=cur().ex.reduce((a,e)=>a+(+e[1]||0),0),wi=$('#wpi');if(wi)wi.style.width=(tot?Math.min(100,n/tot*100):0)+'%';return n}
+function count(){const d=dr();let n=0;cur().ex.forEach(([ex,q])=>{for(let s=1;s<=q;s++){const v=d[ex+'|'+s];if(v&&(v[0]!==''||v[1]!==''))n++}});const b=$('#go');b.disabled=!n||busy;b.textContent=n?`Registrar treino ${T} · ${n} ${n>1?'séries':'série'}`:'Registrar treino';const tot=cur().ex.reduce((a,e)=>a+(+e[1]||0),0),wi=$('#wpi');if(wi)wi.style.width=(tot?Math.min(100,n/tot*100):0)+'%';sesUI(d);return n}
+const OPX=new Set();let ACT=-1;
+function cardDone(ex,q,d){for(let k=1;k<=q;k++){const v=d[ex+'|'+k];if(!v||v[1]==='')return false}return q>0}
+function sesUI(d){const el=$('#ses');if(!el||T==='_p')return;d=d||dr();const E=cur().ex;let st=0,tt=0,ed=0;
+  E.forEach(([ex,q])=>{tt+=+q||0;let all=+q>0;for(let k=1;k<=q;k++){const v=d[ex+'|'+k];if(v&&v[1]!=='')st++;else all=false}if(all)ed++});
+  const w=WK().find(x=>x.k===T);
+  el.innerHTML='<b>'+esc(w?w.n:T)+'</b><i>·</i><span>'+st+' de '+tt+' séries</span><i>·</i><span>'+ed+' de '+E.length+' exercícios</span>';
+  document.querySelectorAll('#main .card[data-i]').forEach(c=>{const i=+c.dataset.i,e=E[i];if(!e)return;const dn=cardDone(e[0],e[1],d);const was=c.classList.contains('fin');c.classList.toggle('fin',dn);if(dn&&i===ACT&&!was)c.classList.add('op');if(dn){let rs=[],ps=[];for(let k=1;k<=e[1];k++){const v=d[e[0]+'|'+k];rs.push(v[1]);ps.push(v[0])}
+    const nums=ps.map(x=>parseFloat(String(x).replace(',','.'))).filter(isFinite),mx=nums.length?Math.max(...nums):null,same=rs.every(x=>x===rs[0])&&nums.length===ps.length&&nums.every(x=>x===nums[0]);
+    const f=x=>String(x).replace('.',',');const sm=c.querySelector('.sm');if(sm)sm.textContent=same?e[1]+' × '+rs[0]+(mx!=null?' · '+f(mx)+' kg':''):e[1]+' séries'+(mx!=null?' · até '+f(mx)+' kg':'')}})}
+function collapseDone(keep){ACT=keep;document.querySelectorAll('#main .card.fin.op').forEach(c=>{if(+c.dataset.i!==keep){c.classList.remove('op');OPX.delete(+c.dataset.i)}})}
+addEventListener('focusin',e=>{const c=e.target.closest&&e.target.closest('#main .card[data-i]');if(c)collapseDone(+c.dataset.i)});
+document.addEventListener('click',e=>{
+  const c=e.target.closest('#main .card.fin');
+  if(c&&e.target.closest('.ch')&&!e.target.closest('button')){c.classList.toggle('op');return}
+  if(e.target.id==='lig'){$('#cfg').click();return}
+  if(e.target.id==='hintx'){S('hintx',true);e.target.closest('.hint').remove()}});
 function pend(){const p=J('pend',[]),b=$('#pend');b.hidden=!p.length;b.textContent=p.length+' a enviar'}
 
 /* ===== tocar fora fecha a janela ===== */
@@ -697,7 +723,7 @@ function rtNext(){const t=cur();if(!t)return null;const L=rtLog(),all=[];
   t.ex.forEach(([ex,n])=>{for(let s=1;s<=n;s++){const k=ex+'|'+s;if(!rtFilled(k)&&!L.s[k])all.push({ex,s,n,k})}});
   return all.find(x=>x.ex===RX)||all[0]||null}
 function rtMark(k){document.querySelectorAll('.set.now').forEach(e=>e.classList.remove('now'));if(!k)return;
-  const i=document.querySelector('input[data-k="'+(window.CSS&&CSS.escape?CSS.escape(k):k)+'"][data-j="1"]'),r=i&&i.closest('.set');if(r)r.classList.add('now');return r}
+  const i=document.querySelector('input[data-k="'+(window.CSS&&CSS.escape?CSS.escape(k):k)+'"][data-j="1"]'),r=i&&i.closest('.set');if(r){r.classList.add('now');const c=r.closest('.card');if(c)collapseDone(+c.dataset.i)}return r}
 function rtShow(k){const r=rtMark(k);if(!r)return;const q=r.getBoundingClientRect(),hd=document.querySelector('header').offsetHeight,bh=$('#bar').offsetHeight;
   if(q.top<hd+8||q.bottom>innerHeight-bh-8)r.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 function rtTms(){const L=rtLog(),t=cur();document.querySelectorAll('.tms').forEach(e=>{const x=t&&t.ex[+e.dataset.tm];if(!x){e.textContent='';return}
@@ -1050,7 +1076,7 @@ function ldRun(){const f=document.querySelector('.ldfig');if(!f||matchMedia('(pr
     arms.forEach(a=>a.setAttribute('d',P(pts,a.dataset.m==='1')));bar.setAttribute('transform','translate(0,'+(-34*u).toFixed(1)+')');sh.style.transform='scaleX('+(1-.16*u).toFixed(3)+')';requestAnimationFrame(fr)})(t0)}
 async function painel(){
   const c=J('cfg',{}),m=$('#main');
-  if(!c.url){m.innerHTML='<div class="banner">Para ver o painel, ligue a planilha em <b>Config</b>.</div>';return}
+  if(!c.url){AV='Planilha não ligada: o painel mostra só os treinos guardados neste celular.';drawPainel();return}
   m.innerHTML=ldFig('Carregando seu painel');ldRun();AV='';
   try{const r=await fetch(c.url+'?senha='+encodeURIComponent(c.tok||'')+'&acao=historico');const j=await r.json();
     if(!j.ok)throw new Error(j.erro||'erro');if(!j.linhas)throw new Error('versao');S('hist',j.linhas);S('histT',Date.now())}
@@ -1208,7 +1234,7 @@ function bodyBlock(ctx){const {all,rows,pv,span,dias,wk,r1,esc,br,per1,pl}=ctx;
 function drawPainel(){
   const m=$('#main'),top=AV?`<div class="banner">${AV}</div>`:'';
   const nd=x=>{if(typeof x==='number'&&x>20000)return iso(new Date(1899,11,30+Math.floor(x)));const t=String(x).trim();if(/^\d{4}-\d\d-\d\d/.test(t))return t.slice(0,10);const q=t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(q)return q[3]+'-'+q[2].padStart(2,'0')+'-'+q[1].padStart(2,'0');const g=t.match(/^[A-Za-z]{3} ([A-Za-z]{3}) (\d{1,2}) (\d{4})/),MS={Jan:1,Feb:2,Mar:3,Apr:4,May:5,Jun:6,Jul:7,Aug:8,Sep:9,Oct:10,Nov:11,Dec:12};return g&&MS[g[1]]?g[3]+'-'+String(MS[g[1]]).padStart(2,'0')+'-'+g[2].padStart(2,'0'):''};
-  const raw=J('hist',[]),all=raw.map(v=>({d:nd(v[0]),ex:v[2],p:+v[5]||0,r:+v[6],rr:v[6],t:String(v[1]||''),rir:(v[8]===''||v[8]==null)?null:+v[8]})).filter(o=>o.d&&o.ex&&o.rr!==''&&isFinite(o.r));
+  const raw=[...J('hist',[]),...J('pend',[]).flat().map(r=>[r.data,r.treino,r.exercicio,r.serie,r.meta,r.peso,r.reps,'',r.rir])],all=raw.map(v=>({d:nd(v[0]),ex:v[2],p:+v[5]||0,r:+v[6],rr:v[6],t:String(v[1]||''),rir:(v[8]===''||v[8]==null)?null:+v[8]})).filter(o=>o.d&&o.ex&&o.rr!==''&&isFinite(o.r));
   if(!all.length){m.innerHTML=top+(raw.length?`<p class="hint">O painel recebeu ${raw.length} linhas da planilha, mas nenhuma com data e repetições válidas. Primeira linha recebida: data "${esc(String(raw[0][0]))}", exercício "${esc(String(raw[0][2]))}", reps "${esc(String(raw[0][6]))}".</p>`:'<p class="hint">A planilha não devolveu nenhuma linha. Confira se os treinos estão na aba "Banco de Dados" e se a implantação do Apps Script está na versão mais nova. Se você ainda não registrou nenhum treino, registre o primeiro e o painel aparece aqui.</p>');return}
   const GO=[...GBASE,...GR(),'Outros'],GCL=[...COLS,'#64748b'],gcol=g=>GCL[Math.max(0,GO.indexOf(g))%GCL.length];
   const h0=hoje(),dias=s=>Math.max(0,Math.round((pd(h0)-pd(s))/864e5)),rows=PER?all.filter(r=>dias(r.d)<PER):all,pv=PER?all.filter(r=>dias(r.d)>=PER&&dias(r.d)<2*PER):[],pl=PER?PER/7+' sem':'tudo';
