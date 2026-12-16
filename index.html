@@ -41,10 +41,10 @@ main{padding:6px 14px}
 .banner.sm{display:flex;align-items:center;gap:8px;padding:7px 10px;font-size:13px;color:var(--mut)}.banner.sm span{flex:1 1 auto}.banner.sm button{flex:none;font:inherit;font-weight:700;font-size:13px;color:var(--acc);background:none;border:0;padding:6px 4px;cursor:pointer}
 .hint button{font:inherit;font-weight:700;color:var(--acc);background:none;border:0;padding:4px 2px 4px 8px;cursor:pointer}
 .card .sm{display:none}
-.card.fin .ch{cursor:pointer}.card.fin h2::after{content:" ✓";color:#16a34a;font-weight:800}
-.card.fin:not(.op) .sm{display:block;flex:1 0 100%;font-size:13px;color:var(--mut);margin-top:1px}
+.card.fin .ch{cursor:pointer}.card.fin:not(.op) h2::after{color:#16a34a;font-weight:800}
+.card.fin:not(.op){padding:9px 12px;margin-bottom:6px;box-shadow:none;opacity:.78}.card.fin:not(.op) .ch{flex-wrap:nowrap;align-items:center;gap:10px}.card.fin:not(.op) h2{flex:0 1 auto;min-width:0;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card.fin:not(.op) h2::after{content:" ✓"}.card.fin:not(.op) .sm{display:block;flex:1 1 0;min-width:0;text-align:right;font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card.fin:not(.op) .set,.card.fin:not(.op) .obs,.card.fin:not(.op) .note,.card.fin:not(.op) .tms,.card.fin:not(.op) .dmx,.card.fin:not(.op) .rep,.card.fin:not(.op) .meta,.card.fin:not(.op) .dm{display:none}
-.card.fin:not(.op){padding-bottom:11px}
+
 .banner{background:var(--card);border-left:4px solid var(--bad);border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:14px}
 .card{background:var(--card);border-radius:18px;padding:12px 12px 10px;margin-bottom:12px}
 .ch{display:flex;align-items:baseline;gap:8px}
@@ -658,7 +658,7 @@ function render(){
       h+=`<div class="set ${v[1]!==''?'done':''}"><div class="n">${s}</div><div class="f"><input enterkeyhint="next" inputmode="decimal" data-k="${ex}|${s}" data-j="0" value="${v[0]}" placeholder="${l.peso??''}" aria-label="Peso série ${s}"><i>kg</i></div><span class="x">×</span><div class="f"><input enterkeyhint="next" inputmode="numeric" data-k="${ex}|${s}" data-j="1" value="${v[1]}" placeholder="${l.reps??''}" aria-label="Repetições série ${s}"><i>reps</i></div><div class="f r"${l.rir!==undefined&&l.rir!==null&&l.rir!==''?` data-last="últ. ${l.rir}"`:''}><button type="button" class="rir" data-k="${ex}|${s}" data-j="2" data-v="${v[2]??''}" aria-label="RIR série ${s}">${v[2]!==''&&v[2]!=null?v[2]:'RIR'}</button></div></div>`}
     h+=`<input class="obs" data-o="${ex}" value="${(d['o:'+ex]||'').replace(/"/g,'&quot;')}" placeholder="${esc(last['o|'+ex]?'Última: '+last['o|'+ex]:'Observação (opcional)')}"></section>`});
   h+=canEdit()?'<button class="edit" id="edit">Editar este treino</button>':'<p class="hint">A edição do plano está protegida por senha de edição.</p>';
-  $('#main').innerHTML=h; count(); try{collapseDone(-1)}catch(e){} try{rtUI()}catch(e){}
+  $('#main').innerHTML=h; ACT=-1;SIG={}; count(); try{collapseDone(-1)}catch(e){} try{rtUI()}catch(e){}
 }
 let WL=null;
 async function wlSync(){const on=J('wl',true)&&T!=='_p'&&document.visibilityState==='visible';
@@ -667,15 +667,15 @@ document.addEventListener('visibilitychange',wlSync);
 addEventListener('pointerdown',wlSync,{passive:true});
 $('#wlc').checked=J('wl',true);$('#wlc').addEventListener('change',e=>{S('wl',e.target.checked);wlSync()});
 function count(){const d=dr();let n=0;cur().ex.forEach(([ex,q])=>{for(let s=1;s<=q;s++){const v=d[ex+'|'+s];if(v&&(v[0]!==''||v[1]!==''))n++}});const b=$('#go');b.disabled=!n||busy;b.textContent=n?`Registrar treino ${T} · ${n} ${n>1?'séries':'série'}`:'Registrar treino';const tot=cur().ex.reduce((a,e)=>a+(+e[1]||0),0),wi=$('#wpi');if(wi)wi.style.width=(tot?Math.min(100,n/tot*100):0)+'%';sesUI(d);return n}
-const OPX=new Set();let ACT=-1;
+const OPX=new Set();let ACT=-1,SIG={},SIGT=0,LI=0;addEventListener('input',()=>{LI=Date.now()},true);
 function cardDone(ex,q,d){for(let k=1;k<=q;k++){const v=d[ex+'|'+k];if(!v||v[1]==='')return false}return q>0}
 function sesUI(d){const el=$('#ses');if(!el||T==='_p')return;d=d||dr();const E=cur().ex;let st=0,tt=0,ed=0;
   E.forEach(([ex,q])=>{tt+=+q||0;let all=+q>0;for(let k=1;k<=q;k++){const v=d[ex+'|'+k];if(v&&v[1]!=='')st++;else all=false}if(all)ed++});
   const w=WK().find(x=>x.k===T);
   el.innerHTML='<b>'+esc(w?w.n:T)+'</b><i>·</i><span>'+st+' de '+tt+' séries</span><i>·</i><span>'+ed+' de '+E.length+' exercícios</span>';
-  document.querySelectorAll('#main .card[data-i]').forEach(c=>{const i=+c.dataset.i,e=E[i];if(!e)return;const dn=cardDone(e[0],e[1],d);const was=c.classList.contains('fin');c.classList.toggle('fin',dn);if(dn&&i===ACT&&!was)c.classList.add('op');if(dn){let rs=[],ps=[];for(let k=1;k<=e[1];k++){const v=d[e[0]+'|'+k];rs.push(v[1]);ps.push(v[0])}
+  document.querySelectorAll('#main .card[data-i]').forEach(c=>{const i=+c.dataset.i,e=E[i];if(!e)return;const dn=cardDone(e[0],e[1],d);const was=c.classList.contains('fin');c.classList.toggle('fin',dn);const lv=d[e[0]+'|'+e[1]],ok=dn&&lv&&lv[2]!==''&&lv[2]!=null,pr=SIG[i];SIG[i]=ok;if(dn&&i===ACT&&!was)c.classList.add('op');if(ok&&!pr&&i===ACT){c.classList.add('op');clearTimeout(SIGT);SIGT=setTimeout(()=>{if(SIG[i]&&ACT===i&&Date.now()-LI>900){c.classList.remove('op');ACT=-1;try{document.activeElement.blur()}catch(e){}}},700)}if(dn){let rs=[],ps=[];for(let k=1;k<=e[1];k++){const v=d[e[0]+'|'+k];rs.push(v[1]);ps.push(v[0])}
     const nums=ps.map(x=>parseFloat(String(x).replace(',','.'))).filter(isFinite),mx=nums.length?Math.max(...nums):null,same=rs.every(x=>x===rs[0])&&nums.length===ps.length&&nums.every(x=>x===nums[0]);
-    const f=x=>String(x).replace('.',',');const sm=c.querySelector('.sm');if(sm)sm.textContent=same?e[1]+' × '+rs[0]+(mx!=null?' · '+f(mx)+' kg':''):e[1]+' séries'+(mx!=null?' · até '+f(mx)+' kg':'')}})}
+    const f=x=>String(x).replace('.',',');const sm=c.querySelector('.sm');if(sm)sm.textContent=same?e[1]+' × '+rs[0]+(mx!=null?' · '+f(mx)+' kg':''):rs.map((r,k)=>(ps[k]!==''?f(ps[k])+'×':'')+r).join(' · ')}})}
 function collapseDone(keep){ACT=keep;document.querySelectorAll('#main .card.fin.op').forEach(c=>{if(+c.dataset.i!==keep){c.classList.remove('op');OPX.delete(+c.dataset.i)}})}
 addEventListener('focusin',e=>{const c=e.target.closest&&e.target.closest('#main .card[data-i]');if(c)collapseDone(+c.dataset.i)});
 document.addEventListener('click',e=>{
@@ -1438,7 +1438,7 @@ function rpClose(){$('#rp').hidden=true;RPK=null}
 $('#main').addEventListener('click',e=>{const b=e.target.closest('button.rir');if(!b)return;RPK=b.dataset.k;const q=RPK.split('|');$('#rpt').textContent='RIR: quantas repetições sobraram? ('+q[0]+', série '+q[1]+')';$('#rp').hidden=false});
 $('#rp').addEventListener('click',e=>{const t=e.target,b=t.closest('[data-r]');
   if(b||t.id==='rpc'){const val=b?b.dataset.r:'',d=dr(),v=d[RPK]||['','',''];v[2]=val;d[RPK]=v;S(dk(),d);
-    const btn=[...document.querySelectorAll('button.rir')].find(x=>x.dataset.k===RPK);if(btn){btn.dataset.v=val;btn.textContent=val===''?'RIR':val;btn.classList.remove('bad')}rpClose()}
+    const btn=[...document.querySelectorAll('button.rir')].find(x=>x.dataset.k===RPK);if(btn){btn.dataset.v=val;btn.textContent=val===''?'RIR':val;btn.classList.remove('bad')}rpClose();try{count()}catch(e){}}
   else if(t.id==='rp')rpClose()});
 
 $('#data').value=hoje();
