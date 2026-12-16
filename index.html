@@ -272,6 +272,7 @@ dialog{border:1px solid var(--line);box-shadow:0 24px 60px -20px rgba(0,0,0,.5);
 .dmx{margin:8px 0 4px;border-radius:16px;background:var(--field);overflow:hidden}
 .dmv{position:relative;aspect-ratio:3/2;background:#14181f;overflow:hidden}
 .dmv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.dmv.pt{aspect-ratio:1/1}.dmv.pt img{object-fit:contain}
 .dmv img.b{animation:dmflip 2.8s ease-in-out infinite}
 .dmv.off::after{content:"Demonstração indisponível sem internet";position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;color:#9aa4b2;font-size:13px}
 @keyframes dmflip{0%,26%{opacity:0}46%,72%{opacity:1}92%,100%{opacity:0}}
@@ -284,7 +285,7 @@ dialog{border:1px solid var(--line);box-shadow:0 24px 60px -20px rgba(0,0,0,.5);
 .dml{display:flex;flex-direction:column;gap:6px}
 .dmo{content-visibility:auto;contain-intrinsic-size:auto 60px;display:flex;align-items:center;gap:12px;border:0;background:var(--field);color:var(--ink);border-radius:14px;padding:6px;text-align:left;width:100%}
 .dmo.on{box-shadow:inset 0 0 0 2px var(--acc)}
-.dmo img{width:72px;height:48px;object-fit:cover;border-radius:10px;flex:none;background:#14181f}
+.dmo img{width:72px;height:48px;object-fit:cover;object-position:50% 22%;border-radius:10px;flex:none;background:#14181f}
 .dmo span{display:flex;flex-direction:column;min-width:0;line-height:1.25}
 .dmo b{font-size:14.5px;font-weight:600}.dmo small{color:var(--mut);font-size:12px}
 @media(prefers-reduced-motion:reduce){.dmv img.b{animation:none;opacity:0}}
@@ -618,7 +619,7 @@ const dmU=(c,k)=>`demos/${c.i}_${k}.jpg`;
 function dmBtn(ex,i){const c=dmFor(ex);return `<button class="dm${c?'':' no'}" data-demo="${i}" aria-expanded="${!!(c&&DMO.has(ex))}" aria-label="${c?'Como fazer: ':'Escolher demonstração: '}${esc(ex)}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>`}
 function dmPanel(ex){const c=dmFor(ex);if(!c)return '';const i=cur().ex.findIndex(q=>q[0]===ex),tg=[...c.m,...c.s].join(' · ');
   return `<div class="dmx"><div class="dmv"><img src="${dmU(c,0)}" alt="Início do movimento: ${esc(c.n)}" onerror="dmErr(this)" onload="dmOk(this)"><img class="b" src="${dmU(c,1)}" alt="Fim do movimento: ${esc(c.n)}" onerror="dmErr(this)" onload="dmOk(this)"></div><div class="dmi"><div><b>${esc(c.n)}</b><span>${esc(tg)}${c.e?' · '+esc(c.e):''}</span></div><button data-dmp="${i}">Trocar</button></div></div>`}
-function dmOk(im){if(im.src.startsWith('blob:')||!window.caches)return;caches.open('treino-demos').then(k=>k.match(im.src).then(h=>h||k.add(im.src))).catch(()=>{})}
+function dmOk(im){const v=im.closest('.dmv');if(v&&im.naturalHeight>im.naturalWidth*1.1)v.classList.add('pt');if(im.src.startsWith('blob:')||!window.caches)return;caches.open('treino-demos').then(k=>k.match(im.src).then(h=>h||k.add(im.src))).catch(()=>{})}
 function dmErr(im){if(im.dataset.t)return;im.dataset.t=1;(window.caches?caches.match(im.src):Promise.resolve(null)).then(r=>r?r.blob():null).then(b=>{if(b)im.src=URL.createObjectURL(b);else im.closest('.dmv').classList.add('off')}).catch(()=>im.closest('.dmv').classList.add('off'))}
 function dmList(q){const t=nzt(q);const L=DMC.filter(c=>!t.length||t.every(w=>c.A.some(a=>a.includes(w))||nzt(c.n).includes(w)||nzt(c.m.concat(c.s,[c.e]).join(' ')).includes(w)));
   if(!t.length&&DMP){const qs=new Set(nzt(DMP)),sc=c=>{let b=0;c.A.forEach(a=>{const h=a.filter(w=>qs.has(w)).length;if(h>b)b=h});return b};L.sort((x,y)=>sc(y)-sc(x))}
