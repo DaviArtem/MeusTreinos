@@ -41,6 +41,17 @@ main{padding:6px 14px}
 .banner.sm{display:flex;align-items:center;gap:8px;padding:7px 10px;font-size:13px;color:var(--mut)}.banner.sm span{flex:1 1 auto}.banner.sm button{flex:none;font:inherit;font-weight:700;font-size:13px;color:var(--acc);background:none;border:0;padding:6px 4px;cursor:pointer}
 .hint button{font:inherit;font-weight:700;color:var(--acc);background:none;border:0;padding:4px 2px 4px 8px;cursor:pointer}
 .card .sm{display:none}
+.ldc em{display:block;max-width:250px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font:italic 13px/1.4 Barlow,sans-serif;color:var(--mut)}
+.ldfig .lfq{display:block;max-width:290px;margin-top:8px;padding:0 6px;text-align:center;font:italic 13px/1.4 Barlow,sans-serif;opacity:.85}
+.qb{display:block;width:100%;margin:18px 0 6px;padding:14px 6px 4px;text-align:left;background:none;border:0;border-top:1px solid var(--line);border-radius:0;color:var(--mut);font:inherit;cursor:pointer;box-shadow:none}
+.qb small{display:block;font:600 11px Barlow,sans-serif;letter-spacing:.09em;text-transform:uppercase;opacity:.75;margin-bottom:4px}
+.qb span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font:italic 14.5px/1.4 Barlow,sans-serif;color:var(--ink);opacity:.8}
+.qb i{display:block;font-size:12.5px;margin-top:3px;font-style:normal}
+#qt .qtl{display:block;font:600 11px Barlow,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+#qt blockquote{margin:8px 0 6px;font:italic 600 20px/1.3 Barlow,sans-serif;color:var(--ink)}
+#qt .qtm{display:flex;flex-direction:column;gap:1px;margin-bottom:12px}#qt .qtm b{font-size:14px}#qt .qtm span{font-size:12.5px;color:var(--mut)}
+#qt h3{margin:14px 0 4px;font:700 17px 'Barlow Condensed',sans-serif;letter-spacing:.02em}
+#qt .qte p{margin:8px 0 0;font-size:14.5px;line-height:1.5;color:var(--ink);opacity:.9}
 .card.fin .ch{cursor:pointer}.card.fin:not(.op) h2::after{color:#16a34a;font-weight:800}
 .card.fin:not(.op){padding:9px 12px;margin-bottom:6px;box-shadow:none;opacity:.78}.card.fin:not(.op) .ch{flex-wrap:nowrap;align-items:center;gap:10px}.card.fin:not(.op) h2{flex:0 1 auto;min-width:0;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card.fin:not(.op) h2::after{content:" ✓"}.card.fin:not(.op) .sm{display:block;flex:1 1 0;min-width:0;text-align:right;font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card.fin:not(.op) .set,.card.fin:not(.op) .obs,.card.fin:not(.op) .note,.card.fin:not(.op) .tms,.card.fin:not(.op) .dmx,.card.fin:not(.op) .rep,.card.fin:not(.op) .meta,.card.fin:not(.op) .dm{display:none}
@@ -592,9 +603,10 @@ body.rton #toast{inset:auto auto calc(var(--bh,170px) + 6px) 50%}
 </dialog>
 <dialog id="tut"><div id="tutc"></div><div class="tdots" id="tutd"></div><div class="btns"><button id="tutp">Pular</button><button class="ok" id="tutn">Próximo</button></div></dialog>
 <div id="rp" hidden><div class="rps"><p id="rpt"></p><div class="rpr"><button data-r="0">0</button><button data-r="1">1</button><button data-r="2">2</button><button data-r="3">3</button><button data-r="4">4</button><button data-r="5">5</button></div><p>0 = falha · 5 = muito folgado</p><button id="rpc">Limpar</button></div></div>
-<div id="ld" class="ld" hidden role="status" aria-live="polite"><div class="ldc"><div class="ldw"><div class="ldr"></div><svg class="ldi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 6.5v11M17 6.5v11M3.5 9.5v5M20.5 9.5v5M7 12h10"/></svg></div><b id="ldt">Enviando seu treino…</b><span id="lds"></span></div></div>
+<div id="ld" class="ld" hidden role="status" aria-live="polite"><div class="ldc"><div class="ldw"><div class="ldr"></div><svg class="ldi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 6.5v11M17 6.5v11M3.5 9.5v5M20.5 9.5v5M7 12h10"/></svg></div><b id="ldt">Enviando seu treino…</b><span id="lds"></span><em id="ldq"></em></div></div>
 <dialog id="dmp" aria-labelledby="dmpt"><h2 id="dmpt" style="margin:0;font:700 22px 'Barlow Condensed',sans-serif">Demonstração</h2><p class="hint" style="margin:2px 0 10px">Para: <b id="dmpe"></b></p><input id="dmq" type="search" class="dmq" placeholder="Buscar (ex.: supino, polia, agachamento)" autocomplete="off" aria-label="Buscar demonstração"><div id="dml" class="dml"></div><div class="btns" style="margin-top:12px"><button id="dma">Automático</button><button id="dmn">Nenhuma</button><button class="ok" id="dmx">Fechar</button></div></dialog>
 <dialog id="gal" aria-labelledby="galt"><h2 id="galt" style="margin:0;font:700 22px 'Barlow Condensed',sans-serif">Imagem do treino</h2><p class="hint" style="margin:4px 0 10px">Escolha o dia do treino e a imagem é criada na hora, para compartilhar ou salvar.</p><input type="date" id="gdt" aria-label="Data do treino"><div id="gall" class="gl"></div><div class="btns" style="margin-top:14px"><button class="ok" id="galx">Fechar</button></div></dialog>
+<dialog id="qt" aria-labelledby="qtl"><small class="qtl" id="qtl">Frase do dia</small><blockquote id="qtt"></blockquote><div class="qtm"><b id="qta"></b><span id="qts"></span></div><h3>Sobre a frase</h3><div id="qte" class="qte"></div><div class="btns" style="margin-top:14px"><button class="ok" id="qtx">Fechar</button></div></dialog>
 <dialog id="fim" aria-labelledby="fimt"><div id="fimc"></div></dialog>
 <script>
 const EX={
@@ -685,8 +697,65 @@ document.addEventListener('click',e=>{
   if(e.target.id==='hintx'){S('hintx',true);e.target.closest('.hint').remove()}});
 function pend(){const p=J('pend',[]),b=$('#pend');b.hidden=!p.length;b.textContent=p.length+' a enviar'}
 
+/* ===== frases e dicas ===== */
+const QT=[
+["Somos aquilo que fazemos repetidamente. A excelência, então, não é um ato, mas um hábito.","Will Durant","A História da Filosofia (1926)","Essa frase circula como se fosse de Aristóteles, mas quem a escreveu foi o historiador Will Durant, resumindo as ideias do filósofo. A ideia de fundo é mesmo aristotélica: virtudes e habilidades se formam pela repetição, não por um momento isolado.\n\nNa academia, nenhuma série define você. O que molda o corpo (e a disciplina) é aparecer treino após treino, mesmo nos dias comuns."],
+["Aquilo que temos de aprender a fazer, aprendemos fazendo.","Aristóteles","Ética a Nicômaco, livro II","Aristóteles usa exemplos simples: ninguém vira construtor lendo sobre casas, vira construindo; ninguém toca lira só ouvindo música. A prática vem antes da perfeição, e o erro faz parte do caminho.\n\nCom treino é igual: a técnica de um agachamento se aprende agachando, com atenção ao movimento. Anotar o RIR e uma observação ajuda a transformar repetição em aprendizado."],
+["A primeira e melhor das vitórias é vencer a si mesmo.","Platão","Leis, livro I","Platão coloca o domínio de si acima de qualquer vitória sobre os outros. Para ele, quem não governa os próprios impulsos é governado por eles.\n\nNo treino, o adversário real costuma ser o impulso de encurtar o descanso, pular a última série ou simplesmente não ir. Comparar-se com quem você foi nos treinos anteriores é mais útil do que olhar para a pessoa ao lado."],
+["Uma vida sem reflexão não vale a pena ser vivida.","Sócrates","Apologia de Sócrates, de Platão","Sócrates disse isso no próprio julgamento, em 399 a.C. A palavra do original é \"não examinada\": viver bem pede parar, olhar o que se faz e perguntar por quê.\n\nO diário de treino é um pequeno exercício disso. Registrar o que você fez permite enxergar padrões que a memória apaga, como o que funcionou, onde você forçou demais e quando rendeu mais."],
+["É uma vergonha para o homem envelhecer sem nunca ter visto a beleza e a força de que o seu corpo é capaz.","Sócrates","Memoráveis, de Xenofonte (III, 12)","Xenofonte relata Sócrates defendendo que ninguém deveria ser \"amador\" no preparo do próprio corpo. Para os gregos, cuidar do corpo era parte da vida cívica e do autoconhecimento.\n\nA leitura atual é menos sobre estética e mais sobre curiosidade: só se descobre do que o corpo é capaz testando, com técnica e prudência."],
+["O impedimento à ação avança a ação. O que está no caminho se torna o caminho.","Marco Aurélio","Meditações (5.20)","Para os estoicos, obstáculo não é desvio: é o material do trabalho. A dificuldade é justamente onde a virtude se exercita.\n\nDia cansado, equipamento ocupado, carga que não rende como esperado: adaptar o exercício, reduzir o peso ou mudar a ordem também é treinar. O que parecia atrapalhar vira parte do treino."],
+["Quando tiver dificuldade para sair da cama de manhã, diga a si mesmo: tenho de ir trabalhar, como ser humano.","Marco Aurélio","Meditações (5.1)","Marco Aurélio escrevia as Meditações para si mesmo, e era imperador de Roma. Ele sabia que a preguiça fala de forma convincente e que o antídoto é lembrar da própria função.\n\nTreinar nos dias sem vontade é, em grande parte, uma questão de ir. Muitas vezes a vontade chega depois da primeira série, não antes."],
+["A alma é tingida pela cor dos seus pensamentos.","Marco Aurélio","Meditações (5.16)","A imagem é a de um tecido que absorve a cor em que é mergulhado. O que você repete mentalmente acaba definindo o seu estado.\n\nAntes de uma série pesada, \"não vou aguentar\" e \"vou fazer com técnica\" levam a execuções diferentes. Prestar atenção ao diálogo interno também faz parte do treino."],
+["Não são as coisas que perturbam os homens, mas as opiniões que eles têm das coisas.","Epicteto","Manual (5)","É o princípio central do estoicismo: o que nos abala não é o fato em si, e sim o julgamento que fazemos dele. A mesma carga pode ser uma ameaça ou apenas um trabalho a fazer.\n\nQuando o treino rende menos, o número na barra é só informação, não uma sentença sobre você."],
+["Se quer progredir, aceite parecer tolo e ignorante.","Epicteto","Manual (13)","Epicteto aconselha não se importar em ser visto como ignorante enquanto se aprende. A vaidade de parecer experiente é o que mais atrasa quem começa.\n\nNa academia: perguntar, usar carga leve para aprender o movimento, errar à vista de todos. Todo mundo que hoje parece à vontade já passou por essa fase."],
+["As dificuldades mostram quem os homens são.","Epicteto","Diatribes (1.24)","No texto, Epicteto compara as dificuldades a um treinador de lutadores, que nos põe diante de um adversário forte para nos preparar. O desconforto, nessa visão, é um professor.\n\nA série difícil revela como você reage quando não está confortável, e é esse momento que mais treina a disciplina."],
+["Não temos pouco tempo: desperdiçamos muito.","Sêneca","Sobre a brevidade da vida (1)","Sêneca argumenta que a vida é longa o bastante, desde que seja bem usada. O problema não é a falta de tempo, e sim onde ele vai parar.\n\nUma hora de treino com atenção rende mais do que duas distraídas. Estar presente na série é uma forma de respeitar o tempo que você já separou para treinar."],
+["Sofremos mais na imaginação do que na realidade.","Sêneca","Cartas a Lucílio (13)","Sêneca observa que antecipamos males que muitas vezes nem chegam, e sofremos por eles duas vezes. O medo costuma ser maior do que o fato.\n\nA série pesada assusta mais antes de começar do que durante. Em geral, a primeira repetição já desfaz boa parte do receio."],
+["Enquanto adiamos, a vida passa.","Sêneca","Cartas a Lucílio (1)","É a frase de abertura das Cartas a Lucílio. Sêneca pede que se tome posse do próprio tempo hoje, porque o adiamento rouba dias sem avisar.\n\nVale também para o treino curto: 20 minutos bem feitos hoje contam mais do que um treino perfeito que fica só na intenção."],
+["A gota escava a pedra, não pela força, mas por cair muitas vezes.","Ovídio","Cartas do Ponto (IV, 10)","No original latino: gutta cavat lapidem, non vi sed saepe cadendo. É um dos provérbios mais antigos sobre constância.\n\nTreinar com regularidade, mesmo sem intensidade máxima, costuma render mais do que explosões ocasionais seguidas de pausas longas."],
+["O caráter é o destino.","Heráclito","Fragmento 119","O fragmento diz literalmente que o êthos (o caráter, o modo habitual de agir) é o daimon, a força que guia a vida de cada pessoa. Ou seja, o destino não vem só de fora: forma-se pelas escolhas repetidas.\n\nSão os hábitos de todo dia, como treinar, dormir e comer, que acabam definindo quem você é."],
+["A vida é breve, a arte é longa.","Hipócrates","Aforismos (I, 1)","É a primeira frase dos Aforismos. \"Arte\" aqui é o ofício, a técnica (no caso, da medicina), que leva mais tempo para ser dominada do que uma vida inteira.\n\nSignifica que a pressa não ajuda e que o aprendizado é contínuo. A técnica de um exercício se refina por anos, e está tudo bem não dominá-la logo."],
+["Mente sã em corpo são.","Juvenal","Sátiras (X)","A frase costuma ser citada como se a saúde do corpo garantisse a da mente. No original, Juvenal diz que devemos pedir aos deuses uma mente sã em um corpo são. Ou seja, é algo a cultivar, não algo que vem de graça.\n\nExercício e cuidado com a mente se ajudam, mas nenhum dos dois substitui o outro."],
+["O que não me mata me fortalece.","Nietzsche","Crepúsculo dos Ídolos (1888)","Não é uma frase para ser lida ao pé da letra: lesão e excesso não fortalecem ninguém. O sentido útil é o de que um estresse dosado, seguido de recuperação, gera adaptação.\n\nÉ exatamente a lógica do treino de força: carga suficiente para desafiar, descanso suficiente para o corpo responder."],
+["Quem tem um porquê para viver suporta quase qualquer como.","Nietzsche","Crepúsculo dos Ídolos (1888)","Frase popularizada depois por Viktor Frankl. A ideia é que o sentido torna o desconforto suportável.\n\nSaber por que você treina (saúde, prazer no esforço, a luta) torna a última repetição menos pesada. O motivo não precisa ser grandioso, só precisa ser seu."],
+["É preciso imaginar Sísifo feliz.","Albert Camus","O Mito de Sísifo (1942)","Sísifo foi condenado a empurrar uma pedra morro acima, e ela sempre rola de volta. Camus propõe que a própria luta basta para preencher um coração humano, e que o sentido está no gesto.\n\nA analogia com as séries é quase literal: o peso sobe, desce e sobe de novo. O sentido está no movimento bem feito, repetição a repetição."],
+["Quando já não podemos mudar uma situação, somos desafiados a mudar a nós mesmos.","Viktor Frankl","Em Busca de Sentido (1946)","Frankl escreveu sobre o sofrimento inevitável, depois de sobreviver aos campos de concentração. Em escala bem menor, a ideia serve para limitações do dia a dia.\n\nQuando uma dor, uma limitação ou a falta de equipamento impede o treino que você queria, a resposta é adaptar: mudar o exercício, a carga ou o ritmo."],
+["Quem move uma montanha começa carregando pequenas pedras.","Provérbio chinês","Lenda de Yu Gong","O provérbio vem da lenda do velho Yu Gong, que decidiu remover uma montanha levando uma pedra por vez, e foi chamado de tolo por isso.\n\nUm treino também é feito de unidades pequenas: uma série, uma repetição, uma ida à academia. O todo é só a soma delas."],
+["Cair sete vezes, levantar oito.","Provérbio japonês","Nanakorobi yaoki","Provérbio japonês muito conhecido nas artes marciais. Cair faz parte do aprendizado, e o que conta é levantar mais uma vez do que se caiu.\n\nQuem treina luta sabe: ser derrubado, finalizado ou errar uma técnica é rotina, e é assim que se aprende."],
+["Se você faz algo bom com esforço, o esforço passa e o bem permanece.","Musônio Rufo","Citado por Aulo Gélio, Noites Áticas (XVI, 1)","Musônio Rufo, mestre estoico, contrasta o esforço que passa e deixa algo bom com o prazer que passa e deixa arrependimento. Aulo Gélio registrou o trecho.\n\nÉ uma boa lente para o treino: a série dura poucos segundos, e o que ela deixa no corpo continua depois."]
+];
+const DC=[
+"RIR é quantas repetições ainda sobravam. Na maioria das séries, parar com 1 a 3 sobrando já estimula bem.",
+"Nos exercícios mais pesados, descansar de 2 a 3 minutos costuma manter as repetições mais altas nas séries seguintes.",
+"Os números em cinza mostram a última vez que você fez aquela série.",
+"Faça 1 ou 2 séries leves do primeiro exercício antes das séries valendo.",
+"Controlar a descida do peso também trabalha o músculo.",
+"Se a técnica quebrou, a série acabou.",
+"Dormir bem é parte do treino: é quando o corpo se recupera.",
+"Evite prender a respiração o tempo todo: solte o ar no esforço.",
+"Gravar uma série de lado no celular ajuda a enxergar a técnica.",
+"Amplitude completa e controlada costuma valer mais do que carga alta com movimento curto.",
+"Beba água ao longo do treino.",
+"Toque no ▶ do exercício para ver como se faz.",
+"Toque na linha de um exercício concluído para editar qualquer série.",
+"Em Config você pode manter a tela acesa durante o treino.",
+"Em Divisões você cria e troca de plano de treino.",
+"Depois de registrar, dá para gerar a imagem do treino e compartilhar no story.",
+"No Painel, o mapa muscular mostra o que você treinou.",
+"O botão da imagem, no topo, abre o treino de qualquer dia."
+];
+const qDia=()=>{const d=new Date();return QT[Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%QT.length]};
+const qPool=[...QT.filter(q=>q[0].length<=105).map(q=>'“'+q[0]+'” — '+q[1]),...DC.map(t=>'Dica: '+t)];
+const qRand=()=>qPool[Math.floor(Math.random()*qPool.length)];
+function qOpen(){const q=qDia();$('#qtt').textContent='“'+q[0]+'”';$('#qta').textContent=q[1];$('#qts').textContent=q[2];
+  $('#qte').innerHTML=q[3].split('\n\n').map(p=>'<p>'+esc(p)+'</p>').join('');$('#qt').showModal();$('#qt').scrollTop=0}
+function qBlock(){const q=qDia();return `<button class="qb" id="qb" type="button" aria-haspopup="dialog" aria-label="Frase do dia, toque para ler a explicação"><small>Frase do dia</small><span>“${esc(q[0])}”</span><i>${esc(q[1])}</i></button>`}
+document.addEventListener('click',e=>{if(e.target.closest('#qb'))qOpen()});
+$('#qtx').onclick=()=>$('#qt').close();
+
 /* ===== tocar fora fecha a janela ===== */
-(()=>{const BTN={dlg:'#x',ed:'#edx',dv:'#dvx',ds:'#dsx',dmp:'#dmx',gal:'#galx'},DIRTY=new Set(['dlg','ed','ds']);
+(()=>{const BTN={dlg:'#x',ed:'#edx',dv:'#dvx',ds:'#dsx',dmp:'#dmx',gal:'#galx',qt:'#qtx'},DIRTY=new Set(['dlg','ed','ds']);
   const snap=d=>[...d.querySelectorAll('input,select,textarea')].map(v=>v.type==='checkbox'?v.checked:v.value).join('\u0001')+'\u0002'+d.textContent.length;
   const out=(d,e)=>{const r=d.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom};
   const SN=new WeakMap();
@@ -851,7 +920,7 @@ $('#go').onclick=async()=>{
 };
 async function carregarHist(ms){const c=J('cfg',{});if(!c.url)return J('hist',[]);const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),ms);
   try{const r=await fetch(c.url+'?senha='+encodeURIComponent(c.tok||'')+'&acao=historico',{signal:ac.signal}),j=await r.json();if(j.ok&&j.linhas){S('hist',j.linhas);S('histT',Date.now());return j.linhas}}finally{clearTimeout(tm)}return J('hist',[])}
-function showLd(t,u){$('#ldt').textContent=t;$('#lds').textContent=u||'';$('#ld').hidden=false}
+function showLd(t,u){$('#ldq').textContent=qRand();$('#ldt').textContent=t;$('#lds').textContent=u||'';$('#ld').hidden=false}
 function setLd(t,u){$('#ldt').textContent=t;$('#lds').textContent=u||''}
 function hideLd(){$('#ld').hidden=true}
 const e1=(p,r)=>p>0?p*(1+r/30):r,st1=(p,r)=>p>0?fx(p)+' kg × '+r:r+' reps';
@@ -1067,7 +1136,7 @@ function barSVG(v,lb,ref,u){
 const LFR=[[50,50],[40,64],[42,44]],LFT=[[50,50],[46,30],[42,10]];
 function ldFig(txt){const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,P=(a,m)=>a.map((q,i)=>(i?'L':'M')+(m?120-q[0]:q[0])+','+q[1]).join(' ');
   const u=calm?1:0,mix=(m)=>P(LFR.map((q,i)=>[q[0]+(LFT[i][0]-q[0])*u,q[1]+(LFT[i][1]-q[1])*u]),m);
-  return `<div class="ldfig" role="status" aria-live="polite"><svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="110" rx="34" ry="4" class="lfs"/><path d="M52,80 L49,106 M68,80 L71,106" class="lfl"/><path d="M60,46 L60,80" class="lft"/><circle cx="60" cy="31" r="9.5" class="lfh"/><path class="lfa" data-m="0" d="${mix(0)}"/><path class="lfa" data-m="1" d="${mix(1)}"/><g class="lfb" transform="translate(0,${calm?-34:0})"><line x1="14" y1="44" x2="106" y2="44" class="lfbar"/><rect x="16" y="33" width="7" height="22" rx="3" class="lfp"/><rect x="25" y="37" width="5" height="14" rx="2.5" class="lfp2"/><rect x="97" y="33" width="7" height="22" rx="3" class="lfp"/><rect x="90" y="37" width="5" height="14" rx="2.5" class="lfp2"/></g></svg><p>${txt||'Carregando seus treinos'}<span class="lfd"><i>.</i><i>.</i><i>.</i></span></p></div>`}
+  return `<div class="ldfig" role="status" aria-live="polite"><svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="110" rx="34" ry="4" class="lfs"/><path d="M52,80 L49,106 M68,80 L71,106" class="lfl"/><path d="M60,46 L60,80" class="lft"/><circle cx="60" cy="31" r="9.5" class="lfh"/><path class="lfa" data-m="0" d="${mix(0)}"/><path class="lfa" data-m="1" d="${mix(1)}"/><g class="lfb" transform="translate(0,${calm?-34:0})"><line x1="14" y1="44" x2="106" y2="44" class="lfbar"/><rect x="16" y="33" width="7" height="22" rx="3" class="lfp"/><rect x="25" y="37" width="5" height="14" rx="2.5" class="lfp2"/><rect x="97" y="33" width="7" height="22" rx="3" class="lfp"/><rect x="90" y="37" width="5" height="14" rx="2.5" class="lfp2"/></g></svg><p>${txt||'Carregando seus treinos'}<span class="lfd"><i>.</i><i>.</i><i>.</i></span></p><small class="lfq">${esc(qRand())}</small></div>`}
 function ldRun(){const f=document.querySelector('.ldfig');if(!f||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const arms=[...f.querySelectorAll('.lfa')],bar=f.querySelector('.lfb'),sh=f.querySelector('.lfs'),t0=performance.now(),D=1900,ez=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
   const P=(l,m)=>l.map((q,i)=>(i?'L':'M')+(m?120-q[0]:q[0]).toFixed(1)+','+q[1].toFixed(1)).join(' ');
@@ -1315,7 +1384,7 @@ function drawPainel(){
         hm+=`<rect x="${20+w*24}" y="${22+k*24}" width="20" height="20" rx="5" class="hm" style="fill:${n?'var(--acc)':'var(--field)'};opacity:${n?(.3+Math.min(.7,n/24)):1}" data-tip="${esc(tp)}"/>`}}
     h+=`<section class="card"><h2 class="ph">Calendário</h2><p class="sub">Últimas 12 semanas. Quanto mais forte a cor, mais séries no dia.</p>${hm}</svg><div class="lg"><span>menos</span><i style="opacity:.3"></i><i style="opacity:.5"></i><i style="opacity:.75"></i><i></i><span>mais</span></div><p class="sub tipline">Toque num dia para ver os grupos treinados.</p></section>`;
   }
-  m.innerHTML=h}
+  m.innerHTML=h+qBlock()}
 $('#main').addEventListener('click',e=>{if(T!=='_p')return;const t=e.target.closest('[data-per],[data-vol],[data-ex],[data-g],[data-tip],[data-pt],[data-em],[data-go],[data-r],[data-bm],[data-bi],#rf');if(!t)return;
   if(t.id==='rf')return painel();
   if(t.dataset.tip!==undefined){const l=t.closest('.card').querySelector('.tipline');if(l)l.textContent=t.dataset.tip;return}
