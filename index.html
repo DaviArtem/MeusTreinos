@@ -186,9 +186,6 @@ h1{font-size:28px;letter-spacing:-.3px}h1::after{content:"";display:inline-block
 dialog{border:1px solid var(--line);box-shadow:0 24px 60px -20px rgba(0,0,0,.5);border-radius:22px}
 .banner.inst{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-left-color:var(--acc)}
 .inst button{height:36px;border:0;border-radius:10px;padding:0 14px;font:600 14px Barlow,sans-serif;background:var(--acc);color:#fff}.inst button.sec{background:var(--field);color:var(--ink)}
-.tpn{font:600 12px Barlow,sans-serif;color:var(--acc);text-transform:uppercase;letter-spacing:.08em}
-.tpt{margin:6px 0 10px;font:700 27px/1.1 "Barlow Condensed",sans-serif}.tpx{color:var(--ink);font-size:15.5px;line-height:1.55;margin:0}
-.tdots{display:flex;gap:6px;justify-content:center;margin-top:18px}.tdots i{width:7px;height:7px;border-radius:99px;background:var(--line);transition:width .2s}.tdots i.on{width:22px;background:var(--acc)}
 .rir{cursor:pointer}
 #rp{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;background:#0006}#rp[hidden]{display:none}
 .rps{width:100%;max-width:560px;margin:0 auto;background:var(--card);border-radius:22px 22px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom))}
@@ -557,7 +554,7 @@ button,select,input,.tab{touch-action:manipulation}
 .tab[aria-selected=true],.go,.btns .ok,.chp[aria-pressed=true],.inst button,#toast button,.dvb .pri,.dm[aria-expanded=true],.enb,.rtgo,.set.done .n,.set.now .n{background:var(--accf)}
 .tab[aria-selected=true]{border-color:var(--accf);box-shadow:0 8px 18px -10px var(--acc)}
 .rt.done .rtgo{background:color-mix(in srgb,var(--c) 88%,#000)}
-.rep,.hint button,.banner.sm button,.add,.emo summary,.dvd summary,.bhow summary,.ind,.tpn{color:var(--acct)}
+.rep,.hint button,.banner.sm button,.add,.emo summary,.dvd summary,.bhow summary,.ind{color:var(--acct)}
 /* superfícies no escuro: borda de luz no topo */
 .card,.tile,.tab,.ic,.chp,#dvsel,.gsel,.banner,.rt{box-shadow:var(--shadow),var(--hi)}
 .tab[aria-selected=true]{box-shadow:0 8px 18px -10px var(--acc),var(--hi)}
@@ -604,6 +601,44 @@ dialog{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--mut) 40%,tra
 /* troca de aba */
 @keyframes swin{from{opacity:.3}}main.sw{animation:swin .22s ease-out}
 @media(prefers-reduced-motion:reduce){dialog[open],dialog[open]::backdrop,.n.pop,main.sw,.card.fin:not(.op){animation:none}.wp.seg i::after{transition:none}}
+/* ===== tour guiado ===== */
+#tr{position:fixed;inset:0;z-index:999;touch-action:none;overscroll-behavior:contain;-webkit-tap-highlight-color:transparent}
+#tr[hidden]{display:none}
+#trsa{position:absolute;left:0;top:0;width:0;height:0;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+#trh{position:fixed;left:0;top:0;width:0;height:0;border-radius:16px;pointer-events:none;box-shadow:0 0 0 150vmax rgba(6,9,14,.7);transition:left .42s cubic-bezier(.2,.8,.2,1),top .42s cubic-bezier(.2,.8,.2,1),width .42s cubic-bezier(.2,.8,.2,1),height .42s cubic-bezier(.2,.8,.2,1)}
+#trh.nt{transition:none}
+#trh::after{content:"";position:absolute;inset:-2px;border-radius:inherit;border:2px solid var(--acc);box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 26%,transparent);transition:opacity .25s}
+#trh.nh::after{opacity:0}
+#trh.pu::after{animation:trpu .8s ease-out}
+@keyframes trpu{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 60%,transparent)}60%{box-shadow:0 0 0 14px color-mix(in srgb,var(--acc) 0%,transparent)}to{box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 26%,transparent)}}
+#trc{position:fixed;left:0;top:0;width:min(calc(100vw - 24px),404px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 60px -20px rgba(0,0,0,.55);overflow:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1);will-change:transform}
+#trc:focus{outline:none}
+#tr:not([hidden]) #trc{animation:trin .3s ease-out}
+@keyframes trin{from{opacity:0}}
+#trc.sw .trb{animation:trsw .26s ease-out}
+@keyframes trsw{from{opacity:.25}}
+.trp{height:3px;background:var(--line)}
+.trp i{display:block;height:100%;width:0;background:var(--acc);border-radius:0 3px 3px 0;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.trb{padding:14px 16px 14px}
+.trhd{display:flex;align-items:center;gap:12px}
+.tri{flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acct)}
+.tri svg{width:22px;height:22px;display:block}
+.trhh{flex:1 1 0;min-width:0}
+.trk{display:block;font:600 12px Barlow,sans-serif;color:var(--mut);letter-spacing:.02em}.trk:empty{display:none}
+#trt{margin:1px 0 0;font:700 25px/1.08 "Barlow Condensed",sans-serif;text-wrap:balance}
+.trs{flex:none;border:0;background:none;color:var(--mut);font:600 14px Barlow,sans-serif;padding:8px 6px;margin:-8px -6px -8px 0;border-radius:8px}
+.trs[hidden]{display:none}
+#trx{margin:10px 0 0;color:var(--ink);font-size:15.5px;line-height:1.5;text-wrap:pretty}
+#trx b{font-weight:600}
+#trc .btns{margin-top:14px}
+#trc.hero .trhd{flex-direction:column;text-align:center;gap:10px;padding-top:4px}
+#trc.hero .tri{width:60px;height:60px;border-radius:20px}
+#trc.hero .tri svg{width:30px;height:30px}
+#trc.hero #trt{font-size:30px}
+#trc.hero #trx{text-align:center}
+#trc.hero .trs{display:none}
+@media(max-height:480px){#trc{width:min(calc(100vw - 24px),560px)}.trb{padding:10px 14px}.tri{display:none}#trt{font-size:21px}#trx{font-size:14px;margin-top:6px}#trc .btns{margin-top:10px}#trc .btns button{height:40px}}
+@media(prefers-reduced-motion:reduce){#trh,#trc,.trp i{transition:none}#tr:not([hidden]) #trc,#trc.sw .trb{animation:none}#trh.pu::after{animation:none}}
 </style>
 </head>
 <body data-t="A">
@@ -696,7 +731,11 @@ dialog{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--mut) 40%,tra
   <p>As letras dos treinos não mudam, nem ao reordenar; a cor de cada treino acompanha a posição dele. Para colocar exercícios, salve a divisão, abra o treino e toque em "Editar este treino". Remover um treino apaga só a lista de exercícios dele; o histórico continua no Banco de Dados.</p>
   <div class="btns"><button id="dsx">Cancelar</button><button class="ok" id="dss">Salvar divisão</button></div>
 </dialog>
-<dialog id="tut"><div id="tutc"></div><div class="tdots" id="tutd"></div><div class="btns"><button id="tutp">Pular</button><button class="ok" id="tutn">Próximo</button></div></dialog>
+<div id="tr" hidden><div id="trh"></div><div id="trsa"></div>
+  <div id="trc" role="dialog" aria-modal="true" aria-labelledby="trt" tabindex="-1"><div class="trp"><i id="trpi"></i></div>
+    <div class="trb"><div class="trhd"><span class="tri" id="tri"></span><div class="trhh"><span class="trk" id="trk"></span><h2 id="trt"></h2></div><button type="button" class="trs" id="trs">Pular</button></div>
+      <p id="trx"></p><div class="btns"><button type="button" id="trb">Voltar</button><button type="button" class="ok" id="trn">Próximo</button></div></div>
+    <span id="trl" class="rtvh" aria-live="polite"></span></div></div>
 <div id="rp" hidden><div class="rps"><p id="rpt"></p><div class="rpr"><button data-r="0">0</button><button data-r="1">1</button><button data-r="2">2</button><button data-r="3">3</button><button data-r="4">4</button><button data-r="5">5</button></div><p>0 = falha · 5 = muito folgado</p><button id="rpc">Limpar</button></div></div>
 <div id="ld" class="ld" hidden role="status" aria-live="polite"><div class="ldc"><div class="ldw"><div class="ldr"></div><svg class="ldi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 6.5v11M17 6.5v11M3.5 9.5v5M20.5 9.5v5M7 12h10"/></svg></div><b id="ldt">Enviando seu treino…</b><span id="lds"></span><em id="ldq"></em></div></div>
 <dialog id="dmp" aria-labelledby="dmpt"><h2 id="dmpt" style="margin:0;font:700 22px 'Barlow Condensed',sans-serif">Demonstração</h2><p class="hint" style="margin:2px 0 10px">Para: <b id="dmpe"></b></p><input id="dmq" type="search" class="dmq" placeholder="Buscar (ex.: supino, polia, agachamento)" autocomplete="off" aria-label="Buscar demonstração"><div id="dml" class="dml"></div><div class="btns" style="margin-top:12px"><button id="dma">Automático</button><button id="dmn">Nenhuma</button><button class="ok" id="dmx">Fechar</button></div></dialog>
@@ -1589,22 +1628,153 @@ $('#csv').onclick=async()=>{if(!SS)return toast('Entre na sua conta primeiro.');
     a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='treinos.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Histórico baixado.')}
   catch(e){toast('Não consegui baixar. Confira a conexão.')}};
 
-const TUT=[
- {t:'Bem-vindo ao seu diário de treino',x:'Aqui você registra cada série, acompanha sua evolução e deixa tudo salvo na sua conta, para ver em qualquer celular. Para começar, entre ou crie sua conta (você precisa de um <b>código de convite</b>). Dá para treinar sem conta, mas aí os dados ficam só neste celular.'},
- {t:'Escolha o treino e preencha',x:'Use as abas <b>A, B, C...</b> para escolher o treino do dia. Em cada série, digite o <b>peso (kg)</b> e as <b>repetições</b>. O <b>RIR</b> é opcional: 0 = foi até a falha, 5 = sobrou bastante.'},
- {t:'A última vez é o seu guia',x:'Os números em <b>cinza</b> mostram o que você fez da última vez. O botão <b>Repetir última</b> copia tudo de uma vez. Séries deixadas em branco são ignoradas, então não precisa apagar nada.'},
- {t:'Registre o treino',x:'O botão no fim da tela salva tudo na sua conta, e a barrinha acima dele mostra quantas séries você já fez. Sem internet, o treino fica guardado no celular e é enviado depois.'},
- {t:'Veja o progresso e ajuste do seu jeito',x:'Na aba <b>Painel</b> estão o resumo, o calendário, os recordes e a evolução de cada exercício. Em <b>Editar este treino</b> e <b>Divisões</b> você muda exercícios e cria outras divisões. Para rever esta ajuda: <b>Config</b>, <b>Ver tutorial</b>.'}
-];
-let TI=0;
-function tutR(){const o=TUT[TI],last=TI===TUT.length-1;$('#tutc').innerHTML=`<div class="tpn">${TI+1} de ${TUT.length}</div><h2 class="tpt">${o.t}</h2><p class="tpx">${o.x}</p>`;
-  $('#tutd').innerHTML=TUT.map((_,k)=>`<i class="${k===TI?'on':''}"></i>`).join('');
-  $('#tutp').textContent=TI?'Voltar':'Pular';$('#tutn').textContent=last?(SS?'Começar':'Entrar'):'Próximo'}
-function openTut(){TI=0;tutR();if(!$('#tut').open)$('#tut').showModal()}
-$('#tutp').onclick=()=>{if(TI){TI--;tutR()}else $('#tut').close()};
-$('#tutn').onclick=()=>{if(TI<TUT.length-1){TI++;tutR()}else{const need=!SS;$('#tut').close();if(need)openAuth()}};
-$('#tut').addEventListener('close',()=>S('tut',1));
-$('#tutb').onclick=openTut;
+/* ===== tour guiado ===== */
+const TR=(()=>{
+  const IC={
+    dumbbell:'<path d="M7 6.5v11M17 6.5v11M3.5 9.5v5M20.5 9.5v5M7 12h10"/>',
+    cal:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/>',
+    grid:'<rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2"/><rect x="13" y="13" width="7.5" height="7.5" rx="2"/>',
+    list:'<path d="M4 7h16M4 12h16M4 17h10"/>',
+    pen:'<path d="M5 19l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L9 18z"/><path d="M14.5 6.5l3 3"/>',
+    gauge:'<path d="M4.5 17a8.5 8.5 0 1 1 15 0"/><path d="M12 13l3.5-4"/>',
+    note:'<path d="M5 4.5h14v11l-4.5 4.5H5z"/><path d="M8.5 9h7M8.5 13h4"/>',
+    timer:'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4.2l2.6 1.6M9.5 3h5M12 3v3"/>',
+    check:'<path d="M5 12.5l4.5 4.5L19 7"/>',
+    chart:'<path d="M4 19l5-6 4 3 7-9"/><path d="M4 4v16h16"/>',
+    sliders:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+    layers:'<path d="M12 3.5l8.5 4.5-8.5 4.5L3.5 8z"/><path d="M3.5 12.5L12 17l8.5-4.5M3.5 16.5L12 21l8.5-4.5"/>',
+    user:'<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-4 4-6 7.5-6s6.7 2 7.5 6"/>',
+    done:'<circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.8L16.5 9.5"/>'
+  };
+  const vis=el=>{if(!el)return null;const r=el.getBoundingClientRect();return r.width>1&&r.height>1?el:null};
+  const q=s=>vis(document.querySelector(s));
+  const firstSet=()=>[...document.querySelectorAll('#main .card .set')].find(vis)||null;
+  const cardEl=()=>{const s=firstSet();return s?s.closest('.card'):null};
+  const inCard=s=>{const c=cardEl();return c?vis(c.querySelector(s)):null};
+  const hasLast=()=>Object.keys(last||{}).some(k=>k.indexOf('o|')!==0);
+  const loading=()=>!!document.querySelector('#main .ldfig');
+  const STEPS=[
+    {i:'dumbbell',hero:1,t:'Bem-vindo ao seu diário de treino',x:'Um tour de cerca de 1 minuto pelas telas do app. Eu destaco cada parte e explico para que serve.'},
+    {i:'cal',t:'Escolha o dia e a divisão',x:'A data já vem como hoje. Mude se for lançar um treino de outro dia. A lista ao lado troca a divisão de treino (ABC, PPL…), e cada divisão tem os próprios treinos.',f:()=>[q('#data'),q('#dvsel')]},
+    {i:'grid',t:'Um treino por aba',x:'Toque na letra do treino de hoje. A cor do app acompanha a aba, para você sempre saber onde está. A última aba, <b>Painel</b>, mostra seu progresso.',f:()=>[q('#tabs')]},
+    {i:'list',ok:()=>cur().ex.length>0,t:'Um cartão por exercício',x:'No topo ficam o nome, a meta de repetições e o botão de play, que abre a demonstração do movimento. <b>Repetir última</b> preenche tudo com o que você fez da última vez. Quando as séries terminam, o cartão recolhe sozinho.',f:()=>[inCard('.ch')]},
+    {i:'pen',ok:()=>cur().ex.length>0,t:'Anote peso e repetições',x:()=>'Digite o <b>peso (kg)</b> e as <b>repetições</b> de cada série. '+(hasLast()?'Os números em cinza são o que você fez da última vez: é só tentar igualar ou superar. ':'Depois do primeiro treino, os números em cinza passam a mostrar o que você fez da última vez. ')+'Séries em branco são ignoradas.',f:()=>[firstSet()]},
+    {i:'gauge',ok:()=>cur().ex.length>0,t:'RIR: quanto sobrou',x:'O <b>RIR</b> é opcional. Toque no botão e diga quantas repetições ainda sobravam: <b>0</b> = foi até a falha, <b>5</b> = sobrou bastante. Ajuda a saber se a carga está certa.',f:()=>[inCard('.set .rir')]},
+    {i:'note',ok:()=>cur().ex.length>0,t:'Observações do exercício',x:'Anote o que importar: ajuste do banco, dor, carga que pesou. Na próxima vez, sua última observação aparece aqui como lembrete.',f:()=>[inCard('.obs')]},
+    {i:'timer',ok:()=>RC.m()!=='n',t:'Cronômetro de descanso',x:f=>{const m=RC.m();
+      if(m==='b')return f?'Toque em <b>Iniciar série</b> ao começar e em <b>Terminar série</b> ao acabar. O descanso começa sozinho, o aviso toca no fim e o app guarda o tempo de cada série. O modo se escolhe em Config.':'Quando você estiver treinando, o cronômetro aparece aqui embaixo: toque em <b>Iniciar série</b> ao começar e em <b>Terminar série</b> ao acabar. O descanso começa sozinho e o aviso toca no fim. O modo se escolhe em Config.';
+      if(m==='a')return 'No modo automático, o descanso começa quando você anota as repetições. Se quiser iniciar na mão, toque neste botão. O modo se escolhe em Config.';
+      return 'Toque neste botão para iniciar o descanso entre as séries. O aviso toca quando o tempo acabar. O modo se escolhe em Config.'},
+      f:()=>[q('#rt')||q('#rtb')]},
+    {i:'check',t:'Registre ao terminar',x:()=>'A barra mostra seu avanço em cada exercício. O botão salva todas as séries preenchidas '+(SS?'na sua conta. Sem internet, o treino fica guardado no celular e é enviado depois.':'neste celular. Com uma conta, você vê tudo em qualquer aparelho.'),f:()=>[q('#bar .wp'),q('#go')]},
+    {i:'chart',sc:'p',t:'Painel: sua evolução',x:()=>document.querySelector('#main > .row')?'<b>Grupos</b> mostra quantas séries você fez por músculo, <b>Exercícios</b> mostra a evolução de cada um (com recordes) e <b>Calendário</b> mostra os dias em que treinou. Os botões <b>4 sem</b>, <b>8 sem</b> e <b>Tudo</b> mudam o período.':'Depois do seu primeiro treino registrado, o Painel mostra aqui o resumo por músculo, a evolução de cada exercício, os recordes e o calendário.',
+      f:()=>{const r=[...document.querySelectorAll('#main > .row')].slice(0,2).filter(vis);if(r.length)return r;if(loading())return[];return[...document.querySelectorAll('#main > :not(.ldfig)')].slice(0,2).filter(vis)}},
+    {i:'sliders',t:'Monte o treino do seu jeito',x:'Em <b>Editar este treino</b> você troca exercícios, séries e metas de repetição. Mudar só séries ou metas não afeta seu histórico.',f:()=>[q('#edit')]},
+    {i:'layers',t:'Divisões e imagens',x:'Em <b>Divisões</b> você cria outras divisões (como Upper e Lower) e importa a de um amigo por link ou código. O ícone de foto gera uma imagem do seu treino para compartilhar.',f:()=>[q('#dvm'),q('#galb')]},
+    {i:'user',t:'Conta e ajustes',x:()=>'Em <b>Config</b> você entra ou cria sua conta, troca a senha, escolhe o modo do cronômetro, baixa o histórico em CSV e reabre este tour quando quiser.'+(SS?'':' Sem conta, os treinos ficam só neste celular.'),f:()=>[q('#cfg')]},
+    {i:'done',hero:1,t:()=>SS?'Tudo pronto':'Falta só a sua conta',x:()=>SS?'Bom treino! Para rever este tour, abra <b>Config</b> e toque em <b>Ver tutorial</b>.':'Crie sua conta para guardar os treinos e vê-los em qualquer celular. Para rever este tour: <b>Config</b>, <b>Ver tutorial</b>.'}
+  ];
+  let act=false,I=0,list=[],t0='A',sy=0,fo=null,inr=[],SIG='',timer=0;
+  const tx=(v,a)=>typeof v==='function'?v(a):v;
+  const els=st=>(st.f?st.f():[]).filter(Boolean);
+  const box=a=>{let l=1e9,t=1e9,r=-1e9,b=-1e9;a.forEach(e=>{const k=e.getBoundingClientRect();l=Math.min(l,k.left);t=Math.min(t,k.top);r=Math.max(r,k.right);b=Math.max(b,k.bottom)});return{left:l,top:t,right:r,bottom:b,width:r-l,height:b-t}};
+  const hdrB=()=>{const h=document.querySelector('header');return getComputedStyle(h).position==='sticky'?Math.max(0,h.getBoundingClientRect().bottom):0};
+  const sa=()=>{const s=getComputedStyle($('#trsa'));return[parseFloat(s.paddingTop)||0,parseFloat(s.paddingBottom)||0]};
+  const bh=()=>document.documentElement.style.setProperty('--bh',$('#bar').offsetHeight+'px');
+  function scr(w){
+    if(w==='p'){if(T!=='_p'){T='_p';render();bh()}scrollTo({top:0,behavior:'instant'})}
+    else if(T==='_p'){T=(t0&&t0!=='_p'&&WK().some(x=>x.k===t0))?t0:WK()[0].k;render();bh();scrollTo({top:0,behavior:'instant'})}
+  }
+  function paint(){
+    const st=list[I],a=els(st),f=a.length>0,t=tx(st.t),x=tx(st.x,f),c=$('#trc'),last=I===list.length-1;
+    c.classList.toggle('hero',!!st.hero);
+    $('#tri').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[st.i]+'</svg>';
+    $('#trk').textContent=st.hero?'':(I+1)+' de '+list.length;
+    $('#trt').textContent=t;$('#trx').innerHTML=x;
+    $('#trpi').style.width=((I+1)/list.length*100)+'%';
+    $('#trb').textContent=I?'Voltar':'Agora não';
+    $('#trn').textContent=I===0?'Começar o tour':last?(SS?'Começar':'Entrar ou criar conta'):'Próximo';
+    $('#trs').hidden=I===0||last;
+    $('#trl').textContent=(st.hero?'':(I+1)+' de '+list.length+'. ')+t+'. '+x.replace(/<[^>]+>/g,'');
+    SIG=[t,x,f].join('|');
+  }
+  function decide(r,h,head){
+    const vh=innerHeight,[st,sb]=sa(),hb=hdrB(),bb=$('#bar').offsetHeight;
+    const inA=(head||r.top>=hb-1)&&r.bottom<=vh-h-sb-26;
+    const inB=r.top>=st+h+26&&r.bottom<=vh-bb+1;
+    if(inA)return'b';if(inB)return't';return(r.top+r.bottom)/2>vh/2?'t':'b'}
+  function prep(a){
+    if(a.every(e=>e.closest('header'))){scrollTo({top:0,behavior:'instant'});return}
+    if(a.every(e=>e.closest('#bar')))return;
+    for(let k=0;k<3;k++){const dy=box(a).top-(hdrB()+18);if(Math.abs(dy)<2)break;scrollBy({top:dy,behavior:'instant'})}
+  }
+  function lay(sc){
+    const st=list[I],a=els(st),h=$('#trh'),c=$('#trc'),vh=innerHeight,vw=innerWidth,ch=c.offsetHeight,cw=c.offsetWidth,[ti,bi]=sa();
+    if(!a.length){h.classList.add('nh');h.style.left=vw/2+'px';h.style.top=vh*.42+'px';h.style.width='0px';h.style.height='0px';
+      c.style.transform='translate('+(vw-cw)/2+'px,'+Math.max(ti+12,(vh-ch)/2)+'px)';return}
+    if(sc)prep(a);
+    const r=box(a),pd=7,head=a.every(e=>e.closest('header'));
+    h.classList.remove('nh');
+    h.style.left=(r.left-pd)+'px';h.style.top=(r.top-pd)+'px';h.style.width=(r.width+2*pd)+'px';h.style.height=(r.height+2*pd)+'px';
+    const side=decide(r,ch,head);
+    c.style.transform='translate('+(vw-cw)/2+'px,'+(side==='t'?ti+12:vh-ch-bi-14)+'px)';
+  }
+  function go(i){
+    I=Math.max(0,Math.min(list.length-1,i));
+    const st=list[I];scr(st.sc||'w');paint();
+    const h=$('#trh');h.classList.remove('pu');lay(true);void h.offsetWidth;h.classList.add('pu');
+    $('#trc').classList.remove('sw');void $('#trc').offsetWidth;$('#trc').classList.add('sw');
+    try{$('#trc').focus({preventScroll:true})}catch(e){}
+  }
+  const next=()=>{if(I<list.length-1)go(I+1);else close(true)};
+  const prev=()=>{if(I)go(I-1);else close(false)};
+  function kd(e){
+    if(!act)return;
+    if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close(false);return}
+    if(e.key==='Enter'&&document.activeElement===$('#trc')){e.preventDefault();next();return}
+    if(e.key==='ArrowRight'){e.preventDefault();next();return}
+    if(e.key==='ArrowLeft'){e.preventDefault();prev();return}
+    if(e.key==='Tab'){const b=[...document.querySelectorAll('#trc button')].filter(x=>!x.hidden),f=b[0],l=b[b.length-1];
+      if(!b.includes(document.activeElement)){e.preventDefault();(e.shiftKey?l:f).focus()}
+      else if(e.shiftKey&&document.activeElement===f){e.preventDefault();l.focus()}
+      else if(!e.shiftKey&&document.activeElement===l){e.preventDefault();f.focus()}}
+  }
+  function open(){
+    if(act)return;
+    list=STEPS.filter(s=>!s.ok||s.ok());
+    act=true;t0=T;sy=scrollY;fo=document.activeElement;
+    inr=['header','#main','footer','#bar'].map(s=>document.querySelector(s)).filter(e=>e&&!e.inert);inr.forEach(e=>{e.inert=true});
+    const tr=$('#tr');tr.hidden=false;
+    const h=$('#trh');h.classList.add('nt');
+    document.addEventListener('keydown',kd,true);
+    go(0);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>h.classList.remove('nt')));
+    clearInterval(timer);timer=setInterval(tick,350);
+  }
+  function tick(){
+    if(!act)return;
+    const st=list[I],a=els(st),f=a.length>0,sg=[tx(st.t),tx(st.x,f),f].join('|');
+    if(sg!==SIG){const was=SIG.endsWith('|true');paint();lay(f&&!was)}
+    else if(f){const h=$('#trh'),r=box(a),pd=7;
+      if(Math.abs(parseFloat(h.style.top)-(r.top-pd))>1||Math.abs(parseFloat(h.style.left)-(r.left-pd))>1||Math.abs(parseFloat(h.style.height)-(r.height+2*pd))>1)lay(true)}
+  }
+  function close(auth){
+    if(!act)return;act=false;clearInterval(timer);
+    $('#tr').hidden=true;inr.forEach(e=>{e.inert=false});inr=[];
+    document.removeEventListener('keydown',kd,true);
+    S('tut',1);
+    if(T!==t0){T=t0;render()}
+    scrollTo({top:sy,behavior:'instant'});
+    if(auth&&!SS)openAuth();
+    else{try{if(fo&&fo.focus&&document.contains(fo))fo.focus({preventScroll:true})}catch(e){}}
+  }
+  $('#trn').onclick=next;$('#trb').onclick=prev;$('#trs').onclick=()=>close(false);
+  const nos=e=>e.preventDefault();$('#tr').addEventListener('wheel',nos,{passive:false});$('#tr').addEventListener('touchmove',nos,{passive:false});
+  addEventListener('resize',()=>{if(act)lay(true)});
+  return{open,close,get on(){return act}};
+})();
+function openTut(){TR.open()}
+$('#tutb').onclick=()=>{const d=$('#dlg');if(d.open)d.close();setTimeout(openTut,60)};
 if(!J('tut',false))setTimeout(openTut,500);
 
 // ---- compartilhar, exportar e importar divisões
