@@ -523,6 +523,15 @@ body.rton #toast{inset:auto auto calc(var(--bh,170px) + 6px) 50%}
 @media(prefers-reduced-motion:reduce){.rtp i{transition:none}.rt.done .rtgo{animation:none}}
 
 /* ===== refinamento visual ===== */
+#au .chps{margin:12px 0 0}
+#au .btns{margin-top:14px}
+.aue{color:var(--bad)!important;font-weight:600;margin:10px 0 0}.aue:empty{display:none}
+#aut:focus{outline:none}
+.acr{display:flex;gap:8px}.acr .add{flex:1;width:auto;margin-top:8px}
+#au #aux{margin-top:10px;border-style:solid;border-width:1px;color:var(--mut)}
+.accl{font-size:15px;color:var(--ink)!important;margin:8px 0 0}
+#acc .add{margin-top:8px}
+#acc .add.sec{color:var(--mut)}
 /* cabeçalho: ao rolar, só as abas ficam fixas (libera ~110 px de tela) */
 body{padding-top:env(safe-area-inset-top)}
 body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:var(--bg);z-index:6;pointer-events:none}
@@ -626,12 +635,23 @@ dialog{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--mut) 40%,tra
   <span id="rtlive" class="rtvh" aria-live="polite"></span>
 </div>
 <div id="toast" role="status" popover="manual"></div>
+<dialog id="au" aria-labelledby="aut">
+  <h2 id="aut" tabindex="-1" autofocus style="margin:0;font:700 22px 'Barlow Condensed',sans-serif">Entrar na sua conta</h2>
+  <p id="aus" class="hint" style="margin:6px 0 0"></p>
+  <div class="chps" role="group" aria-label="Escolha"><button type="button" class="chp" id="au1" aria-pressed="true">Entrar</button><button type="button" class="chp" id="au2" aria-pressed="false">Criar conta</button></div>
+  <form id="auf" novalidate>
+    <label for="auu">E-mail ou usuário</label><input id="auu" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="60" placeholder="voce@email.com">
+    <label for="aup">Senha</label><input id="aup" type="password" autocomplete="current-password" maxlength="72" placeholder="Pelo menos 6 caracteres">
+    <div id="auc" hidden><label for="aui">Código de convite (opcional)</label><input id="aui" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="9" placeholder="XXXX-XXXX"><p id="auih" style="margin:4px 0 0"></p></div>
+    <p id="aue" class="aue" role="alert"></p>
+    <div class="btns"><button type="submit" class="ok" id="auok">Entrar</button></div>
+  </form>
+  <button type="button" class="add" id="aux">Agora não: usar só neste celular</button>
+</dialog>
 <dialog id="dlg">
-  <h2 style="margin:0;font:700 22px 'Barlow Condensed',sans-serif">Ligação com a planilha</h2>
+  <h2 style="margin:0;font:700 22px 'Barlow Condensed',sans-serif">Conta e ajustes</h2>
+  <div id="acc"></div>
   <label for="nome">Seu nome (aparece na imagem de compartilhar)</label><input id="nome" maxlength="24" autocomplete="off" autocapitalize="words" placeholder="Ex.: Davi">
-  <label for="url">Link do Apps Script (termina em /exec)</label><input id="url" inputmode="url" autocapitalize="off" autocomplete="off">
-  <label for="tok">Senha</label><input id="tok" autocapitalize="off" autocomplete="off">
-  <label for="edp">Senha de edição (opcional)</label><input id="edp" autocapitalize="off" autocomplete="off"><p id="edst" style="font-weight:600;color:var(--ink)"></p><p>A senha é a mesma que está no início do código do Apps Script (constante SENHA). A senha de edição só é necessária se você preencher SENHA_EDICAO no código: sem ela, o aparelho registra treinos mas não altera o plano.</p>
   <label for="bis">Séries indiretas (Painel e Divisões)</label><select id="bis"><option value="d">Só diretas</option><option value="p">Padrão ×0,5 (recomendado pela ciência)</option><option value="a">Ajustado por exercício (estimativa)</option></select><p class="hint" style="margin:4px 0 0">Define se o estímulo dos músculos que ajudam no movimento (como tríceps no supino) entra na conta das séries por músculo.</p>
   <label class="wlrow" for="wlc"><input type="checkbox" id="wlc"><span><b>Manter a tela acesa no treino</b><small>A tela não apaga sozinha enquanto você está numa aba de treino. Gasta um pouco mais de bateria.</small></span></label>
   <label for="rtMd">Cronômetro do treino</label><select id="rtMd"><option value="b">Com botões: Iniciar e Terminar série</option><option value="a">Automático: descanso ao anotar as repetições</option><option value="0">Só manual: botão de cronômetro</option><option value="n">Sem cronômetro</option></select>
@@ -648,7 +668,7 @@ dialog{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--mut) 40%,tra
   </details>
   <button class="add" id="tutb" type="button">Ver tutorial</button>
   <button class="add" id="csv" type="button">Baixar histórico (CSV)</button>
-  <div class="btns"><button id="x">Cancelar</button><button class="ok" id="save">Salvar e testar</button></div>
+  <div class="btns"><button id="x">Cancelar</button><button class="ok" id="save">Salvar</button></div>
 </dialog>
 <dialog id="ed">
   <h2 id="edt" style="margin:0;font:700 22px 'Barlow Condensed',sans-serif">Editar treino</h2>
@@ -693,7 +713,7 @@ const DEF=(()=>{const o={t:0};for(const k of 'ABC')o[k]={n:NOME[k],ex:EX[k]};ret
 const $=s=>document.querySelector(s), J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}}, S=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 let T=localStorage.getItem('t')||'A', last=J('last',{}), busy=false, P=mig(J('plano',null)), E=null, ED=J('ed',false);
 function mig(p){if(p&&p.divs)return p;const g=k=>p&&p[k]?p[k]:DEF[k];return{t:(p&&p.t)||0,divs:[{id:'abc',nome:'ABC',treinos:['A','B','C'].map(k=>({k,n:g(k).n,ex:g(k).ex}))}]}}
-const canEdit=()=>!ED||!!J('cfg',{}).ed;
+const canEdit=()=>true;
 const DV=()=>P.divs.find(d=>d.id===localStorage.getItem('ativa'))||P.divs[0],WK=()=>DV().treinos,cur=()=>WK().find(w=>w.k===T)||WK()[0];
 const COLS=['#f97316','#3b82f6','#10b981','#e11d48','#d97706','#0d9488','#8b5cf6'],dk=()=>'d'+DV().id+'|'+T;
 function fixT(){if(T!=='_p'&&!WK().some(w=>w.k===T))T=WK()[0].k;localStorage.setItem('t',T)}
@@ -734,7 +754,7 @@ $('#dma').onclick=()=>dmSet(null);$('#dmn').onclick=()=>dmSet('-');$('#dmx').onc
 function tabs(){ $('#tabs').innerHTML=WK().map(w=>`<button class="tab" role="tab" data-k="${w.k}" aria-selected="${w.k==T}">${w.k}<small>${esc(w.n)}</small></button>`).join('')+`<button class="tab" role="tab" data-k="_p" aria-selected="${T=='_p'}">Painel<small>progresso</small></button>`;}
 function render(){
   document.body.dataset.t=T; document.body.style.setProperty('--acc',T==='_p'?'#8b5cf6':COLS[Math.max(0,WK().findIndex(w=>w.k===T))%COLS.length]); tabs(); renderDivBar(); if(T==='_p')return painel(); const d=dr(); let h='';
-  if(!J('cfg',{}).url) h+='<div class="banner sm"><span>Sem planilha: treinos só neste celular.</span><button id="lig">Ligar</button></div>';
+  if(!SS) h+='<div class="banner sm"><span>Sem conta: treinos só neste celular.</span><button id="lig">Entrar</button></div>';
   if(!standalone()&&!J('noinst',false)&&(DIP||ios()))h+='<div class="banner inst"><span style="flex:1 1 180px">Instale o app na tela inicial para abrir mais rápido e usar sem internet.</span><button id="inst">'+(DIP?'Instalar':'Como instalar')+'</button><button class="sec" id="instx">Agora não</button></div>';
   h+='<div class="ses" id="ses"></div>';
   {let t0=J('hint0',0);if(!t0){t0=Date.now();S('hint0',t0)}
@@ -771,7 +791,7 @@ addEventListener('focusin',e=>{const c=e.target.closest&&e.target.closest('#main
 document.addEventListener('click',e=>{
   const c=e.target.closest('#main .card.fin');
   if(c&&e.target.closest('.ch')&&!e.target.closest('button')){c.classList.toggle('op');return}
-  if(e.target.id==='lig'){$('#cfg').click();return}
+  if(e.target.id==='lig'){openAuth();return}
   if(e.target.id==='hintx'){S('hintx',true);e.target.closest('.hint').remove()}});
 function pend(){const p=J('pend',[]),b=$('#pend');b.hidden=!p.length;b.textContent=p.length+' a enviar'}
 
@@ -979,42 +999,75 @@ $('#main').addEventListener('click',e=>{const b=e.target.closest('[data-rep]');i
   if(!any)return toast('Ainda não há registro anterior desse exercício.');
   S(dk(),d);render()});
 
-async function post(rows){const c=J('cfg',{});
-  const r=await fetch(c.url,{method:'POST',body:JSON.stringify({senha:c.tok,rows})});const j=await r.json();if(!j.ok)throw new Error(j.erro||'erro');return j}
-async function puxar(){const c=J('cfg',{});if(!c.url)return false;
-  const r=await fetch(c.url+'?senha='+encodeURIComponent(c.tok||''));const j=await r.json();if(!j.ok)throw new Error(j.erro||'erro');
-  last=j.ultimas||{};S('last',last);ED=!!j.edicao;S('ed',ED);if(j.plano&&j.plano.t>(P.t||0)){P=mig(j.plano);S('plano',P);fixT()}return true}
-async function reenviar(){if(localStorage.getItem('planoPend'))sendPlano();const p=J('pend',[]);if(!p.length||!J('cfg',{}).url)return;
+/* ===== conta e servidor (Supabase) ===== */
+const SBU='https://ldgljhfjhnvnutupmodm.supabase.co',SBK='sb_publishable_KuqBpAO-pwYFeJH3x1VYwA_FNhBjlHC',SBOK=!/__SB/.test(SBU+SBK),EM=u=>u+'@treino.app';
+let SS=J('sbs',null);
+const uuid=()=>crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:r&3|8).toString(16)});
+const sbErr=(m,x={})=>Object.assign(new Error(m),x);
+function sbSet(j){SS={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,uid:(j.user&&j.user.id)||(SS&&SS.uid),u:String((j.user&&j.user.email)||(SS&&SS.u)||'').replace(/@treino\.app$/,'')};S('sbs',SS)}
+function sbOut(aviso){SS=null;localStorage.removeItem('sbs');if(aviso){toast('Sua sessão expirou. Entre de novo (Config).');try{render()}catch(e){}}}
+async function sbAuth(path,body,method,at){let r;
+  try{r=await fetch(SBU+'/auth/v1/'+path,{method:method||'POST',headers:Object.assign({apikey:SBK,'Content-Type':'application/json'},at?{Authorization:'Bearer '+at}:{}),body:JSON.stringify(body)})}catch(e){throw new TypeError('rede')}
+  const j=await r.json().catch(()=>({}));if(r.status>=500)throw new TypeError('servidor');
+  if(!r.ok)throw sbErr(j.msg||j.message||j.error_description||('erro '+r.status),{code:j.error_code||j.code||'',status:r.status});return j}
+let sbR=null;
+function sbRef(){if(!sbR)sbR=(async()=>{try{const j=await sbAuth('token?grant_type=refresh_token',{refresh_token:SS.rt});sbSet(j)}
+  catch(e){if(e.status===400||e.status===401||e.status===403){sbOut(true);throw sbErr('login',{login:1})}throw e}finally{sbR=null}})();return sbR}
+async function sbTok(){if(!SS)throw sbErr('login',{login:1});if(SS.exp-Date.now()<90e3)await sbRef();if(!SS)throw sbErr('login',{login:1});return SS.at}
+async function sbq(path,o){o=o||{};
+  for(let t=0;t<2;t++){const at=await sbTok();let r;
+    try{r=await fetch(SBU+'/rest/v1/'+path,{method:o.method||'GET',signal:o.signal,headers:Object.assign({apikey:SBK,Authorization:'Bearer '+at},o.body!==undefined?{'Content-Type':'application/json'}:{},o.h||{}),body:o.body===undefined?undefined:JSON.stringify(o.body)})}
+    catch(e){if(e&&e.name==='AbortError')throw e;throw new TypeError('rede')}
+    if(r.status===401&&t===0){SS.exp=0;continue}
+    if(r.status>=500)throw new TypeError('servidor '+r.status);
+    if(!r.ok){let m='';try{const j=await r.json();m=j.message||j.hint||''}catch(e){}throw sbErr(m||('erro '+r.status),{status:r.status})}
+    return r}}
+async function post(rows){
+  const b=rows.map(r=>({id:r.id||uuid(),data:r.data,treino:r.treino,exercicio:r.exercicio,serie:r.serie,meta:r.meta||null,peso:r.peso,reps:r.reps,obs:r.obs||null,rir:(r.rir===''||r.rir==null)?null:r.rir}));
+  await sbq('sets?on_conflict=id',{method:'POST',body:b,h:{Prefer:'resolution=ignore-duplicates,return=minimal'}})}
+async function puxar(){if(!SS)return false;
+  const [u,pl]=await Promise.all([sbq('rpc/ultimas',{method:'POST',body:{}}).then(r=>r.json()),sbq('plans?select=plano&limit=1').then(r=>r.json())]);
+  last=u||{};S('last',last);ED=false;S('ed',false);
+  const sp=pl[0]&&pl[0].plano;
+  if(sp&&sp.t>(P.t||0)){P=mig(sp);S('plano',P);fixT()}
+  else if((P.t||0)>0&&(!sp||P.t>sp.t))sendPlano();
+  return true}
+async function reenviar(){if(localStorage.getItem('planoPend'))sendPlano();const p=J('pend',[]);if(!p.length||!SS)return;
+  p.forEach(g=>g.forEach(r=>{if(!r.id)r.id=uuid()}));S('pend',p);
   try{await post(p.flat());S('pend',[]);pend();toast('Treinos pendentes enviados.');puxar().then(render).catch(()=>{})}catch(e){}}
+async function histSrv(sig){const out=[];
+  for(let o=0;;o+=1000){const r=await sbq('sets?select=data,treino,exercicio,serie,meta,peso,reps,obs,rir&order=data.asc,created_at.asc,id.asc&limit=1000&offset='+o,{signal:sig}),a=await r.json();
+    for(const x of a)out.push([x.data,x.treino,x.exercicio,x.serie,x.meta||'',x.peso,x.reps,x.obs||'',x.rir==null?'':x.rir]);if(a.length<1000)break}
+  return out}
 
 $('#go').onclick=async()=>{
   const d=dr(),rows=[];let bad=null;
   cur().ex.forEach(([ex,q,meta])=>{let o=d['o:'+ex]||'';
     for(let s=1;s<=q;s++){const v=d[ex+'|'+s]||['',''];if(v[0]===''&&v[1]==='')continue;
       if(v[0]===''||v[1]===''||isNaN(num(v[0]))||isNaN(num(v[1]))||(v[2]!==undefined&&v[2]!==''&&(isNaN(num(v[2]))||num(v[2])<0))){bad=bad||{k:ex+'|'+s,j:v[0]===''||isNaN(num(v[0]))?0:(v[1]===''||isNaN(num(v[1])))?1:2};continue}
-      rows.push({data:$('#data').value,treino:DV().id==='abc'?T:DV().id+'/'+T,exercicio:ex,serie:s,meta,peso:num(v[0]),reps:num(v[1]),rir:(v[2]===undefined||v[2]==='')?'':num(v[2]),obs:o});o=''}});
+      rows.push({id:uuid(),data:$('#data').value,treino:DV().id==='abc'?T:DV().id+'/'+T,exercicio:ex,serie:s,meta,peso:num(v[0]),reps:num(v[1]),rir:(v[2]===undefined||v[2]==='')?'':num(v[2]),obs:o});o=''}});
   if(bad){const i=document.querySelector(`[data-k="${bad.k}"][data-j="${bad.j}"]`);i.classList.add('bad');i.scrollIntoView({block:'center'});i.focus();
     return toast(bad.j===2?'RIR inválido: escolha de 0 a 5.':bad.j?'Falta o número de repetições.':'Falta o peso. Se for só o corpo, digite 0.')}
   if(!rows.length)return;
   busy=true;count();showLd('Enviando seu treino…','Só um instante');
   try{
-  let H=J('hist',[]),fin=0;const c0=J('cfg',{});
-  if(c0.url&&navigator.onLine!==false&&(!H.length||Date.now()-J('histT',0)>216e5)){try{H=await carregarHist(2500)}catch(e){}}
+  let H=J('hist',[]),fin=0;
+  if(SS&&navigator.onLine!==false&&(!H.length||Date.now()-J('histT',0)>216e5)){try{H=await carregarHist(2500)}catch(e){}}
   const D=fimData(rows,H),pp=poster(D).catch(()=>null);
   try{
-    if(!J('cfg',{}).url)throw new TypeError('sem link');
+    if(!SS)throw new TypeError('sem conta');
     await post(rows);fin=1;const mn=rtEnd();localStorage.removeItem(dk());toast(rows.length+' séries registradas'+(mn>=5?' em '+mn+' min':'')+'. Bom treino!');
     puxar().catch(()=>{});carregarHist(8000).catch(()=>{});
   }catch(e){
-    if(e instanceof TypeError){fin=2;rtEnd();S('pend',[...J('pend',[]),rows]);localStorage.removeItem(dk());pend();toast('Sem conexão: treino guardado no celular e enviado depois.')}
-    else{toast('A planilha recusou: '+e.message)}
+    if(e instanceof TypeError||e.login){fin=2;rtEnd();S('pend',[...J('pend',[]),rows]);localStorage.removeItem(dk());pend();toast('Sem conexão: treino guardado no celular e enviado depois.')}
+    else{toast('O servidor recusou: '+e.message)}
   }
   busy=false;render();
   if(fin){setLd('Montando sua imagem…','Quase pronto');await fimShow(D,fin===2,pp)}
   }finally{hideLd();busy=false;count()}
 };
-async function carregarHist(ms){const c=J('cfg',{});if(!c.url)return J('hist',[]);const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),ms);
-  try{const r=await fetch(c.url+'?senha='+encodeURIComponent(c.tok||'')+'&acao=historico',{signal:ac.signal}),j=await r.json();if(j.ok&&j.linhas){S('hist',j.linhas);S('histT',Date.now());return j.linhas}}finally{clearTimeout(tm)}return J('hist',[])}
+async function carregarHist(ms){if(!SS)return J('hist',[]);const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),ms);
+  try{const h=await histSrv(ac.signal);S('hist',h);S('histT',Date.now());return h}finally{clearTimeout(tm)}}
 function showLd(t,u){$('#ldq').textContent=qRand();$('#ldt').textContent=t;$('#lds').textContent=u||'';$('#ld').hidden=false}
 function setLd(t,u){$('#ldt').textContent=t;$('#lds').textContent=u||''}
 function hideLd(){$('#ld').hidden=true}
@@ -1120,13 +1173,13 @@ function galData(e,all){const i=treinoInfo(e.t),H=all.filter(o=>o.d<e.d).map(o=>
 let GC=null;
 const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
 function galRender(){const g=$('#gall'),v=$('#gdt').value;GC=galDays();const {all,days}=GC;
-  if(!days.length){g.innerHTML='<p class="sub" style="text-align:center;margin:18px 0">Ainda não há treinos no histórico. Registre um treino ou ligue a planilha em Config.</p>';return}
+  if(!days.length){g.innerHTML='<p class="sub" style="text-align:center;margin:18px 0">Ainda não há treinos no histórico. Registre um treino ou entre na sua conta.</p>';return}
   const L=v?days.filter(e=>e.d===v):days.slice(0,30);
   if(!L.length){g.innerHTML=`<p class="sub" style="text-align:center;margin:18px 0">Nenhum treino registrado em ${pd(v).toLocaleDateString('pt-BR')}.</p>`;return}
   g.innerHTML=(v?'':'<h3 class="gh">Últimos treinos</h3>')+L.map(e=>{const D=galData(e,all),i=treinoInfo(e.t),dt=cap(pd(e.d).toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short'}).replace(/\./g,''));
     return `<button class="gr${D.prs?' pr':''}" data-gd="${esc(e.k)}" style="--k:${i.acc}"><i class="gk">${i.nome==='Histórico'?'H':esc(i.T)}</i><span><b>${esc(dt)}</b><small>${esc(i.nome)} · ${D.tl[1][0]} séries · ${D.L.length} exerc.</small></span>${D.prs?`<em>${D.prs} PR</em>`:''}</button>`}).join('')}
 async function galOpen(){const f=$('#gdt');f.max=hoje();f.value='';galRender();$('#gal').showModal();$('#gal').scrollTop=0;
-  if(J('cfg',{}).url&&navigator.onLine!==false){try{await carregarHist(4000);if($('#gal').open)galRender()}catch(e){}}}
+  if(SS&&navigator.onLine!==false){try{await carregarHist(4000);if($('#gal').open)galRender()}catch(e){}}}
 function galPick(k){const e=GC&&GC.days.find(q=>q.k===k);if(e)showPoster(galData(e,GC.all),false)}
 $('#galb').onclick=galOpen;
 $('#galx').onclick=()=>$('#gal').close();
@@ -1138,16 +1191,13 @@ $('#fim').addEventListener('click',async e=>{const id=e.target.id;
   else if(id==='fims'){const f=new File([FB],FN,{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:'Meu treino'});else baixar()}catch(err){if(err&&err.name!=='AbortError')baixar()}}});
 $('#fim').addEventListener('close',()=>{if(FU){URL.revokeObjectURL(FU);FU=''}});
 $('#pend').onclick=reenviar;
-$('#cfg').onclick=()=>{const c=J('cfg',{});$('#edst').textContent=ED?'Proteção de edição: ATIVA no Apps Script.':'Proteção de edição: DESLIGADA (SENHA_EDICAO vazia ou versão antiga do Code.gs publicada).';$('#nome').value=J('nome','');$('#url').value=c.url||'';$('#tok').value=c.tok||'';$('#edp').value=c.ed||'';$('#dlg').showModal()};
+$('#cfg').onclick=()=>{$('#nome').value=J('nome','');accUI();$('#dlg').showModal()};
 $('#x').onclick=()=>$('#dlg').close();
-$('#save').onclick=async()=>{S('nome',$('#nome').value.trim().slice(0,24));S('cfg',{url:$('#url').value.trim(),tok:$('#tok').value.trim(),ed:$('#edp').value.trim()});$('#dlg').close();
-  if(!$('#url').value.trim()){toast('Nome salvo.');return}
-  try{await puxar();toast('Planilha conectada.'+(ED?' Proteção de edição ativa.':''));render();reenviar()}catch(e){toast('Não conectou: '+(e.message==='senha'?'senha incorreta.':'confira o link e a implantação.'))}};
+$('#save').onclick=()=>{S('nome',$('#nome').value.trim().slice(0,24));$('#dlg').close();toast('Salvo.')};
 
 const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-async function sendPlano(){const c=J('cfg',{});if(!c.url)return false;
-  try{const r=await fetch(c.url,{method:'POST',body:JSON.stringify({senha:c.tok,edicao:c.ed||'',plano:P})});const j=await r.json();
-    if(j.erro==='edicao'){localStorage.removeItem('planoPend');toast('Senha de edição incorreta: a planilha não aceitou a alteração.');P.t=0;S('plano',P);puxar().catch(()=>{}).then(render);return false}if(!j.ok)throw new Error(j.erro||'x');localStorage.removeItem('planoPend');return true}
+async function sendPlano(){if(!SS)return false;
+  try{await sbq('plans?on_conflict=user_id',{method:'POST',body:{user_id:SS.uid,plano:P,updated_at:new Date().toISOString()},h:{Prefer:'resolution=merge-duplicates,return=minimal'}});localStorage.removeItem('planoPend');return true}
   catch(e){localStorage.setItem('planoPend','1');return false}}
 const EO=new WeakSet(),RPS=['6–8','8–12','12–15','15–20'];
 function edList(){const n=E.ex.length,ts=E.ex.reduce((a,r)=>a+(parseInt(r[1])||0),0);
@@ -1176,7 +1226,7 @@ $('#eds').onclick=async()=>{
   const nomes=ex.map(r=>r[0].toLowerCase());if(new Set(nomes).size!==nomes.length)return toast('Dois exercícios com o mesmo nome neste treino.');
   const w=cur();w.n=(E.n||'').trim()||('Treino '+T);w.ex=ex.map(r=>r[5]||r[4]?r:r[3]?r.slice(0,4):r.slice(0,3));P.t=Date.now();S('plano',P);
   $('#ed').close();render();
-  toast(await sendPlano()?'Treino salvo e guardado na planilha.':'Treino salvo neste celular. A cópia na planilha vai quando der.')};
+  toast(await sendPlano()?'Treino salvo e guardado na sua conta.':SS?'Treino salvo neste celular. A cópia na conta vai quando der.':'Treino salvo neste celular.')};
 
 let PER=(v=>[28,56,0].includes(v)?v:56)(J('per',56)),EXS=J('exs',''),EMET=J('emet','c'),VOL='t',OPEN=null,OG=new Set(),BI=(v=>v===true?'p':v===false?'d':['d','p','a'].includes(v)?v:'p')(J('bi','p')),BM=(v=>['n','v','f','r','u'].includes(v)?v:'n')(J('bm','n')),BR=null,GF='',PTAB=(v=>['g','e','c'].includes(v)?v:'g')(J('ptab','g')),AV='';
 $('#bis').value=BI;$('#bis').addEventListener('change',e=>{BI=e.target.value;S('bi',BI);if(T==='_p')drawPainel();if($('#dv').open)dvList()});
@@ -1239,12 +1289,11 @@ function ldRun(){const f=document.querySelector('.ldfig');if(!f||matchMedia('(pr
     pts=LFR.map((q,i)=>[q[0]+(LFT[i][0]-q[0])*u,q[1]+(LFT[i][1]-q[1])*u]);
     arms.forEach(a=>a.setAttribute('d',P(pts,a.dataset.m==='1')));bar.setAttribute('transform','translate(0,'+(-34*u).toFixed(1)+')');sh.style.transform='scaleX('+(1-.16*u).toFixed(3)+')';requestAnimationFrame(fr)})(t0)}
 async function painel(){
-  const c=J('cfg',{}),m=$('#main');
-  if(!c.url){AV='Planilha não ligada: o painel mostra só os treinos guardados neste celular.';drawPainel();return}
+  const m=$('#main');
+  if(!SS){AV='Sem conta: o painel mostra só os treinos guardados neste celular.';drawPainel();return}
   m.innerHTML=ldFig('Carregando seu painel');ldRun();AV='';
-  try{const r=await fetch(c.url+'?senha='+encodeURIComponent(c.tok||'')+'&acao=historico');const j=await r.json();
-    if(!j.ok)throw new Error(j.erro||'erro');if(!j.linhas)throw new Error('versao');S('hist',j.linhas);S('histT',Date.now())}
-  catch(e){AV=e.message==='versao'?'Atualize o Code.gs no Apps Script (nova versão) para o painel mostrar os dados.':e.message==='senha'?'Senha incorreta em Config.':'Sem conexão: mostrando os últimos dados salvos no celular.'}
+  try{const h=await histSrv();S('hist',h);S('histT',Date.now())}
+  catch(e){AV=e.login?'Sua sessão expirou. Entre de novo em Config.':'Sem conexão: mostrando os últimos dados salvos no celular.'}
   if(T!=='_p')return;drawPainel()}
 const BODY=(()=>{
   const f=n=>Math.round(n*10)/10;
@@ -1533,27 +1582,27 @@ addEventListener('appinstalled',()=>{DIP=null;toast('App instalado.');render()})
 $('#main').addEventListener('click',e=>{const t=e.target;
   if(t.id==='inst'){if(DIP){DIP.prompt();DIP.userChoice.then(()=>{DIP=null;render()})}else toast('No iPhone: toque em Compartilhar e depois em "Adicionar à Tela de Início".')}
   else if(t.id==='instx'){S('noinst',true);render()}});
-$('#csv').onclick=async()=>{const c=J('cfg',{});if(!c.url)return toast('Ligue a planilha primeiro (link e senha).');
-  try{const r=await fetch(c.url+'?senha='+encodeURIComponent(c.tok||'')+'&acao=historico'),j=await r.json();if(!j.ok||!j.linhas)throw 0;
+$('#csv').onclick=async()=>{if(!SS)return toast('Entre na sua conta primeiro.');
+  try{const L=await histSrv();
     const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',H=['Data','Treino','Exercício','Série','Meta reps','Peso (kg)','Reps feitas','Observação','RIR'];
-    const csv='\ufeff'+[H,...j.linhas].map(l=>l.map(q).join(';')).join('\r\n'),a=document.createElement('a');
+    const csv='\ufeff'+[H,...L].map(l=>l.map(q).join(';')).join('\r\n'),a=document.createElement('a');
     a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='treinos.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Histórico baixado.')}
-  catch(e){toast('Não consegui baixar. Confira a conexão e se o Code.gs está atualizado.')}};
+  catch(e){toast('Não consegui baixar. Confira a conexão.')}};
 
 const TUT=[
- {t:'Bem-vindo ao seu diário de treino',x:'Aqui você registra cada série, acompanha sua evolução e deixa tudo salvo na sua planilha do Google. Para começar, ligue a planilha: toque em <b>Config</b>, no topo, e cole o <b>link</b> e a <b>senha</b> que você recebeu.'},
+ {t:'Bem-vindo ao seu diário de treino',x:'Aqui você registra cada série, acompanha sua evolução e deixa tudo salvo na sua conta, para ver em qualquer celular. Para começar, entre ou crie sua conta (você precisa de um <b>código de convite</b>). Dá para treinar sem conta, mas aí os dados ficam só neste celular.'},
  {t:'Escolha o treino e preencha',x:'Use as abas <b>A, B, C...</b> para escolher o treino do dia. Em cada série, digite o <b>peso (kg)</b> e as <b>repetições</b>. O <b>RIR</b> é opcional: 0 = foi até a falha, 5 = sobrou bastante.'},
  {t:'A última vez é o seu guia',x:'Os números em <b>cinza</b> mostram o que você fez da última vez. O botão <b>Repetir última</b> copia tudo de uma vez. Séries deixadas em branco são ignoradas, então não precisa apagar nada.'},
- {t:'Registre o treino',x:'O botão no fim da tela envia tudo para a planilha, e a barrinha acima dele mostra quantas séries você já fez. Sem internet, o treino fica guardado no celular e é enviado depois.'},
+ {t:'Registre o treino',x:'O botão no fim da tela salva tudo na sua conta, e a barrinha acima dele mostra quantas séries você já fez. Sem internet, o treino fica guardado no celular e é enviado depois.'},
  {t:'Veja o progresso e ajuste do seu jeito',x:'Na aba <b>Painel</b> estão o resumo, o calendário, os recordes e a evolução de cada exercício. Em <b>Editar este treino</b> e <b>Divisões</b> você muda exercícios e cria outras divisões. Para rever esta ajuda: <b>Config</b>, <b>Ver tutorial</b>.'}
 ];
 let TI=0;
 function tutR(){const o=TUT[TI],last=TI===TUT.length-1;$('#tutc').innerHTML=`<div class="tpn">${TI+1} de ${TUT.length}</div><h2 class="tpt">${o.t}</h2><p class="tpx">${o.x}</p>`;
   $('#tutd').innerHTML=TUT.map((_,k)=>`<i class="${k===TI?'on':''}"></i>`).join('');
-  $('#tutp').textContent=TI?'Voltar':'Pular';$('#tutn').textContent=last?(J('cfg',{}).url?'Começar':'Ligar planilha'):'Próximo'}
+  $('#tutp').textContent=TI?'Voltar':'Pular';$('#tutn').textContent=last?(SS?'Começar':'Entrar'):'Próximo'}
 function openTut(){TI=0;tutR();if(!$('#tut').open)$('#tut').showModal()}
 $('#tutp').onclick=()=>{if(TI){TI--;tutR()}else $('#tut').close()};
-$('#tutn').onclick=()=>{if(TI<TUT.length-1){TI++;tutR()}else{const need=!J('cfg',{}).url;$('#tut').close();if(need)$('#cfg').click()}};
+$('#tutn').onclick=()=>{if(TI<TUT.length-1){TI++;tutR()}else{const need=!SS;$('#tut').close();if(need)openAuth()}};
 $('#tut').addEventListener('close',()=>S('tut',1));
 $('#tutb').onclick=openTut;
 if(!J('tut',false))setTimeout(openTut,500);
@@ -1608,7 +1657,75 @@ $('#rp').addEventListener('click',e=>{const t=e.target,b=t.closest('[data-r]');
 $('#data').value=hoje();
 addEventListener('online',reenviar);
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-render();pend();puxar().then(render).catch(()=>{});reenviar();if(J('cfg',{}).url)carregarHist(8000).catch(()=>{});
+render();pend();puxar().then(render).catch(()=>{});reenviar();if(SS)carregarHist(8000).catch(()=>{});
+if(SBOK&&!SS&&J('tut',false)&&!J('semconta',false))setTimeout(()=>openAuth('in',J('cfg',{}).url?'O app agora usa contas. Crie a sua e, se tiver um código de convite, use-o para trazer seu histórico antigo.':''),700);
+
+/* ===== entrar / criar conta ===== */
+let AM='in';
+const aErr=t=>{$('#aue').textContent=t||''};
+function setModo(m,msg){AM=m;$('#au1').setAttribute('aria-pressed',String(m==='in'));$('#au2').setAttribute('aria-pressed',String(m==='up'));$('#auc').hidden=m!=='up';
+  $('#auok').textContent=m==='in'?'Entrar':'Criar conta';$('#aup').autocomplete=m==='in'?'current-password':'new-password';$('#aut').textContent=m==='in'?'Entrar na sua conta':'Criar sua conta';
+  $('#aus').textContent=msg||(m==='in'?'Seus treinos ficam salvos na conta e aparecem em qualquer celular.':'Use seu e-mail (ou invente um usuário). Se você tem um código de convite com o seu histórico antigo, digite abaixo; também dá para fazer isso depois, em Config.');aErr('')}
+function openAuth(m,msg){if(!SBOK){toast('O app ainda não foi ligado ao servidor.');return}const d=$('#dlg');if(d.open)d.close();setModo(m||'in',msg);$('#au').showModal()}
+$('#au1').onclick=()=>setModo('in');$('#au2').onclick=()=>setModo('up');
+$('#aux').onclick=()=>{S('semconta',1);$('#au').close()};
+const unorm=v=>String(v||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,'');
+const cnorm=v=>String(v||'').replace(/[^A-Za-z0-9]/g,'').toUpperCase().slice(0,8);
+async function convite(c){let r;try{r=await fetch(SBU+'/rest/v1/rpc/check_invite',{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify({c})})}catch(e){throw new TypeError('rede')}
+  if(r.status>=500)throw new TypeError('servidor');if(!r.ok)return null;const j=await r.json().catch(()=>null);return j==null?null:String(j)}
+const fmtC=e=>{const v=cnorm(e.target.value);e.target.value=v.length>4?v.slice(0,4)+'-'+v.slice(4):v};
+$('#acc').addEventListener('input',e=>{if(e.target.id==='aimc')fmtC(e)});
+$('#aui').addEventListener('input',e=>{const v=cnorm(e.target.value);e.target.value=v.length>4?v.slice(0,4)+'-'+v.slice(4):v;$('#auih').textContent='';
+  if(v.length===8)convite(v).then(n=>{if($('#aui').value.replace('-','')!==v)return;$('#auih').textContent=n===null?'Código inválido ou já usado.':n?'Código de '+n+'.':'Código válido.';$('#auih').style.color=n===null?'var(--bad)':'var(--mut)'}).catch(()=>{})});
+async function entrou(j,nm,imp){const novo=j.user&&j.user.id,ant=localStorage.getItem('sbuid');
+  if(ant&&novo&&ant!==novo){['plano','last','hist','histT','ed','planoPend'].forEach(k=>localStorage.removeItem(k));P=mig(null);last={}}
+  sbSet(j);localStorage.setItem('sbuid',SS.uid);if(nm&&!J('nome',''))S('nome',nm.slice(0,24));
+  $('#au').close();showLd('Carregando seus treinos…','Só um instante');
+  try{await puxar();await carregarHist(20000).catch(()=>{});await reenviar()}catch(e){}
+  hideLd();try{fixT()}catch(e){}render();
+  const n=J('hist',[]).length;toast('Conectado como '+SS.u+(n?'. '+n+' séries no seu histórico.':'.')+(imp===null&&$('#aui').value.trim()?' O código não pôde ser usado.':''))}
+const EMRE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const quemE=raw=>{const t=String(raw||'').trim().toLowerCase();if(t.includes('@'))return EMRE.test(t)?{em:t,ok:1}:{ok:0,msg:'E-mail inválido. Confira se está escrito certinho.'};
+  const u=unorm(t);return /^[a-z0-9._-]{3,20}$/.test(u)?{em:EM(u),ok:1}:{ok:0,msg:'Use seu e-mail ou um usuário de 3 a 20 letras, números, ponto, traço ou _ (sem espaços).'}};
+$('#auf').onsubmit=async ev=>{ev.preventDefault();aErr('');
+  const w=quemE($('#auu').value),p=$('#aup').value,ok=$('#auok'),t0=ok.textContent;
+  if(!w.ok)return aErr(w.msg);
+  if(p.length<6)return aErr('A senha precisa ter pelo menos 6 caracteres.');
+  let cv='';if(AM==='up'){cv=cnorm($('#aui').value);if($('#aui').value.trim()&&cv.length!==8)return aErr('O código tem 8 letras e números. Apague o campo se não tiver código.')}
+  ok.disabled=true;ok.textContent='Aguarde…';
+  try{
+    if(AM==='up'){let nm='';
+      if(cv){nm=await convite(cv);if(nm===null)throw sbErr('Código inválido ou já usado. Apague o campo para criar a conta sem código.',{msgok:1})}
+      const j=await sbAuth('signup',{email:w.em,password:p,data:{nome:nm||''}});
+      if(!j.access_token)throw sbErr('Conta criada, mas o servidor pediu confirmação de e-mail. Avise o Davi.',{msgok:1});
+      sbSet(j);let imp=null;if(cv){try{imp=await resgatar(cv)}catch(e){}}
+      await entrou(j,(imp&&imp.nome)||'',imp)}
+    else{const j=await sbAuth('token?grant_type=password',{email:w.em,password:p});await entrou(j,'')}
+  }catch(e){
+    const m=String(e.message||'');$('#auih').textContent='';
+    aErr(e instanceof TypeError?'Sem conexão. Tente de novo quando a internet voltar.':e.msgok?m:/invalid login|invalid_credentials/i.test(m+e.code)?'E-mail/usuário ou senha incorretos.':/already|registered|exists/i.test(m+e.code)?'Esse e-mail ou usuário já tem conta. Toque em Entrar.':/weak|password/i.test(m)?'Senha fraca: use pelo menos 6 caracteres.':/rate|too many|limit/i.test(m+e.code)?'Muitas tentativas. Espere um pouco e tente de novo.':/signups? (are )?(not allowed|disabled)/i.test(m)?'Novos cadastros estão fechados no momento.':'Não foi possível: '+m)}
+  finally{ok.disabled=false;ok.textContent=t0}};
+async function resgatar(c){const r=await sbq('rpc/resgatar_convite',{method:'POST',body:{c}});const j=await r.json().catch(()=>null);return j&&typeof j==='object'?j:null}
+function accUI(){const a=$('#acc');
+  if(!SBOK){a.innerHTML='<p class="hint">O app ainda não foi ligado ao servidor de contas.</p>';return}
+  a.innerHTML=SS?`<p class="accl">Conectado como <b>${esc(SS.u)}</b></p><div class="acr"><button type="button" class="add sec" id="apw">Trocar senha</button><button type="button" class="add sec" id="aout">Sair da conta</button></div><div id="apwf" hidden><label for="npw">Nova senha</label><input id="npw" type="password" autocomplete="new-password" maxlength="72" placeholder="Pelo menos 6 caracteres"><button type="button" class="add" id="npws">Salvar nova senha</button></div><button type="button" class="add sec" id="aimp">Importar histórico com código de convite</button><div id="aimf" hidden><label for="aimc">Código de convite</label><input id="aimc" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="9" placeholder="XXXX-XXXX"><button type="button" class="add" id="aimg">Importar histórico</button></div>`
+   :'<p class="hint" style="margin:8px 0 0">Sem conta: seus treinos ficam só neste celular.</p><button type="button" class="add" id="ain">Entrar ou criar conta</button>'}
+let SQT=0;
+$('#acc').addEventListener('click',async e=>{const id=e.target.id;
+  if(id==='ain')return openAuth();
+  if(id==='apw'){$('#apwf').hidden=!$('#apwf').hidden;if(!$('#apwf').hidden)$('#npw').focus();return}
+  if(id==='aimp'){$('#aimf').hidden=!$('#aimf').hidden;if(!$('#aimf').hidden)$('#aimc').focus();return}
+  if(id==='aimg'){const c=cnorm($('#aimc').value);if(c.length!==8)return toast('O código tem 8 letras e números.');
+    try{const r=await resgatar(c);if(!r)return toast('Código inválido ou já usado.');
+      if(r.nome&&!J('nome',''))S('nome',String(r.nome).slice(0,24));$('#aimc').value='';$('#aimf').hidden=true;
+      await carregarHist(20000).catch(()=>{});await puxar().catch(()=>{});render();toast('Histórico importado: '+r.series+' séries.')}
+    catch(x){toast(x instanceof TypeError?'Sem conexão. Tente de novo.':x.login?'Entre de novo e tente outra vez.':'Não consegui importar: '+x.message)}return}
+  if(id==='npws'){const p=$('#npw').value;if(p.length<6)return toast('A senha precisa ter pelo menos 6 caracteres.');
+    try{await sbAuth('user',{password:p},'PUT',await sbTok());$('#npw').value='';$('#apwf').hidden=true;toast('Senha trocada.')}catch(x){toast(x instanceof TypeError?'Sem conexão.':'Não consegui trocar: '+x.message)}return}
+  if(id==='aout'){if(J('pend',[]).length)return toast('Há treinos ainda não enviados. Espere enviar (precisa de internet) antes de sair.');
+    if(Date.now()-SQT>4000){SQT=Date.now();e.target.textContent='Toque de novo para sair';return}
+    const at=SS&&SS.at;SS=null;localStorage.removeItem('sbs');if(at)fetch(SBU+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:SBK,Authorization:'Bearer '+at}}).catch(()=>{});
+    $('#dlg').close();render();toast('Você saiu da conta.')}});
 </script>
 </body>
 </html>
