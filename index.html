@@ -489,6 +489,7 @@ select.gsel,#esel{max-width:100%;min-width:0;width:100%;text-overflow:ellipsis}
 .rtc{flex:none;min-width:46px;height:44px;border:0;border-radius:12px;background:var(--field);color:var(--ink);font:700 15px Barlow,sans-serif;padding:0 8px}
 .rtc.x{min-width:38px;padding:0;background:none;color:var(--mut);font-size:17px}
 .rtgo{flex:1 1 0;min-width:0;height:44px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:700 18px/1 Barlow,sans-serif;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt .adj{min-width:40px}.rtc.bk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:38px;padding:0 2px;background:none;color:var(--mut);font:600 10.5px/1 Barlow,sans-serif}.rtc.bk svg{width:17px;height:17px}.rtc.bk[hidden]{display:none}
 .rt .adj,.rt .again,.rt .x{display:none}
 .rt:not(.st):not(.idle):not(.done) .adj{display:block}
 .rt.done .again{display:block;background:var(--field)}
@@ -518,7 +519,7 @@ body.rton #toast{inset:auto auto calc(var(--bh,170px) + 6px) 50%}
 .rtvh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #dlg select{width:100%;height:46px;border:2px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);font:400 16px Barlow,sans-serif;padding:0 10px}
 .rtd{margin:12px 0 0;border:1px dashed var(--line);border-radius:12px;padding:10px 12px}.rtd summary{font-weight:600;cursor:pointer}.rtd p{margin:8px 0 0}
-@media(max-width:360px){.rtn{font-size:25px;min-width:48px}.rtc{min-width:42px;padding:0 4px}.rtgo{font-size:16px;padding:0 4px}.rt{gap:4px;padding-left:8px}}
+@media(max-width:360px){.rt .adj{min-width:36px}.rtc.bk{min-width:34px}.rtn{font-size:25px;min-width:48px}.rtc{min-width:42px;padding:0 4px}.rtgo{font-size:16px;padding:0 4px}.rt{gap:4px;padding-left:8px}}
 @media(prefers-reduced-motion:reduce){.rtp i{transition:none}.rt.done .rtgo{animation:none}}
 </style>
 </head>
@@ -534,7 +535,7 @@ body.rton #toast{inset:auto auto calc(var(--bh,170px) + 6px) 50%}
   <div class="rt" id="rt" role="timer" aria-label="Série e descanso" hidden>
     <div class="rtn" id="rtT" aria-hidden="true">0:00</div>
     <div class="rti"><b id="rtl">Descanso</b><small id="rts"></small></div>
-    <button class="rtc adj" type="button" data-a="-15" aria-label="Menos 15 segundos">−15</button><button class="rtc again" type="button" data-a="more" aria-label="Descansar mais 30 segundos">+30 s</button><button class="rtgo" id="rtgo" type="button" data-a="go">Iniciar série</button><button class="rtc adj" type="button" data-a="15" aria-label="Mais 15 segundos">+15</button><button class="rtc x" type="button" data-a="x" aria-label="Cancelar">✕</button>
+    <button class="rtc adj" type="button" data-a="-15" aria-label="Menos 15 segundos">−15</button><button class="rtc again" type="button" data-a="more" aria-label="Descansar mais 30 segundos">+30 s</button><button class="rtgo" id="rtgo" type="button" data-a="go">Iniciar série</button><button class="rtc adj" type="button" data-a="15" aria-label="Mais 15 segundos">+15</button><button class="rtc x" type="button" data-a="x" aria-label="Cancelar">✕</button><button class="rtc bk" id="rtbk" type="button" data-a="back" aria-label="Voltar uma etapa" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span>Voltar</span></button>
     <div class="rtp"><i id="rtpi"></i></div>
   </div>
   <div class="wp"><i id="wpi"></i></div>
@@ -780,9 +781,14 @@ const RC={m:()=>{const m=J('rt_m',null);return m==='a'||m==='0'||m==='b'||m==='n
  rtSave=(c,L)=>{const a=rtLogs();delete a[c];a[c]=L;const k=Object.keys(a);while(k.length>6)delete a[k.shift()];S('rt_l',a)},
  rtDrop=c=>{const a=rtLogs();delete a[c||rtCtx()];S('rt_l',a)},
  rtFilled=k=>{const v=dr()[k];return !!v&&String(v[1]??'')!==''};
-let RT=(s=>rtOk(s)?s:null)(J('rt_s',null)),rtIv=0,rtDb=0,rtUt=0,RX='',RF=null,AC=null,RH=J('rt_h','');
+let RB=null,RT=(s=>rtOk(s)?s:null)(J('rt_s',null)),rtIv=0,rtDb=0,rtUt=0,RX='',RF=null,AC=null,RH=J('rt_h','');
 function rtAudio(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}}
 ['pointerdown','keydown','touchend'].forEach(t=>addEventListener(t,rtAudio,{passive:true}));
+function rbSnap(k){const c=rtCtx();RB={k,c,rt:RT?JSON.parse(JSON.stringify(RT)):null,log:JSON.parse(JSON.stringify(rtLog(c))),rh:RH,at:Date.now()}}
+const rbOk=()=>!!RB&&Date.now()-RB.at<12e4&&RB.c===rtCtx()&&RC.m()==='b'&&((RB.k==='go'&&!!RT&&RT.ph==='s')||(RB.k==='fin'&&(!RT||RT.ph==='r')));
+function rtBack(){if(!rbOk())return;const B=RB;RB=null;rtSave(B.c,B.log);RH=B.rh;S('rt_h',RH);
+  RT=B.rt;if(RT){S('rt_s',RT);rtRun()}else{localStorage.removeItem('rt_s');clearInterval(rtIv)}
+  rtUI();if(RT&&RT.key)rtShow(RT.key);rtBuzz(20);rtLive('Voltou uma etapa.');toast('Voltou uma etapa',null,2000)}
 function rtBeep(){if(!AC)return;try{const t=AC.currentTime;[0,.28,.56].forEach((d,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=i===2?1175:880;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.3,t+d+.02);g.gain.exponentialRampToValueAtTime(.001,t+d+.22);o.connect(g);g.connect(AC.destination);o.start(t+d);o.stop(t+d+.25)})}catch(e){}}
 function rtBuzz(ms){if(RC.n().includes('v')&&navigator.vibrate)try{navigator.vibrate(ms)}catch(e){}}
 function rtAlert(){const n=RC.n();if(n.includes('v')&&navigator.vibrate)try{navigator.vibrate([200,100,200,100,350])}catch(e){}if(n.includes('s'))rtBeep()}
@@ -806,7 +812,7 @@ function rtTimes(){if(!RT)return;const now=Date.now();
 function rtUI(){const b=$('#rt'),btn=$('#rtb'),M=RC.m();document.body.classList.toggle('nort',M==='n');document.body.classList.toggle('rtbm',M==='b');if(M==='n'){if(RT){RT=null;localStorage.removeItem('rt_s');clearInterval(rtIv)}b.hidden=true;document.body.classList.remove('rton');rtMark(null);rtTms();return}
   const tdy=!$('#data').value||$('#data').value===hoje();
   const nx=(M==='b'&&tdy&&T!=='_p'&&RH!==rtCtx())?rtNext():null;
-  const st=RT?(RT.ph==='s'?'st':'rs'):(nx?'idle':'');
+  const st=RT?(RT.ph==='s'?'st':'rs'):(nx?'idle':'');$('#rtbk').hidden=!(st&&rbOk());
   rtTms();
   if(!st){b.hidden=true;document.body.classList.remove('rton');btn.classList.remove('on');rtMark(null);return}
   b.hidden=false;document.body.classList.add('rton');btn.classList.toggle('on',!!RT);
@@ -819,29 +825,29 @@ function rtUI(){const b=$('#rt'),btn=$('#rtb'),M=RC.m();document.body.classList.
     go.hidden=!nx;go.textContent=nx?'Iniciar série '+nx.s:'';rtMark(RT.key&&!rtFilled(RT.key)&&RT.ctx===rtCtx()?RT.key:(nx&&nx.k))}
   else{l.textContent='Série '+nx.s+' de '+nx.n;sub.textContent=nx.ex;go.hidden=false;go.textContent='Iniciar série';rtMark(nx.k)}
   rtTimes()}
-function rtTick(){if(!RT)return;const now=Date.now();
+function rtTick(){if(RB&&Date.now()-RB.at>=12e4){RB=null;rtUI()}if(!RT)return;const now=Date.now();
   if(RT.ph==='s')return rtTimes();
   if(now>=RT.end&&!RT.done){RT.done=true;S('rt_s',RT);if(now-RT.end<4000&&document.visibilityState==='visible')rtAlert();rtLive('Descanso terminou. Pode começar a próxima série.');return rtUI()}
   if(now-RT.end>rtMax())return rtStop();
   rtTimes()}
 function rtRun(){clearInterval(rtIv);rtIv=setInterval(rtTick,250)}
 function rtStart(sec,ex,key){rtAudio();const now=Date.now();RT={ph:'r',t0:now,end:now+sec*1000,d:sec,ex:ex||'',key:key||'',ctx:rtCtx(),done:false};S('rt_s',RT);rtRun();rtUI();rtMenu(false)}
-function rtStop(){RT=null;localStorage.removeItem('rt_s');clearInterval(rtIv);rtUI()}
+function rtStop(){RB=null;RT=null;localStorage.removeItem('rt_s');clearInterval(rtIv);rtUI()}
 function rtEnd(){const L=rtLog(),m=L.st?Math.round((Date.now()-L.st)/6e4):0;rtDrop();RH=rtCtx();S('rt_h',RH);rtStop();return m}
 function rtAdj(dl){if(!RT||RT.ph==='s'||RT.done)return;const now=Date.now();RT.d=Math.min(600,Math.max(15,RT.d+dl));RT.end=Math.min(now+6e5,Math.max(now+1000,RT.end+dl*1000));S('rt_s',RT);
   if(RT.ex&&!RT.x){const x=J('rt_x',{});x[RT.ex]=Math.round(RT.d/5)*5;S('rt_x',x)}rtUI()}
-function rtMore(){if(!RT||RT.ph==='s')return;const o=RT,t0=o.t0;rtStart(30,o.ex,o.key);RT.t0=t0;RT.x=1;S('rt_s',RT)}
+function rtMore(){if(!RT||RT.ph==='s')return;RB=null;const o=RT,t0=o.t0;rtStart(30,o.ex,o.key);RT.t0=t0;RT.x=1;S('rt_s',RT)}
 function rtGo(){if(RT&&RT.ph==='s')return rtFinish();
-  const nx=rtNext();if(!nx)return;rtAudio();const now=Date.now(),c=rtCtx(),L=rtLog(c);
+  const nx=rtNext();if(!nx)return;rtAudio();rbSnap('go');const now=Date.now(),c=rtCtx(),L=rtLog(c);
   if(RT&&RT.key&&RT.ctx===c&&L.s[RT.key]&&RT.t0)L.s[RT.key].r=Math.round((now-RT.t0)/1000);
   if(!L.st)L.st=now;rtSave(c,L);RH='';S('rt_h','');
   RT={ph:'s',t0:now,ex:nx.ex,s:nx.s,n:nx.n,key:nx.k,ctx:c};S('rt_s',RT);rtRun();rtBuzz(30);rtUI();rtShow(nx.k);rtLive('Série '+nx.s+' de '+nx.n+' começou.')}
-function rtFinish(){const R=RT,now=Date.now();if(!R||R.ph!=='s'||now-R.t0<1200)return;
+function rtFinish(){const R=RT,now=Date.now();if(!R||R.ph!=='s'||now-R.t0<1200)return;rbSnap('fin');
   const sec=Math.max(1,Math.round((now-R.t0)/1000)),L=rtLog(R.ctx);L.s[R.key]={s:sec};if(!L.st)L.st=R.t0;rtSave(R.ctx,L);rtBuzz(30);
   const more=R.ctx===rtCtx()?rtNext():true;
-  if(!more){RT=null;localStorage.removeItem('rt_s');clearInterval(rtIv);rtUI();rtShow(R.key);toast('Última série: '+fmT(sec)+'. Anote e registre o treino.',null,5000);return}
+  if(!more){RT=null;localStorage.removeItem('rt_s');clearInterval(rtIv);rtUI();rtShow(R.key);toast('Última série: '+fmT(sec)+'. Anote e registre o treino.',rtBack,5000);return}
   rtStart(rtDef(R.ex),R.ex,R.key);rtShow(R.key);rtLive('Série '+R.s+' terminou. Descanso começou.');
-  toast('Série '+R.s+' concluída · '+fmT(sec),()=>{const l=rtLog(R.ctx);delete l.s[R.key];rtSave(R.ctx,l);RT=R;S('rt_s',RT);rtRun();rtUI();rtShow(R.key)},3000)}
+  toast('Série '+R.s+' concluída · '+fmT(sec),rtBack,3000)}
 function rtMenu(o){const m=$('#rtm'),b=$('#rtb'),sg=$('#rtsg');if(o===undefined)o=m.hidden;
   if(o){rtAudio();const ok=RX&&cur().ex.some(e=>e[0]===RX);
     if(ok){const d=rtDef(RX);sg.hidden=false;sg.dataset.p=d;sg.dataset.ex=RX;sg.innerHTML=`<b>${fmT(d)}</b><span><span>${esc(RX)}</span><small>Sugerido · exercício ${isComp(RX)?'composto':'isolado'}</small></span>`}else sg.hidden=true;
@@ -860,7 +866,7 @@ $('#main').addEventListener('input',e=>{const t=e.target;if(t.matches&&t.matches
 $('#main').addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('input[data-j="1"]')){clearTimeout(rtDb);rtAuto(t)}clearTimeout(rtUt);rtUt=setTimeout(rtUI,100)});
 $('#rtb').onclick=()=>rtMenu();
 $('#rtm').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)rtStart(+b.dataset.p,b.dataset.ex||'')});
-$('#rt').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(a==='x')rtStop();else if(a==='go')rtGo();else if(a==='more')rtMore();else rtAdj(+a)});
+$('#rt').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(a==='x')rtStop();else if(a==='back')rtBack();else if(a==='go')rtGo();else if(a==='more')rtMore();else rtAdj(+a)});
 document.addEventListener('pointerdown',e=>{if(!$('#rtm').hidden&&!e.target.closest('#rtm,#rtb'))rtMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#rtm').hidden)rtMenu(false)});
 document.addEventListener('visibilitychange',()=>{if(RT)rtTick()});
