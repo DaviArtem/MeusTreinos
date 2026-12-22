@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261222015449">
+<meta name="build" content="20261222020011">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f1f4f8" id="thm">
 <script>
@@ -2007,6 +2007,12 @@ body[data-s=painel] header,body[data-s=perfil] header{top:0!important}
   .p0{transform:none}
 }
 
+/* duração na imagem */
+.pdr{margin:12px 0 0;text-align:center}
+.pdr .dsmr{text-align:left}
+.pdr label{display:block;font:600 13px Barlow,sans-serif;color:var(--mut);margin:0 0 6px;text-align:left}
+.pdr .aue{margin:6px 0 0;text-align:left}
+
 </style>
 </head>
 <body data-t="A">
@@ -2793,7 +2799,7 @@ let PTK=0,PBK='',SHB=0,DVB=0;const PCA=new Map(),PIN=new Map();
 function posterC(D){const k=JSON.stringify(D);if(PCA.has(k))return Promise.resolve(PCA.get(k));let q=PIN.get(k);
   if(!q){q=poster(D).then(b=>{PCA.set(k,b);while(PCA.size>8)PCA.delete(PCA.keys().next().value);return b}).finally(()=>PIN.delete(k));PIN.set(k,q)}return q}
 async function showPoster(D,off,pp){
-  const k=JSON.stringify(D),dl=$('#fim');
+  PDD=D;const k=JSON.stringify(D),dl=$('#fim');
   if(PBK===k)return;
   const tk=++PTK;PBK=k;let sk=false;
   try{
@@ -2806,7 +2812,7 @@ async function showPoster(D,off,pp){
   if(tk!==PTK||(sk&&!dl.open))return;
   try{if(!blob)throw new Error('poster');if(FU)URL.revokeObjectURL(FU);FB=blob;FU=URL.createObjectURL(blob);FN=fnm(D);
     let cs=false;try{cs=!!(navigator.canShare&&navigator.canShare({files:[new File([blob],FN,{type:'image/png'})]}))}catch(e){}
-    $('#fimc').innerHTML=`<div class="fm2"><img id="fimg" src="${FU}" alt="Resumo do treino ${esc(D.T)}">${off?'<p class="fmo">Sem conexão: o treino ficou guardado no celular e será enviado depois.</p>':''}<div class="btns">${cs?'<button class="ok" id="fims">Compartilhar</button><button id="fimd">Salvar</button>':'<button class="ok" id="fimd">Baixar imagem</button>'}<button id="fimx">Fechar</button></div></div>`}
+    $('#fimc').innerHTML=`<div class="fm2"><img id="fimg" src="${FU}" alt="Resumo do treino ${esc(D.T)}">${durRow(D)}${off?'<p class="fmo">Sem conexão: o treino ficou guardado no celular e será enviado depois.</p>':''}<div class="btns">${cs?'<button class="ok" id="fims">Compartilhar</button><button id="fimd">Salvar</button>':'<button class="ok" id="fimd">Baixar imagem</button>'}<button id="fimx">Fechar</button></div></div>`}
   catch(e){fimHtml(D,off)}
   hideLd();const d=$('#fim');d.setAttribute('aria-label','Treino concluído');if(!d.open)d.showModal();d.scrollTop=0
   }finally{if(PBK===k)PBK=''}}
@@ -6668,6 +6674,32 @@ document.addEventListener('change',function(e){var t=e.target;
   clearTimeout(DB);DB=setTimeout(function(){paint(true)},120)},true);
 window.medalPaint=paint;window.medalScan=scan;window.mdConfetti=confetti;
 })();
+
+/* duração na imagem do treino */
+function durRow(D){
+  if(!D||!D.D||!D.T||D.dv)return '';
+  const m=D.min||0;
+  return `<div class="pdr" data-pdk="${esc(D.D)}|${esc(D.T)}"><button type="button" class="dsdb" data-pd="open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg>${m?'Duração '+fmMin(m)+' · editar':'Adicionar a duração do treino'}</button></div>`}
+let PDD=null;
+function pdOpen(r,D){
+  const m=D.min||0;
+  r.innerHTML=`<label for="pdi">Quanto durou (minutos)</label><div class="dsmr"><input id="pdi" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="Ex.: 60" value="${m||''}"><button type="button" data-pd="save">Salvar</button></div><p class="aue" role="alert"></p>`;
+  const i=$('#pdi');i.focus();i.select()}
+function pdSave(r,D){
+  const i=$('#pdi'),er=r.querySelector('.aue'),v=String(i.value).trim();
+  let m=0;
+  if(v!==''){m=Math.round(parseFloat(v.replace(',','.')));if(!(m>=5&&m<=600))return er.textContent='Informe de 5 a 600 minutos.'}
+  const [d,t]=r.dataset.pdk.split('|');
+  durSet(d,t,m);toast(m?'Duração salva.':'Duração removida.');
+  const N=Object.assign({},D,{min:m});PDD=N;
+  showPoster(N,false)}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-pd]');if(!b||!b.closest('#fim'))return;
+  const r=b.closest('.pdr'),D=PDD;if(!r||!D)return;
+  if(b.dataset.pd==='open')pdOpen(r,D);else pdSave(r,D)});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||e.target.id!=='pdi')return;e.preventDefault();
+  const r=e.target.closest('.pdr');if(r&&PDD)pdSave(r,PDD)});
 
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 render();pend();puxar().then(render).catch(()=>{});reenviar();if(SS)carregarHist(8000).catch(()=>{});
