@@ -1,0 +1,10 @@
+{
+  "v": 4,
+  "nome": "2.0",
+  "novo": [
+    "Widgets na tela inicial",
+    "Aviso do descanso com a tela bloqueada",
+    "Lembrete de treino",
+    "Voltar não fecha mais o app"
+  ]
+}
