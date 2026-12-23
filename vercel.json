@@ -1,0 +1,3 @@
+{
+  "rewrites": [{ "source": "/d/:c", "destination": "/api/d?c=:c" }]
+}
