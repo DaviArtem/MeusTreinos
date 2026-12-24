@@ -1,3 +1,34 @@
 {
-  "rewrites": [{ "source": "/d/:c", "destination": "/api/d?c=:c" }]
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "ignoreCommand": "! tail -c 40 index.html | grep -q '</html>'",
+  "functions": { "api/*.js": { "maxDuration": 10 } },
+  "redirects": [
+    { "source": "/treino.apk", "destination": "https://raw.githubusercontent.com/DaviArtem/MeusTreinos/main/treino.apk", "permanent": false },
+    { "source": "/d/:c((?!ok$|TR-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}(?:\\.png)?$)[A-Za-z0-9_-]+)", "destination": "/#d=:c", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/d/:c(ok|TR-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4})", "destination": "/api/d?c=:c" },
+    { "source": "/d/:c(TR-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}\\.png)", "destination": "/api/i?c=:c" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Content-Security-Policy", "value": "frame-ancestors 'self'" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), payment=(), usb=(), serial=(), hid=(), midi=(), display-capture=(), browsing-topics=()" }
+      ]
+    },
+    {
+      "source": "/demos/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=2592000" }]
+    },
+    {
+      "source": "/(icon-180.png|icon-192.png|icon-512.png|previa.jpg)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
+    }
+  ]
 }

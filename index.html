@@ -2,7 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261223160255">
+<meta name="build" content="20261224074821">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hNJVo/C5MVcUpq1PN/Y+EaswrzcKzJM+hDHmLtFZlRc=' 'sha256-lXl6LnNDLYMvaCTS0wcccsZPU3a5UBdRRkft/8AuIjw=' 'sha256-Qg8nBbNdj98Ma7IMsBpBt+K0BJaZUsOutw5gpi7ri/g=' 'sha256-3eYufBalVqBbJvOrNBGnTXnhC6fCINJB965Qxir2Dro='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src blob: data:; connect-src 'self' blob: data: https://ldgljhfjhnvnutupmodm.supabase.co https://api.pwnedpasswords.com https://raw.githubusercontent.com; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f1f4f8" id="thm">
 <script>
@@ -3097,7 +3098,7 @@ body[data-t=_p] #toast,body[data-t=_p] #toast.ud{bottom:calc(var(--navh) + 14px)
   <div class="chps" id="auch" role="group" aria-label="Escolha"><button type="button" class="chp" id="au1" aria-pressed="true">Entrar</button><button type="button" class="chp" id="au2" aria-pressed="false">Criar conta</button></div>
   <form id="auf" novalidate>
     <label for="auu" id="auul">E-mail ou usuário</label><input id="auu" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="60" placeholder="voce@email.com">
-    <div id="aupw"><label for="aup">Senha</label><div class="pww"><input id="aup" type="password" autocomplete="current-password" maxlength="72" placeholder="Pelo menos 6 caracteres"><button type="button" class="pwt" data-for="aup" aria-controls="aup">Mostrar</button></div><button type="button" class="aufg" id="aufg">Esqueci a senha</button></div>
+    <div id="aupw"><label for="aup">Senha</label><div class="pww"><input id="aup" type="password" autocomplete="current-password" maxlength="72"><button type="button" class="pwt" data-for="aup" aria-controls="aup">Mostrar</button></div><button type="button" class="aufg" id="aufg">Esqueci a senha</button></div>
     <button type="button" class="aufg" id="auiv" hidden>Tenho um código de convite</button><div id="auc" hidden><label for="aui">Código de convite</label><input id="aui" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="9" placeholder="XXXX-XXXX"><p id="auih" style="margin:4px 0 0"></p></div>
     <div id="aulg" hidden><label for="aul1"><input type="checkbox" id="aul1"><span>Li e aceito os <button type="button" class="lnk" data-lg="termos">Termos de Uso</button> e a <button type="button" class="lnk" data-lg="privacidade">Política de Privacidade</button>. Tenho 18 anos ou autorização do meu responsável.</span></label><label for="aul2"><input type="checkbox" id="aul2"><span>Autorizo o app a guardar os dados do corpo e as fotos que eu decidir preencher, para mostrar minha evolução.</span></label></div>
     <p id="aue" class="aue" role="alert"></p>
@@ -3128,9 +3129,9 @@ body[data-t=_p] #toast,body[data-t=_p] #toast.ud{bottom:calc(var(--navh) + 14px)
 </dialog>
 <dialog id="npd" aria-labelledby="npdt">
   <h2 id="npdt" tabindex="-1" style="margin:0;font:700 calc(22px*var(--fz)) 'Barlow Condensed',sans-serif">Criar nova senha</h2>
-  <p class="hint" style="margin:6px 0 0">Escolha uma senha nova para entrar na sua conta.</p>
+  <p class="hint" id="npq" style="margin:6px 0 0">Escolha uma senha nova para entrar na sua conta.</p>
   <form id="npf" novalidate>
-    <label for="npd1">Nova senha</label><div class="pww"><input id="npd1" type="password" autocomplete="new-password" maxlength="72" placeholder="Pelo menos 6 caracteres"><button type="button" class="pwt" data-for="npd1" aria-controls="npd1">Mostrar</button></div>
+    <label for="npd1">Nova senha</label><div class="pww"><input id="npd1" type="password" autocomplete="new-password" maxlength="72" placeholder="Pelo menos 8 caracteres"><button type="button" class="pwt" data-for="npd1" aria-controls="npd1">Mostrar</button></div>
     <p id="npde" class="aue" role="alert"></p>
     <div class="btns"><button type="submit" class="ok" id="npdok">Salvar senha</button></div>
   </form>
@@ -3381,12 +3382,13 @@ function dmAuto(ex){const qs=new Set(nzt(ex));let best=null,bs=0;DMC.forEach(c=>
 function dmFor(ex){const m=J('dmap',{}),k=nzt(ex).join(' ');if(m[k]==='-')return null;if(m[k]){const c=DMC.find(c=>c.i===m[k]);if(c)return c}return dmAuto(ex)}
 const dmU=(c,k)=>`demos/${c.i}_${k}.jpg`;
 function dmTh(ex){const c=dmFor(ex),l=(String(ex).match(/[A-Za-zÀ-ÿ0-9]/)||['?'])[0].toUpperCase();
-  return '<span class="thm" aria-hidden="true" data-l="'+l+'">'+(c?'<img src="'+dmU(c,0)+'" alt="" width="64" height="64" loading="lazy" decoding="async" onload="dmThOk(this)" onerror="dmThErr(this)">':'')+'</span>'}
+  return '<span class="thm" aria-hidden="true" data-l="'+l+'">'+(c?'<img src="'+dmU(c,0)+'" alt="" width="64" height="64" loading="lazy" decoding="async" data-dm="t">':'')+'</span>'}
+['load','error'].forEach(n=>document.addEventListener(n,e=>{const i=e.target,k=i&&i.tagName==='IMG'&&i.dataset.dm;if(k==='t')(n==='load'?dmThOk:dmThErr)(i);else if(k==='v')(n==='load'?dmOk:dmErr)(i)},true));
 function dmThOk(im){if(im.src.startsWith('blob:')||!window.caches)return;caches.open('treino-demos').then(k=>k.match(im.src).then(h=>h||k.add(im.src))).catch(()=>{})}
 function dmThErr(im){if(im.dataset.t){im.remove();return}im.dataset.t=1;(window.caches?caches.match(im.src):Promise.resolve(null)).then(r=>r?r.blob():null).then(b=>{if(b)im.src=URL.createObjectURL(b);else im.remove()}).catch(()=>im.remove())}
 function dmBtn(ex,i){const c=dmFor(ex),op=!!(c&&DMO.has(ex));return `<button type="button" class="dm${c?'':' no'}" data-demo="${i}" aria-expanded="${op}"><span class="a">${c?'Como fazer':'Escolher demonstração'}</span><span class="b">Fechar demonstração</span><span class="vo">: ${esc(ex)}</span></button>`}
 function dmPanel(ex){const c=dmFor(ex);if(!c)return '';const i=cur().ex.findIndex(q=>q[0]===ex),tg=[...c.m,...c.s].join(' · ');
-  return `<div class="dmx"><div class="dmv"><img src="${dmU(c,0)}" alt="Início do movimento: ${esc(c.n)}" onerror="dmErr(this)" onload="dmOk(this)"><img class="b" src="${dmU(c,1)}" alt="Fim do movimento: ${esc(c.n)}" onerror="dmErr(this)" onload="dmOk(this)"></div><div class="dmi"><div><b>${esc(c.n)}</b><span>${esc(tg)}${c.e?' · '+esc(c.e):''}</span>${c.c?'<span class="cr">Imagem © Gym visual · gymvisual.com</span>':''}</div><button data-dmp="${i}">Trocar</button></div></div>`}
+  return `<div class="dmx"><div class="dmv"><img src="${dmU(c,0)}" alt="Início do movimento: ${esc(c.n)}" data-dm="v"><img class="b" src="${dmU(c,1)}" alt="Fim do movimento: ${esc(c.n)}" data-dm="v"></div><div class="dmi"><div><b>${esc(c.n)}</b><span>${esc(tg)}${c.e?' · '+esc(c.e):''}</span>${c.c?'<span class="cr">Imagem © Gym visual · gymvisual.com</span>':''}</div><button data-dmp="${i}">Trocar</button></div></div>`}
 function dmOk(im){const v=im.closest('.dmv');if(v&&im.naturalHeight>im.naturalWidth*0.95)v.classList.add('pt');if(im.src.startsWith('blob:')||!window.caches)return;caches.open('treino-demos').then(k=>k.match(im.src).then(h=>h||k.add(im.src))).catch(()=>{})}
 function dmErr(im){if(im.dataset.t)return;im.dataset.t=1;(window.caches?caches.match(im.src):Promise.resolve(null)).then(r=>r?r.blob():null).then(b=>{if(b)im.src=URL.createObjectURL(b);else im.closest('.dmv').classList.add('off')}).catch(()=>im.closest('.dmv').classList.add('off'))}
 function dmList(q){const t=nzt(q);const L=DMC.filter(c=>!t.length||t.every(w=>c.A.some(a=>a.includes(w))||nzt(c.n).includes(w)||nzt(c.m.concat(c.s,[c.e]).join(' ')).includes(w)));
@@ -3528,11 +3530,11 @@ function render(){try{xPlan(P)}catch(e){}
     const sp=ssN(i),sq=ssN(i-1),fD=fl(EXL[i],'D');let gi=0;if(sq){let j=i;while(ssN(j-1)){gi++;j--}}
     const gc=(sp||sq)?' ss '+(!sq?'ss0':sp?'ss1':'ss2'):'';
     if(sp&&!sq)h+='<div class="ssh">Superset<small>Faça os dois em sequência e descanse só no fim.</small></div>';
-    h+=`<section class="card${gc}" data-i="${i}"><div class="ch"><button type="button" class="xth" data-demo="${i}" tabindex="-1" aria-hidden="true">${dmTh(ex)}<span class="pl"><svg class="ik p" viewBox="0 0 24 24" aria-hidden="true">${IK.play}</svg><svg class="ik c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IK.ok}</svg></span></button><div class="cht"><h2>${(sp||sq)?`<span class="ssb" title="Superset">${'ABCDEFGH'[Math.min(gi,7)]}</span>`:''}${ex}</h2><div class="chm"><span class="meta">${n} × ${meta} reps</span>${dmBtn(ex,i)}<button type="button" class="hjb" data-hj="${i}">Trocar<span class="vo"> ${esc(ex)} só por hoje</span></button></div><span class="sm"></span></div><svg class="ik cop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IK.d}</svg></div>${CUR0[i]&&CUR0[i][0]!==ex?`<div class="hjn"><span>Só hoje, no lugar de <b>${esc(CUR0[i][0])}</b></span><button type="button" data-hju="${i}">Desfazer</button></div>`:''}<div class="tms" data-tm="${i}"></div>${nota||ajud(ex)?`<div class="note">${nota||ajTx}</div>`:''}${DMO.has(ex)?dmPanel(ex):''}`;
+    h+=`<section class="card${gc}" data-i="${i}"><div class="ch"><button type="button" class="xth" data-demo="${i}" tabindex="-1" aria-hidden="true">${dmTh(ex)}<span class="pl"><svg class="ik p" viewBox="0 0 24 24" aria-hidden="true">${IK.play}</svg><svg class="ik c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IK.ok}</svg></span></button><div class="cht"><h2>${(sp||sq)?`<span class="ssb" title="Superset">${'ABCDEFGH'[Math.min(gi,7)]}</span>`:''}${esc(ex)}</h2><div class="chm"><span class="meta">${esc(n)} × ${esc(meta)} reps</span>${dmBtn(ex,i)}<button type="button" class="hjb" data-hj="${i}">Trocar<span class="vo"> ${esc(ex)} só por hoje</span></button></div><span class="sm"></span></div><svg class="ik cop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IK.d}</svg></div>${CUR0[i]&&CUR0[i][0]!==ex?`<div class="hjn"><span>Só hoje, no lugar de <b>${esc(CUR0[i][0])}</b></span><button type="button" data-hju="${i}">Desfazer</button></div>`:''}<div class="tms" data-tm="${i}"></div>${nota||ajud(ex)?`<div class="note">${nota?esc(nota):ajTx}</div>`:''}${DMO.has(ex)?dmPanel(ex):''}`;
     h+=SG.row(EXL[i])+aqRow(EXL[i]);
     for(let s=1;s<=n;s++){const l=last[ex+'|'+s]||{},v=d[ex+'|'+s]||['','',''];
-      h+=`<div class="set ${v[1]!==''?'done':''}${dpList(ex,s,n,d,fD).length?' hasd':''}"><div class="n">${s}</div><div class="f"><input enterkeyhint="next" inputmode="decimal" data-k="${ex}|${s}" data-j="0" value="${foShow(v[0])}" placeholder="${foShow(SG.peso(ex,s,d))}"${SG.sel(ex)?' class="sgp"':''} aria-label="Peso série ${s}"><i>kg</i></div><span class="x">×</span><div class="f"><input enterkeyhint="next" inputmode="numeric" data-k="${ex}|${s}" data-j="1" value="${v[1]}" placeholder="${l.reps??''}" aria-label="Repetições série ${s}"><i>reps</i></div><div class="f r"${l.rir!==undefined&&l.rir!==null&&l.rir!==''?` data-last="${l.rir}"`:''}><button type="button" class="rir" data-k="${ex}|${s}" data-j="2" data-v="${v[2]??''}" aria-label="${rirL(v[2],s)}">${v[2]!==''&&v[2]!=null?v[2]:'RIR'}</button></div>${dpSet(ex,s,n,d,l,fD)}</div>`}
-    h+=`<div class="obr"><input class="obs" data-o="${ex}" value="${(d['o:'+ex]||'').replace(/"/g,'&quot;')}" placeholder="${esc(last['o|'+ex]?'Última: '+last['o|'+ex]:'+ Observação')}">${SG.hist(ex)}</div></section>`});
+      h+=`<div class="set ${v[1]!==''?'done':''}${dpList(ex,s,n,d,fD).length?' hasd':''}"><div class="n">${s}</div><div class="f"><input enterkeyhint="next" inputmode="decimal" data-k="${esc(ex)}|${s}" data-j="0" value="${esc(foShow(v[0]))}" placeholder="${esc(foShow(SG.peso(ex,s,d)))}"${SG.sel(ex)?' class="sgp"':''} aria-label="Peso série ${s}"><i>kg</i></div><span class="x">×</span><div class="f"><input enterkeyhint="next" inputmode="numeric" data-k="${esc(ex)}|${s}" data-j="1" value="${esc(v[1])}" placeholder="${esc(l.reps)}" aria-label="Repetições série ${s}"><i>reps</i></div><div class="f r"${l.rir!==undefined&&l.rir!==null&&l.rir!==''?` data-last="${esc(l.rir)}"`:''}><button type="button" class="rir" data-k="${esc(ex)}|${s}" data-j="2" data-v="${esc(v[2])}" aria-label="${esc(rirL(v[2],s))}">${v[2]!==''&&v[2]!=null?esc(v[2]):'RIR'}</button></div>${dpSet(ex,s,n,d,l,fD)}</div>`}
+    h+=`<div class="obr"><input class="obs" maxlength="500" data-o="${esc(ex)}" value="${esc(d['o:'+ex])}" placeholder="${esc(last['o|'+ex]?'Última: '+last['o|'+ex]:'+ Observação')}">${SG.hist(ex)}</div></section>`});
   h+='<div class="ls mor"><button type="button" class="li edit" id="edit">'+ik('pen')+'<span class="lt"><b>Editar este treino</b><small>Exercícios, séries, descanso e aquecimento</small></span>'+ik('r')+'</button><button type="button" class="li" id="galb">'+ik('img')+'<span class="lt"><b>Imagens dos treinos</b><small>Para mandar no WhatsApp, postar ou salvar</small></span>'+ik('r')+'</button></div>';
   if(!cur().ex.length)h=h.replace('<div class="ses" id="ses"></div>','<div class="ses" id="ses"></div><section class="card vaz">'+ik('gym')+'<h2>Este treino ainda está vazio</h2><p>Escolha os exercícios em uma lista com fotos. Dá para mudar depois.</p><button type="button" class="adb" id="edit0">'+ik('plus')+'<span>Escolher os exercícios</span></button></section>');
   $('#main').innerHTML=h; ACT=-1;SIG={}; count(); try{collapseDone(-1)}catch(e){} try{rtUI()}catch(e){} requestAnimationFrame(()=>{try{dpSpAll()}catch(e){}});try{medalPaint(false)}catch(e){}
@@ -3792,22 +3794,24 @@ const SBU='https://ldgljhfjhnvnutupmodm.supabase.co',SBK='sb_publishable_KuqBpAO
 let SS=J('sbs',null);
 const uuid=()=>crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:r&3|8).toString(16)});
 const sbErr=(m,x={})=>Object.assign(new Error(m),x);
+const srvFora=(st,j)=>Object.assign(new TypeError('servidor '+st),{status:st,pq:/^(banco|dia|conta)$/.test(j&&j.hint||'')?j.hint:'',aviso:/^(banco|dia|conta)$/.test(j&&j.hint||'')?String(j.message||'').slice(0,160):''}),
+  semSrv=e=>e&&e.status?'O servidor está ocupado agora. Tente de novo em alguns minutos.':'Sem conexão. Tente de novo quando a internet voltar.';
 function sbSet(j){SS={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,uid:(j.user&&j.user.id)||(SS&&SS.uid),u:String((j.user&&j.user.email)||(SS&&SS.u)||'').replace(/@treino\.app$/,'')};S('sbs',SS)}
 function sbOut(aviso){SS=null;localStorage.removeItem('sbs');if(aviso){toast('Sua sessão expirou. Entre de novo em Ajustes.');try{render()}catch(e){}}}
 async function sbAuth(path,body,method,at){let r;
   try{r=await fetch(SBU+'/auth/v1/'+path,{method:method||'POST',headers:Object.assign({apikey:SBK,'Content-Type':'application/json'},at?{Authorization:'Bearer '+at}:{}),body:JSON.stringify(body)})}catch(e){throw new TypeError('rede')}
-  const j=await r.json().catch(()=>({}));if(r.status>=500)throw new TypeError('servidor');
+  const j=await r.json().catch(()=>({}));if(r.status>=500||r.status===402)throw srvFora(r.status,j);
   if(!r.ok)throw sbErr(j.msg||j.message||j.error_description||('erro '+r.status),{code:j.error_code||j.code||'',status:r.status});return j}
 let sbR=null;
 function sbRef(){if(!sbR)sbR=(async()=>{try{const j=await sbAuth('token?grant_type=refresh_token',{refresh_token:SS.rt});sbSet(j)}
-  catch(e){if(e.status===400||e.status===401||e.status===403){sbOut(true);throw sbErr('login',{login:1})}throw e}finally{sbR=null}})();return sbR}
+  catch(e){if((e.status===400||e.status===401||e.status===403)&&(e.code||/token|session|user|jwt/i.test(e.message))){sbOut(true);throw sbErr('login',{login:1})}throw e instanceof TypeError?e:srvFora(e.status||0)}finally{sbR=null}})();return sbR}
 async function sbTok(){if(!SS)throw sbErr('login',{login:1});if(SS.exp-Date.now()<90e3)await sbRef();if(!SS)throw sbErr('login',{login:1});return SS.at}
 async function sbq(path,o){o=o||{};
   for(let t=0;t<2;t++){const at=await sbTok();let r;
     try{r=await fetch(SBU+'/rest/v1/'+path,{method:o.method||'GET',signal:o.signal,headers:Object.assign({apikey:SBK,Authorization:'Bearer '+at},o.body!==undefined?{'Content-Type':'application/json'}:{},o.h||{}),body:o.body===undefined?undefined:JSON.stringify(o.body)})}
     catch(e){if(e&&e.name==='AbortError')throw e;throw new TypeError('rede')}
     if(r.status===401&&t===0){SS.exp=0;continue}
-    if(r.status>=500)throw new TypeError('servidor '+r.status);
+    if(r.status>=500||r.status===402||r.status===408||r.status===429||!r.ok&&!/json/i.test(r.headers.get('content-type')||''))throw srvFora(r.status,await r.json().catch(()=>null));
     if(!r.ok){let m='';try{const j=await r.json();m=j.message||j.hint||''}catch(e){}throw sbErr(m||('erro '+r.status),{status:r.status})}
     return r}}
 async function post(rows){
@@ -3876,7 +3880,7 @@ $('#go').onclick=async()=>{
     await post(rows);fin=1;const mn=rtEnd();localStorage.removeItem(dk());toast(qt_(rows.length,'série registrada','séries registradas')+(mn>=5?' em '+mn+' min':'')+'. Bom treino!'+(DPFB?' Os drops ficaram guardados na observação.':''));DPFB=false;
     puxar().catch(()=>{});carregarHist(8000).catch(()=>{});
   }catch(e){
-    if(e instanceof TypeError||e.login){fin=2;rtEnd();S('pend',[...J('pend',[]),rows]);localStorage.removeItem(dk());pend();toast(SS?'Sem conexão: treino guardado no celular e enviado depois.':'Treino guardado neste celular.')}
+    if(e instanceof TypeError||e.login){fin=2;rtEnd();S('pend',[...J('pend',[]),rows]);localStorage.removeItem(dk());pend();toast(SS?(e.status?'O servidor não respondeu agora':'Sem conexão')+': treino guardado no celular e enviado depois.':'Treino guardado neste celular.')}
     else{toast('O servidor recusou: '+e.message)}
   }
   busy=false;if(fin)try{ulReg(rows[0].data,T);SG.fim();prUso()}catch(e){}if(fin)try{hjReg(rows[0].data,rows[0].treino)}catch(e){}render();
@@ -4056,7 +4060,7 @@ $('#fim').addEventListener('click',async e=>{const id=e.target.id;
 $('#fim').addEventListener('close',()=>{if(FU){URL.revokeObjectURL(FU);FU=''}});
 $('#pend').onclick=reenviar;
 
-const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const esc=v=>String(v??'').replace(/[&"'<>]/g,c=>({'&':'&amp;','"':'&quot;',"'":'&#39;','<':'&lt;','>':'&gt;'})[c]);
 const EO=new WeakSet(),RPS=['6–8','8–12','12–15','15–20'];
 
 let PER=(v=>[28,56,0].includes(v)?v:56)(J('per',56)),EXS=J('exs',''),EMET=J('emet','c'),VOL='t',OPEN=null,OG=new Set(),BI=(v=>v===true?'p':v===false?'d':['d','p','a'].includes(v)?v:'p')(J('bi','p')),BM=(v=>['n','v','f','r','u'].includes(v)?v:'n')(J('bm','n')),BR=null,GF='',PTAB='s',AV='';
@@ -4069,7 +4073,7 @@ const wkKey=s=>{const x=pd(s);x.setDate(x.getDate()-(x.getDay()+6)%7);return iso
 const GRP=[['Peito',/supino|crucifixo máquina|crucifixo na máquina|crucifixo com halteres|flexão de braço|crossover|peck/i],['Ombros',/desenvolvimento|elevação lateral|elevação frontal|crucifixo inverso|face pull/i],['Costas',/^(?!tríceps).*(barra fixa|remada|puxada|pulley|pullover)/i],['Antebraço',/rosca inversa|punho|antebra|pegada|farmer/i],['Bíceps',/rosca/i],['Tríceps',/tríceps|mergulho no banco/i],['Abdômen',/abdom|crunch|elevação de pernas|dead bug/i],['Pernas',/leg press|agachamento|extensora|flexora|stiff|hack|panturrilha|pélvica|abdutora|adutora|terra romeno|afundo|step-up|glúteo|coice/i]];
 const grp=n=>{const e=P.divs.flatMap(d=>d.treinos.flatMap(w=>w.ex)).find(x=>x[0]===n&&x[4]);return e?e[4]:((sug(n)||[])[0]||(GRP.find(g=>g[1].test(n))||['Outros'])[0])};
 const GBASE=['Peito','Ombros','Costas','Bíceps','Tríceps','Antebraço','Abdômen','Pernas'],GR=()=>P.grupos||(P.grupos=[]);
-const GOPT=g=>{const l=['',...GBASE,...GR(),'Outros'];if(g&&!l.includes(g))l.push(g);return l.map(x=>`<option value="${esc(x)}"${(g||'')===x?' selected':''}>${x||'Grupo muscular: automático'}</option>`).join('')+'<option value="__novo">+ Novo grupo…</option>'};
+const GOPT=g=>{const l=['',...GBASE,...GR(),'Outros'];if(g&&!l.includes(g))l.push(g);return l.map(x=>`<option value="${esc(x)}"${(g||'')===x?' selected':''}>${x?esc(x):'Grupo muscular: automático'}</option>`).join('')+'<option value="__novo">+ Novo grupo…</option>'};
 
 const SUBS={Peito:['Superior','Médio','Inferior'],Ombros:['Anterior','Lateral','Posterior'],Costas:['Dorsais','Meio das costas','Trapézio','Lombar'],'Bíceps':['Cabeça longa','Cabeça curta','Braquial'],'Tríceps':['Cabeça longa','Cabeça lateral','Cabeça medial'],Antebraço:['Flexores','Extensores','Pegada'],'Abdômen':['Reto abdominal','Oblíquos','Transverso'],Pernas:['Quadríceps','Posteriores','Glúteos','Adutores','Abdutores','Panturrilha']};
 const SUG=[[/tríceps (?:(?:na|no|de) )?(?:corda|polia|máquina|pushdown|pulley|coice)/i,'Tríceps','Cabeça lateral'],[/^mergulho no banco/i,'Tríceps','Cabeça medial'],[/rosca 45|rosca inclinada/i,'Bíceps','Cabeça longa'],[/elevação pélvica|hip thrust|glúteo|coice/i,'Pernas','Glúteos'],[/abdutora/i,'Pernas','Abdutores'],[/adutora/i,'Pernas','Adutores'],[/panturrilha|gêmeos/i,'Pernas','Panturrilha'],[/flexora|stiff|terra romeno/i,'Pernas','Posteriores'],[/leg press|agachamento|hack|extensora|passada|avanço|afundo|step-up|búlgaro/i,'Pernas','Quadríceps'],
@@ -4083,7 +4087,7 @@ const SUG=[[/tríceps (?:(?:na|no|de) )?(?:corda|polia|máquina|pushdown|pulley|
 const sug=n=>{const m=SUG.find(x=>x[0].test(n));return m?[m[1],m[2]]:null};
 const SR=g=>((P.subs=P.subs||{})[g]=P.subs[g]||[]),gg=n=>(GRP.find(x=>x[1].test(n))||['Outros'])[0];
 const sgp=n=>{const e=P.divs.flatMap(d=>d.treinos.flatMap(w=>w.ex)).find(x=>x[0]===n&&x[5]);if(e)return e[5];const q=sug(n);return q&&q[0]===grp(n)?q[1]:''};
-const SOPT=(g,c)=>{const l=['',...(SUBS[g]||[]),...SR(g)];if(c&&!l.includes(c))l.push(c);return l.map(x=>`<option value="${esc(x)}"${(c||'')===x?' selected':''}>${x||'Subgrupo: opcional'}</option>`).join('')+'<option value="__novo">+ Novo subgrupo…</option>'};
+const SOPT=(g,c)=>{const l=['',...(SUBS[g]||[]),...SR(g)];if(c&&!l.includes(c))l.push(c);return l.map(x=>`<option value="${esc(x)}"${(c||'')===x?' selected':''}>${x?esc(x):'Subgrupo: opcional'}</option>`).join('')+'<option value="__novo">+ Novo subgrupo…</option>'};
 $('#edg').onclick=()=>{let n=0;E.ex.forEach(r=>{const q=sug(String(r[0]));if(!q)return;if(!r[4]){r[4]=q[0];n++}if(!r[5]&&q[1]&&q[0]===r[4]){r[5]=q[1];n++}});edList();toast(n?n+' campos preenchidos. Revise e salve.':'Nada novo para preencher.')};
 
 function lineSVG(pts,o={}){
@@ -5163,7 +5167,7 @@ function apdVe(){if(!andr()||APD!==null||navigator.onLine===false)return;
     var x=document.getElementById('pfapk');if(x)x.hidden=!APD;try{AJ.ui()}catch(e){}
     if(T!=='_p'&&(!document.activeElement||document.activeElement===document.body)&&!document.querySelector('dialog[open]'))render()}).catch(function(){})}
 function apdBaixa(){
-  ask({t:'Baixar o app Android',ic:'phone',ok:'Baixar',no:'Agora não',x:'<span class="apkn"><span>'+ik('ok')+'Quando terminar, abra o arquivo Treino.apk.</span><span>'+ik('ok')+'Se o celular pedir, permita instalar por este navegador.</span><span>'+ik('ok')+(SS?'No app, entre com a mesma conta. Seus treinos aparecem lá.':'Você está sem conta: o que anotou aqui não passa sozinho para o app. Crie uma conta antes, em Ajustes.')+'</span></span>'}).then(function(s){if(!s)return;
+  ask({t:'Baixar o app Android',ic:'phone',ok:'Baixar',no:'Agora não',x:'<span class="apkn"><span>'+ik('ok')+'Quando terminar, abra o arquivo Treino.apk.</span><span>'+ik('ok')+'Se o celular pedir, permita instalar por este navegador.</span><span>'+ik('ok')+'Se aparecer que o app não foi instalado, desinstale a versão antiga e tente de novo.</span><span>'+ik('ok')+(SS?'No app, entre com a mesma conta. Seus treinos aparecem lá.':'Você está sem conta: o que anotou aqui não passa sozinho para o app. Crie uma conta antes, em Ajustes.')+'</span></span>'}).then(function(s){if(!s)return;
     var a=document.createElement('a');a.href='treino.apk';a.download='Treino.apk';document.body.appendChild(a);a.click();a.remove();toast('Baixando. Quando terminar, abra o arquivo.',null,5000)})}
 setTimeout(apdVe,900);addEventListener('online',apdVe);
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();DIP=e;if(T!=='_p'&&(!document.activeElement||document.activeElement===document.body))render()});
@@ -5478,12 +5482,12 @@ const pack=d=>({v:1,nome:d.nome,...(+d.dias>0?{dias:+d.dias}:{}),treinos:d.trein
 const u8b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const b64u8=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 async function zip(txt,mode){const st=new Blob([txt]).stream().pipeThrough(new CompressionStream('deflate-raw'));return new Uint8Array(await new Response(st).arrayBuffer())}
-async function unzip(u){const st=new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return await new Response(st).text()}
+async function unzip(u){const rd=new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(),p=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;n+=value.length;if(n>4e5){rd.cancel().catch(()=>{});throw new Error('grande')}p.push(value)}return await new Blob(p).text()}
 const compact=d=>JSON.stringify([d.nome,...d.treinos.map(w=>[w.k,w.n,w.ex.map(e=>{const a=[...e];while(a.length>2&&a[a.length-1]==='')a.pop();return a})])]);
 async function shareLink(d){const base=location.origin+location.pathname+'#d=';
   try{if(typeof CompressionStream!=='undefined'){const c='z'+u8b64(await zip(compact(d))),o=b64(pack(d));if(c.length<o.length)return base+c}}catch(e){}
   return base+b64(pack(d))}
-async function decodeCode(code){if(code[0]==='z'){const a=JSON.parse(await unzip(b64u8(code.slice(1))));return{v:1,nome:a[0],treinos:a.slice(1).map(w=>({k:w[0],n:w[1],ex:w[2]}))}}return unb64(code)}
+async function decodeCode(code){if(code.length>1e5)throw new Error('grande');if(code[0]==='z'){const a=JSON.parse(await unzip(b64u8(code.slice(1))));return{v:1,nome:a[0],treinos:a.slice(1).map(w=>({k:w[0],n:w[1],ex:w[2]}))}}return unb64(code)}
 const txtDiv=d=>d.nome+'\n\n'+d.treinos.map(w=>'Treino '+w.k+' - '+w.n+'\n'+w.ex.map(e=>'• '+e[0]+': '+e[1]+'x '+e[2]+' reps'+(e[3]?' ('+e[3]+')':'')+(fl(e,'S')?' · superset com o próximo':'')+(fl(e,'D')?' · dropset na última série':'')+(aqN(e)?' · '+aqN(e)+(aqN(e)===1?' série':' séries')+' de aquecimento antes':'')).join('\n')).join('\n\n');
 function saveFile(nome,t,tipo){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:tipo}));a.download=nome;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Arquivo baixado.')}
 async function copiar(t,ok,rotulo){try{await navigator.clipboard.writeText(t);toast(ok)}catch(e){ask({t:rotulo.replace(/:$/,''),x:'Segure o dedo no texto e escolha Copiar.',show:t})}}
@@ -5493,21 +5497,21 @@ async function shortCode(d){if(!SBOK||!SS)return null;try{const k=await novoCod(
 let LKD=false;
 const lkdVe=async()=>{if(LKD)return true;const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),2500);try{const r=await fetch('/d/ok?chk='+Date.now(),{cache:'no-store',signal:ac.signal});LKD=r.ok&&(await r.text())==='divisao-ok'}catch(e){}finally{clearTimeout(tm)}return LKD};
 async function shareDiv(d){const [sc,pv]=await Promise.all([shortCode(d),lkdVe()]);let url=sc?location.origin+location.pathname+'#d='+sc:await shareLink(d);
-  if(pv){const c=url.split('#d=')[1];if(c.length<1500)url=location.origin+'/d/'+c}
+  if(pv&&sc)url=location.origin+'/d/'+sc;
   const t='Divisão de treino "'+d.nome+'"';
   if(navigator.share){try{await navigator.share({title:t,text:t+'. Abra o link para importar:',url});return}catch(e){if(e.name==='AbortError')return}}
   copiar(url,'Link copiado. Cole no WhatsApp.','Copie o link:')}
 function cleanDiv(o){if(!o||o.v!==1||!Array.isArray(o.treinos)||!o.treinos.length||o.treinos.length>26)throw 0;
   const c=(t,n)=>String(t==null?'':t).replace(/[<>"'`&\\|]/g,'').trim().slice(0,n),used=new Set(),AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
-  const tr=o.treinos.map(w=>{let k=c(w.k,1).toUpperCase();if(!/^[A-Z]$/.test(k)||used.has(k))k=AZ.find(x=>!used.has(x));used.add(k);
-    const ex=(Array.isArray(w.ex)?w.ex:[]).slice(0,40).map(e=>[c(e[0],60),Math.min(10,Math.max(1,parseInt(e[1])||3)),c(e[2],14)||'8–12',c(e[3],80),c(e[4],24),c(e[5],30),c(e[6],12),e[7]]).filter(a=>a[0]).map(exT);
+  const tr=o.treinos.filter(w=>w&&typeof w==='object').map(w=>{let k=c(w.k,1).toUpperCase();if(!/^[A-Z]$/.test(k)||used.has(k))k=AZ.find(x=>!used.has(x));used.add(k);
+    const ex=(Array.isArray(w&&w.ex)?w.ex:[]).slice(0,40).filter(Array.isArray).map(e=>[c(e[0],60),Math.min(10,Math.max(1,parseInt(e[1])||3)),c(e[2],14)||'8–12',c(e[3],80),c(e[4],24),c(e[5],30),c(e[6],12),e[7]]).filter(a=>a[0]).map(exT);
     return{k,n:c(w.n,30)||'Treino '+k,ex}});
   const nd=parseInt(o.dias);return{nome:c(o.nome,40)||'Divisão importada',...(nd>=1&&nd<=7?{dias:nd}:{}),treinos:tr}}
 
 async function fromCode(t){const m=String(t).match(/(?:#d=|\/d\/)([A-Za-z0-9_-]+)/),code=m?m[1]:String(t).replace(/\s+/g,'').replace(/^TR-/i,'');let o;const sk=shortOf(m?m[1]:t);
   if(sk){let a;try{a=await sbRpc('buscar_divisao',{c:sk})}catch(e){return toast('Sem conexão para buscar o código. Tente de novo.')}
     if(!Array.isArray(a))return toast('Código não encontrado. Confira as letras e os números.');
-    return importDiv({v:1,nome:a[0],treinos:a.slice(1).map(w=>({k:w[0],n:w[1],ex:w[2]}))})}
+    return importDiv({v:1,nome:a[0],treinos:a.slice(1).filter(Array.isArray).map(w=>({k:w[0],n:w[1],ex:w[2]}))})}
   try{o=await decodeCode(code)}catch(e){return toast('Código inválido. Confira se copiou o link inteiro.')}importDiv(o)}
 $('#dvi').onclick=()=>{$('#codi').value='';$('#cod').showModal()};
 const shortOf=t=>{const s=String(t).replace(/\s+/g,'').replace(/^TR-/i,'').replace(/-/g,'');return /^[2-9A-HJ-NP-Z]{8}$/i.test(s)?s.toUpperCase():null};
@@ -5577,6 +5581,7 @@ updUI();
 const REC=(()=>{const h=location.hash.replace(/^#/,'');if(!/(^|&)(access_token|error)=/.test(h))return null;
   const q=new URLSearchParams(h),r={tipo:q.get('type')||'',at:q.get('access_token')||'',rt:q.get('refresh_token')||'',ex:+q.get('expires_in')||3600,err:q.get('error_description')||q.get('error')||'',cod:q.get('error_code')||''};
   try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}return r})();
+const recQuem=()=>{try{return String(JSON.parse(decodeURIComponent(escape(atob(REC.at.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))))).email||'').slice(0,80)}catch(e){return''}};
 document.addEventListener('click',e=>{const b=e.target.closest('.pwt');if(!b)return;const i=document.getElementById(b.dataset.for);if(!i)return;
   const v=i.type==='password';i.type=v?'text':'password';b.textContent=v?'Ocultar':'Mostrar';i.focus()});
 $('#aufg').onclick=()=>setModo('rc');
@@ -5596,14 +5601,14 @@ async function recSend(){
     const m=String(e.message||'');ok.disabled=false;ok.textContent=t0;
     aErr(e instanceof TypeError?'Sem conexão. Tente de novo quando a internet voltar.':/rate|too many|limit|seconds/i.test(m+e.code)?'Muitas tentativas. Espere um minuto e tente de novo.':'Não foi possível enviar: '+m)}}
 if(REC){
-  if(REC.tipo==='recovery'&&REC.at)setTimeout(()=>{if(!SBOK)return;const d=$('#dlg');if(d.open)d.close();$('#npd1').value='';$('#npde').textContent='';$('#npd').showModal()},500);
-  else if(REC.err)setTimeout(()=>toast(/expired|invalid|otp|denied/i.test(REC.err+REC.cod)?'O link expirou ou já foi usado. Peça outro em Entrar, Esqueci a senha.':'Não foi possível abrir o link: '+REC.err,null,7000),900)}
+  if(REC.tipo==='recovery'&&REC.at)setTimeout(()=>{if(!SBOK)return;const d=$('#dlg');if(d.open)d.close();$('#npd1').value='';$('#npde').textContent='';{const q=recQuem();if(q)$('#npq').textContent='Escolha uma senha nova para a conta '+q+'.'}$('#npd').showModal()},500);
+  else if(REC.err)setTimeout(()=>toast(/expired|invalid|otp|denied/i.test(REC.err+REC.cod)?'O link expirou ou já foi usado. Peça outro em Entrar, Esqueci a senha.':'Não foi possível abrir o link. Peça outro em Entrar, Esqueci a senha.',null,7000),900)}
 $('#npx').onclick=()=>$('#npd').close();
 $('#npf').onsubmit=async ev=>{ev.preventDefault();const p=$('#npd1').value,ok=$('#npdok'),er=$('#npde'),t0=ok.textContent;er.textContent='';
   if(!REC||!REC.at){er.textContent='O link não vale mais. Peça outro em Entrar, Esqueci a senha.';return}
-  if(p.length<6){er.textContent='A senha precisa ter pelo menos 6 caracteres.';return}
+  {const f=senhaRuim(p,recQuem());if(f){er.textContent=f;return}}
   ok.disabled=true;ok.textContent='Salvando…';
-  try{const u=await sbAuth('user',{password:p},'PUT',REC.at);$('#npd').close();
+  try{if(await senhaVazou(p)){er.textContent=VAZOU;return}const u=await sbAuth('user',{password:p},'PUT',REC.at);$('#npd').close();
     await entrou({access_token:REC.at,refresh_token:REC.rt,expires_in:REC.ex,user:u},'')}
   catch(x){const m=String(x.message||'');
     er.textContent=x instanceof TypeError?'Sem conexão. Tente de novo quando a internet voltar.':/different|same/i.test(m)?'Escolha uma senha diferente da anterior.':/weak/i.test(m)?'Senha fraca: escolha uma mais comprida.':(x.status===401||x.status===403)?'O link expirou ou já foi usado. Peça outro em Entrar, Esqueci a senha.':'Não foi possível: '+m}
@@ -6433,7 +6438,7 @@ function acha(){
   return out.slice(0,60).map(function(o){return o.c});
 }
 function thumb(c){var l=(c.n.match(/[A-Za-zÀ-ÿ0-9]/)||['?'])[0].toUpperCase();
-  return '<span class="thm sth" aria-hidden="true" data-l="'+l+'"><img src="'+dmU(c,0)+'" alt="" width="64" height="64" loading="lazy" decoding="async" onload="dmThOk(this)" onerror="dmThErr(this)"></span>'}
+  return '<span class="thm sth" aria-hidden="true" data-l="'+l+'"><img src="'+dmU(c,0)+'" alt="" width="64" height="64" loading="lazy" decoding="async" data-dm="t"></span>'}
 function draw(){
   var eqs=[],cont={};SL.forEach(function(c){cont[c.e]=(cont[c.e]||0)+1});
   Object.keys(cont).sort(function(a,b){return cont[b]-cont[a]}).forEach(function(e){eqs.push(e)});
@@ -8014,7 +8019,7 @@ function fPut(o){return dbq('f','readwrite',function(t){return t.objectStore('f'
 function fDel(id){return idb().then(function(db){return new Promise(function(ok,no){var t=db.transaction(['f','b'],'readwrite');t.objectStore('f').delete(id);t.objectStore('b').delete(id);t.oncomplete=ok;t.onerror=t.onabort=function(){no(t.error)}})})}
 /* ---- sincronização com a conta (tabela fotos; veja 7_fotos.sql) ---- */
 var MAXF=80;
-function fErr(e){FSTAT=(e&&(e.status===404||/schema cache|Could not find the table|does not exist/i.test(String(e.message||''))))?'nocol':'err'}
+function fErr(e){FSTAT=e&&e.pq?(e.pq==='conta'?'cheia':'espera'):(e&&(e.status===404||/schema cache|Could not find the table|does not exist/i.test(String(e.message||''))))?'nocol':'err'}
 function paintStat(){var e=document.getElementById('pxfs');if(e&&T==='_p'&&PVIEW()==='perfil')e.innerHTML=statHTML()}
 window.fBk={
   n:function(){return fEnsure().then(function(){return FT.length})},
@@ -8030,6 +8035,8 @@ function statHTML(){
   if(!CLOUD())t='Guardar na conta está desligado: as fotos ficam só neste aparelho.';
   else if(FSTAT==='nocol')t='A conta ainda não guarda fotos. Por enquanto elas ficam neste aparelho.';
   else if(FSTAT==='sync')t='Sincronizando com a conta…';
+  else if(FSTAT==='cheia'&&pend)t='Sua conta chegou ao limite de espaço. '+pend+(pend===1?' foto fica':' fotos ficam')+' só neste aparelho. Exclua fotos antigas para liberar.';
+  else if(FSTAT==='espera'&&pend)t='A conta não está aceitando fotos agora. '+pend+(pend===1?' foto sobe':' fotos sobem')+' sozinha'+(pend===1?'':'s')+' depois.';
   else if(FSTAT==='err')t=pend?'Sem conexão com a conta. '+pend+(pend===1?' foto sobe':' fotos sobem')+' quando a rede voltar.':'Sem conexão com a conta agora.';
   else t=pend?pend+(pend===1?' foto aguardando envio.':' fotos aguardando envio.'):'Fotos guardadas na sua conta. Só você as vê no app.';
   return '<p class="hint pxhn" role="status">'+ic(IC.lock,13)+'<span>'+esc(t)+'</span></p><button type="button" class="pxsw" id="pxcl" role="switch" aria-checked="'+CLOUD()+'"><i aria-hidden="true"></i>Guardar fotos na conta</button>'}
@@ -8849,7 +8856,7 @@ const XP=(()=>{
   function draw(){const L=lista(),tx=$('#xpq').value.trim(),ja=new Set((O.ja||[]).map(x=>exKey(x)));
     $('#xpg').innerHTML=GM.map(x=>`<button type="button" class="chp" data-g="${x[0]}" aria-pressed="${G===x[0]}">${x[1]&&x[0]?x[0]:x[1]}</button>`).join('');
     $('#xpl').innerHTML=(O.d&&!tx?`<p class="xpd">${esc(O.d)}</p>`:'')+(tx?`<button type="button" class="xit xno" data-n="${esc(tx)}">${ik('pen')}<span class="lt"><b>Usar “${esc(tx)}”</b><small>Escrever com as minhas palavras, sem foto da lista</small></span></button>`:'')
-      +L.slice(0,LIM).map(c=>{const n=nome(c),on=SEL.includes(n),tem=ja.has(exKey(n));return `<button type="button" class="xit${on?' on':''}" data-n="${esc(n)}"${tem?' disabled':''}${O.multi?' aria-pressed="'+on+'"':''}><span class="thm" aria-hidden="true" data-l="${esc(n[0]||'?')}"><img src="${dmU(c,0)}" alt="" width="64" height="64" loading="lazy" decoding="async" onload="dmThOk(this)" onerror="dmThErr(this)"></span><span class="lt"><b>${esc(n)}</b><small>${tem?'Já está neste treino':esc(c.m.join(', ')+(c.e&&c.e!=='Outro'?' · '+c.e:''))}</small></span>${O.multi?'<span class="opk">'+ik('ok')+'</span>':ik('r')}</button>`}).join('')
+      +L.slice(0,LIM).map(c=>{const n=nome(c),on=SEL.includes(n),tem=ja.has(exKey(n));return `<button type="button" class="xit${on?' on':''}" data-n="${esc(n)}"${tem?' disabled':''}${O.multi?' aria-pressed="'+on+'"':''}><span class="thm" aria-hidden="true" data-l="${esc(n[0]||'?')}"><img src="${dmU(c,0)}" alt="" width="64" height="64" loading="lazy" decoding="async" data-dm="t"></span><span class="lt"><b>${esc(n)}</b><small>${tem?'Já está neste treino':esc(c.m.join(', ')+(c.e&&c.e!=='Outro'?' · '+c.e:''))}</small></span>${O.multi?'<span class="opk">'+ik('ok')+'</span>':ik('r')}</button>`}).join('')
       +(L.length>LIM?`<button type="button" class="adb" id="xpm"><span>Mostrar mais (${L.length-LIM})</span></button>`:'')+(!L.length?`<p class="hint" style="text-align:center;margin:22px 10px">Nada parecido na lista. Tente outra palavra ou use o nome que você escreveu.</p>`:'');
     pe()}
   function pe(){const n=SEL.length;$('#xpf').hidden=!(O.multi&&n);$('#xpo').textContent='Adicionar '+qt_(n,'exercício','exercícios')}
@@ -9303,7 +9310,7 @@ const chk=ik('ok'),on=(b,k)=>`aria-pressed="${!!b}"${b?` class="${k} on"`:` clas
 const barra=(n,o)=>{let s='<path d="M3 16h58"/>'+(n?'':'<circle cx="4" cy="16" r="3.400"/><circle cx="60" cy="16" r="3.400"/>');[22,17,12].slice(0,n).forEach((h,i)=>{const x=22-i*6;[x,64-x].forEach(c=>{s+=`<rect x="${c-2.2}" y="${16-h/2}" width="4.400" height="${h}" rx="1.800"/>`})});return`<svg class="wzba${o?' o':''}" viewBox="0 0 64 32" aria-hidden="true">${s}</svg>`};
 const um=(k,v,t,s,ic)=>`<button type="button" data-w="uma" data-k="${k}" data-v="${v}" ${on(W.a[k]===v,'wzo')}>${ic||''}<span class="lt"><b>${t}</b>${s?`<small>${s}</small>`:''}</span><i class="wzk" aria-hidden="true">${chk}</i></button>`;
 const ch=(k,v,t,b,x)=>`<button type="button" data-w="tog" data-k="${k}" data-v="${v}" ${on(b,'wzc'+(x||''))}>${b?chk:''}${t}</button>`;
-const foto=i=>`<img src="demos/${i}.jpg" alt="" width="240" height="160" loading="lazy" decoding="async" onload="dmThOk(this)" onerror="dmThErr(this)">`;
+const foto=i=>`<img src="demos/${i}.jpg" alt="" width="240" height="160" loading="lazy" decoding="async" data-dm="t">`;
 const tag=t=>`<em class="wzrc">${t}</em>`;
 const Lc=t=>t.charAt(0).toLowerCase()+t.slice(1);
 const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
@@ -9355,9 +9362,9 @@ function mudar(){const I=W.P.inp,b=(s,t)=>`<button type="button" class="wzc" dat
  return`<div class="wzmd" role="group" aria-label="Mudar uma resposta"><span>Mudar:</span>${b('rot',qt_(I.dias,'dia','dias')+', '+I.tempo+' min')}${b('obj',WZ.OBJ[I.obj])}${b('loc',WZ.LOC[I.loc])}${b('corpo',I.foco.length?'Prioridade: '+WZ.lista(I.foco.map(k=>Lc(nm(k)))):I.skip.length?'Músculos':'Prioridade')}${WZ.opcoes(I).length>1?b('div','Divisão'):''}${b('exp','Experiência')}${b('mais',I.cuid.length?'Dores e cuidados':'Outras escolhas')}</div>`}
 const metaT=x=>x.id==='pra'?x.meta+' segundos':x.meta;
 function exP(t,ti,x,ii){const c=dmFor(x.n),al=WZ.alts(W.P,ti,ii).slice(0,12),n=t.items.length;
- return`<div class="wzxp">${c?`<div class="dmv"><img src="${dmU(c,0)}" alt="Início do movimento: ${esc(c.n)}" onerror="dmErr(this)" onload="dmOk(this)"><img class="b" src="${dmU(c,1)}" alt="Fim do movimento: ${esc(c.n)}" onerror="dmErr(this)" onload="dmOk(this)"></div>`:''}${x.nota?`<p class="wzno">${esc(x.nota)}</p>`:''}
+ return`<div class="wzxp">${c?`<div class="dmv"><img src="${dmU(c,0)}" alt="Início do movimento: ${esc(c.n)}" data-dm="v"><img class="b" src="${dmU(c,1)}" alt="Fim do movimento: ${esc(c.n)}" data-dm="v"></div>`:''}${x.nota?`<p class="wzno">${esc(x.nota)}</p>`:''}
  <div class="wzsr"><span>Séries</span><div class="est" role="group" aria-label="Séries de ${esc(x.n)}"><button type="button" data-w="sm" aria-label="Menos uma série"${x.sets<=1?' disabled':''}>−</button><b class="erv" aria-live="polite">${x.sets}</b><button type="button" data-w="sp" aria-label="Mais uma série"${x.sets>=6?' disabled':''}>+</button></div></div>
- ${al.length?`<h4 class="wzal">Trocar por</h4><div class="wzas" role="group" aria-label="Opções de troca">${al.map(e=>{const q=dmFor(e.n);return`<button type="button" data-w="sw" data-id="${esc(e.id)}">${q?`<img src="${dmU(q,0)}" alt="" width="132" height="88" loading="lazy" decoding="async" onload="dmThOk(this)" onerror="dmThErr(this)">`:'<i></i>'}<span>${esc(W.P.inp.NOME[e.id]||e.n)}</span></button>`}).join('')}<button type="button" class="t" data-w="swx">${ik('list')}<span>Ver a lista toda</span></button></div>`:`<button type="button" class="wzlk" data-w="swx">Trocar por outro da lista</button>`}
+ ${al.length?`<h4 class="wzal">Trocar por</h4><div class="wzas" role="group" aria-label="Opções de troca">${al.map(e=>{const q=dmFor(e.n);return`<button type="button" data-w="sw" data-id="${esc(e.id)}">${q?`<img src="${dmU(q,0)}" alt="" width="132" height="88" loading="lazy" decoding="async" data-dm="t">`:'<i></i>'}<span>${esc(W.P.inp.NOME[e.id]||e.n)}</span></button>`}).join('')}<button type="button" class="t" data-w="swx">${ik('list')}<span>Ver a lista toda</span></button></div>`:`<button type="button" class="wzlk" data-w="swx">Trocar por outro da lista</button>`}
  <div class="eb wzeb"><button type="button" data-w="up"${ii===0?' disabled':''}>${ik('up1')}Subir</button><button type="button" data-w="dn"${ii===n-1?' disabled':''}>${ik('dn1')}Descer</button><button type="button" data-w="rm"${n<2?' disabled':''}>Remover</button></div>${x.id&&String(x.id).slice(0,2)!=='u:'?'<button type="button" class="wzlk" data-w="naot">Não tem na minha academia</button>':''}</div>`}
 function exH(t,ti,x,ii){const ab=W.ex&&W.ex[0]===ti&&W.ex[1]===ii,pv=t.items[ii-1],s2=pv&&pv.ss;
  return`${x.ss?'<p class="wzss">Superset: faça os dois seguidos e só depois descanse</p>':''}<div class="wzx${ab?' on':''}${x.ss?' s1':''}${s2?' s2':''}"><button type="button" class="wzxb" data-w="ex" data-ti="${ti}" data-ii="${ii}" aria-expanded="${!!ab}">${dmTh(x.n)}<span class="lt"><b>${esc(x.n)}</b><small>${qt_(x.sets,'série','séries')} de ${metaT(x)}${x.meu?' · você já faz':''}</small></span>${ik('d')}</button>${ab?exP(t,ti,x,ii):''}</div>`}
@@ -9394,7 +9401,7 @@ function pgAval(){const A=W.A,d=P.divs.find(x=>x.id===W.dv);if(!A||!d)return`<h2
  return`<h2 class="wzq" tabindex="-1">${S.length?'O que melhorar em “'+esc(d.nome)+'”':'“'+esc(d.nome)+'” está '+(A.av.length?'quase lá':'bem montado')}</h2><p class="wzl">${S.length?'Marque o que você quer mudar. O resto fica como está.':A.av.length?'Não encontrei nada para trocar, mas vale ficar de olho em um ponto.':'Não encontrei nada para mudar. Continue assim e vá subindo as cargas.'}</p>
  <div class="wzhr"><div class="wzfg">${mapa(x=>({c:corS[A.st[x]]||'var(--wz0)',k:m===x?'sel':''}),{w:'mv'})}</div><p class="wzlg" aria-hidden="true"><span><i style="background:var(--wzfa)"></i>Falta</span><span><i style="background:var(--wzbo)"></i>No ponto</span><span><i style="background:var(--wzso)"></i>Passa do ponto</span></p><p class="wzct" role="status">${cp}</p></div>
  <div class="wzmd" role="group" aria-label="Mudar uma resposta"><span>Considerei:</span>${b('rot',qt_(I.dias,'dia','dias')+', '+I.tempo+' min')}${b('obj',WZ.OBJ[I.obj])}${b('exp',WZ.NIV[I.nivel])}</div>
- ${S.length?`<h3 class="wzh3 g">Sugestões</h3><div class="wzsu">${S.map((s,i)=>{const on_=!W.off[i],q=s.id?dmFor(s.ops[0].e[0]):null;return`<button type="button" class="wzsc${on_?' on':''}" data-w="sug" data-i="${i}" role="checkbox" aria-checked="${on_}"><i class="wzk" aria-hidden="true">${chk}</i><span class="lt"><b>${esc(s.t)}</b><small>${esc(s.x)}</small>${s.d&&s.d.length?`<ul>${s.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</span>${q?`<img src="${dmU(q,0)}" alt="" width="72" height="72" loading="lazy" decoding="async" onload="dmThOk(this)" onerror="dmThErr(this)">`:''}</button>`}).join('')}</div>${dep?`<p class="wzhn c">Com essas mudanças, ${dep}.</p>`:''}`:''}
+ ${S.length?`<h3 class="wzh3 g">Sugestões</h3><div class="wzsu">${S.map((s,i)=>{const on_=!W.off[i],q=s.id?dmFor(s.ops[0].e[0]):null;return`<button type="button" class="wzsc${on_?' on':''}" data-w="sug" data-i="${i}" role="checkbox" aria-checked="${on_}"><i class="wzk" aria-hidden="true">${chk}</i><span class="lt"><b>${esc(s.t)}</b><small>${esc(s.x)}</small>${s.d&&s.d.length?`<ul>${s.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</span>${q?`<img src="${dmU(q,0)}" alt="" width="72" height="72" loading="lazy" decoding="async" data-dm="t">`:''}</button>`}).join('')}</div>${dep?`<p class="wzhn c">Com essas mudanças, ${dep}.</p>`:''}`:''}
  ${A.av.length?`<h3 class="wzh3 g">Fique de olho</h3>${lis(A.av.map(x=>Object.assign({},x,{ic:x.ic==='cal'?'cal':x.ic})),'olho')}`:''}
  ${A.bom.length?`<h3 class="wzh3 g">Já está bom</h3>${lis(A.bom)}`:''}`}
 
@@ -10109,7 +10116,15 @@ function vai(r){
 function busca(){
   if(!nat()||navigator.onLine===false)return Promise.resolve(null);
   return fetch('apk.json?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){NEW=j&&+j.v>(+(INF&&INF.v)||0)?j:null;ui();return NEW}).catch(function(){return null})}
-function baixar(){
+/* só o app 1.0 (sem o plugin) e as versões que disseram qual são. Na dúvida, não manda desinstalar */
+function deNovo(){return !!(NEW&&+NEW.limpo>0)&&(on()?+(INF&&INF.v)>0&&INF.v<NEW.limpo:nat())}
+function novaTx(){
+  if(!deNovo())return 'Instala por cima da atual. Nada do que você anotou é apagado.';
+  if(!SS)return '<b>Só desta vez, é preciso desinstalar este app antes de instalar o novo.</b> Você está sem conta: antes, crie uma ou faça um backup em Ajustes, senão o que você anotou se perde.';
+  if(J('pend',[]).length||localStorage.getItem('planoPend'))return '<b>Só desta vez, é preciso desinstalar este app antes de instalar o novo.</b> Ainda há coisas que não foram para a sua conta: abra o app com internet e espere enviar antes de desinstalar.';
+  return '<b>Só desta vez, é preciso desinstalar este app antes de instalar o novo.</b> Seus treinos estão na sua conta: depois é só entrar com '+esc(SS.u)+'.'}
+function baixar(sim){
+  if(!sim&&deNovo()){ask({t:'Atualizar o app',x:novaTx(),ic:'down',ok:'Baixar',no:'Agora não'}).then(function(s){if(s)baixar(1)});return}
   var u=new URL('treino.apk',location.href).href;
   var man=function(){ask({t:'Baixe pelo navegador',x:'Copie este endereço e abra no navegador do celular, como o Chrome. Quando terminar de baixar, toque no arquivo para instalar.',ic:'phone',show:u})};
   if(on()){call('abrir',{url:u}).then(function(){toast('Quando terminar de baixar, toque no arquivo para instalar.',null,6000)},man);return}
@@ -10120,7 +10135,7 @@ function ocupado(){return !!(document.querySelector('dialog[open]')||RT||(window
 function oferece(){
   if(!NEW||ocupado())return;var a=J('apk_av',{});if(a.v===NEW.v&&Date.now()-a.t<3*864e5)return;S('apk_av',{v:NEW.v,t:Date.now()});
   var L=Array.isArray(NEW.novo)?NEW.novo.slice(0,5):[];
-  ask({t:'Tem uma versão nova do app',ic:'down',ok:'Atualizar',no:'Agora não',x:(L.length?'<span class="apkn">'+L.map(function(x){return '<span>'+ik('ok')+esc(x)+'</span>'}).join('')+'</span>':'')+'Instala por cima da atual. Nada do que você anotou é apagado.'}).then(function(s){if(s)baixar()})}
+  ask({t:'Tem uma versão nova do app',ic:'down',ok:'Atualizar',no:'Agora não',x:(L.length?'<span class="apkn">'+L.map(function(x){return '<span>'+ik('ok')+esc(x)+'</span>'}).join('')+'</span>':'')+novaTx()}).then(function(s){if(s)baixar(1)})}
 
 /* ---- Ajustes ---- */
 var WD=[['treino','Próximo treino','O treino do dia, com os exercícios e os pesos da última vez.',330,158],['semana','Sua semana','Os dias que você já treinou e quantos faltam para a meta.',158,158],
@@ -10281,7 +10296,7 @@ let AM='in';
 const aErr=t=>{$('#aue').textContent=t||''};
 function setModo(m,msg){AM=m;const rc=m==='rc';$('#au1').setAttribute('aria-pressed',String(m==='in'));$('#au2').setAttribute('aria-pressed',String(m==='up'));$('#auc').hidden=m!=='up'||!$('#auiv')._ab;$('#auiv').hidden=m!=='up'||!!$('#auiv')._ab;
   $('#auch').hidden=rc;$('#aulg').hidden=m!=='up';$('#aupw').hidden=rc;$('#aufg').hidden=m!=='in';$('#aurb').hidden=!rc;$('#auul').textContent=rc?'E-mail da conta':m==='up'?'E-mail':'E-mail ou usuário';$('#auu').inputMode=m==='up'||rc?'email':'text';
-  const pw=$('#aup'),pb=document.querySelector('.pwt[data-for=aup]');pw.type='password';if(pb)pb.textContent='Mostrar';
+  const pw=$('#aup'),pb=document.querySelector('.pwt[data-for=aup]');pw.type='password';pw.placeholder=m==='up'?'Pelo menos 8 caracteres':'';if(pb)pb.textContent='Mostrar';
   $('#auok').disabled=false;$('#auok').textContent=m==='in'?'Entrar':rc?'Enviar link':'Criar conta';$('#aup').autocomplete=m==='in'?'current-password':'new-password';$('#aut').textContent=m==='in'?'Entrar na sua conta':rc?'Recuperar senha':'Criar sua conta';
   $('#aus').textContent=msg||(m==='in'?'Seus treinos ficam salvos na conta e aparecem em qualquer celular.':rc?'Digite o e-mail da conta. Enviamos um link para você criar uma senha nova.':'Só precisa de um e-mail e uma senha. Seus treinos ficam guardados e aparecem em qualquer celular.');aErr('')}
 function openAuth(m,msg){if(!SBOK){toast('O app ainda não foi ligado ao servidor.');return}const d=$('#dlg');if(d.open)d.close();setModo(m||'in',msg);$('#au').showModal()}
@@ -10304,6 +10319,16 @@ async function entrou(j,nm,imp){const novo=j.user&&j.user.id,ant=localStorage.ge
   try{await puxar();await carregarHist(20000).catch(()=>{});await reenviar()}catch(e){}
   hideLd();try{fixT()}catch(e){}render();if(window.pfX)pfX.sync();
   const n=J('hist',[]).length;toast('Conectado como '+SS.u+(n?'. '+n+' séries no seu histórico.':'.')+(imp===null&&$('#aui').value.trim()?' O código não pôde ser usado.':''))}
+const SMIN=8,VAZOU='Essa senha já apareceu em vazamentos de outros sites, então é fácil de descobrir. Escolha outra.',
+  senhaRuim=(p,em)=>{const u=String(em||'').toLowerCase().split('@')[0];
+    if(p.length<SMIN)return'A senha precisa ter pelo menos '+SMIN+' caracteres.';
+    if(/^(.)\1+$/.test(p)||'012345678901234567890'.includes(p)||'098765432109876543210'.includes(p))return'Essa senha é muito fácil de descobrir. Escolha outra.';
+    if(u.length>3&&p.toLowerCase().includes(u))return'Não use o seu e-mail na senha.';return''};
+/* consulta de vazamentos: a senha não sai do aparelho. Vão só 5 letras de um resumo dela, que servem para milhares de senhas */
+async function senhaVazou(p){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),2500);
+  try{const h=[...new Uint8Array(await crypto.subtle.digest('SHA-1',new TextEncoder().encode(p)))].map(b=>b.toString(16).padStart(2,'0')).join('').toUpperCase(),
+      r=await fetch('https://api.pwnedpasswords.com/range/'+h.slice(0,5),{signal:ac.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+    return r.ok&&(await r.text()).split('\n').some(l=>l.slice(0,35)===h.slice(5)&&+l.slice(36)>0)}catch(e){return false}finally{clearTimeout(tm)}}
 const EMRE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const quemE=raw=>{const t=String(raw||'').trim().toLowerCase();if(t.includes('@'))return EMRE.test(t)?{em:t,ok:1}:{ok:0,msg:'E-mail inválido. Confira se está escrito certinho.'};
   const u=unorm(t);return /^[a-z0-9._-]{3,20}$/.test(u)?{em:EM(u),ok:1}:{ok:0,msg:'Use seu e-mail ou um usuário de 3 a 20 letras, números, ponto, traço ou _ (sem espaços).'}};
@@ -10312,12 +10337,12 @@ $('#auf').onsubmit=async ev=>{ev.preventDefault();aErr('');
   const w=quemE($('#auu').value),p=$('#aup').value,ok=$('#auok'),t0=ok.textContent;
   if(AM==='up'&&(!w.ok||!w.em.includes('@')||/@treino\.app$/.test(w.em)))return aErr(w.ok||!$('#auu').value.includes('@')?'Para criar a conta, use um e-mail válido (como voce@email.com).':w.msg);
   if(!w.ok)return aErr(w.msg);
-  if(p.length<6)return aErr('A senha precisa ter pelo menos 6 caracteres.');
+  if(AM==='up'){const f=senhaRuim(p,w.em);if(f)return aErr(f)}else if(p.length<6)return aErr('A senha precisa ter pelo menos 6 caracteres.');
   if(AM==='up'&&!($('#aul1').checked&&$('#aul2').checked)){$($('#aul1').checked?'#aul2':'#aul1').focus();return aErr('Para criar a conta, marque as duas opções acima.')}
   let cv='';if(AM==='up'){cv=cnorm($('#aui').value);if($('#aui').value.trim()&&cv.length!==8)return aErr('O código tem 8 letras e números. Apague o campo se não tiver código.')}
   ok.disabled=true;ok.textContent='Aguarde…';
   try{
-    if(AM==='up'){let nm='';
+    if(AM==='up'){let nm='';if(await senhaVazou(p))throw sbErr(VAZOU,{msgok:1});
       if(cv){nm=await convite(cv);if(nm===null)throw sbErr('Código inválido ou já usado. Apague o campo para criar a conta sem código.',{msgok:1})}
       const j=await sbAuth('signup',{email:w.em,password:p,data:{nome:nm||'',termos:LEGV,dados_corpo:LEGV}});
       if(!j.access_token)throw sbErr('Conta criada, mas o servidor pediu confirmação de e-mail. Avise o Davi.',{msgok:1});
@@ -10326,12 +10351,12 @@ $('#auf').onsubmit=async ev=>{ev.preventDefault();aErr('');
     else{const j=await sbAuth('token?grant_type=password',{email:w.em,password:p});await entrou(j,'')}
   }catch(e){
     const m=String(e.message||'');$('#auih').textContent='';
-    aErr(e instanceof TypeError?'Sem conexão. Tente de novo quando a internet voltar.':e.msgok?m:/invalid login|invalid_credentials/i.test(m+e.code)?'E-mail/usuário ou senha incorretos.':/already|registered|exists/i.test(m+e.code)?'Esse e-mail já tem conta. Toque em Entrar.':/weak|password/i.test(m)?'Senha fraca: use pelo menos 6 caracteres.':/rate|too many|limit/i.test(m+e.code)?'Muitas tentativas. Espere um pouco e tente de novo.':/signups? (are )?(not allowed|disabled)/i.test(m)?'Novos cadastros estão fechados no momento.':'Não foi possível: '+m)}
+    aErr(e instanceof TypeError?semSrv(e):e.msgok?m:/invalid login|invalid_credentials/i.test(m+e.code)?'E-mail/usuário ou senha incorretos.':/already|registered|exists/i.test(m+e.code)?'Esse e-mail já tem conta. Toque em Entrar.':/weak|password/i.test(m)?'Senha fraca: use pelo menos 8 caracteres.':/rate|too many|limit/i.test(m+e.code)?'Muitas tentativas. Espere um pouco e tente de novo.':/signups? (are )?(not allowed|disabled)/i.test(m)?'Novos cadastros estão fechados no momento.':'Não foi possível: '+m)}
   finally{ok.disabled=false;ok.textContent=t0}};
 async function resgatar(c){const r=await sbq('rpc/resgatar_convite',{method:'POST',body:{c}});const j=await r.json().catch(()=>null);return j&&typeof j==='object'?j:null}
 function accUI(){const a=$('#acc');
   if(!SBOK){a.innerHTML='<p class="hint">O app ainda não foi ligado ao servidor de contas.</p>';return}
-  a.innerHTML=SS?`<div class="acb"><b>${esc(SS.u)}</b><p>Seus treinos, medidas e fotos ficam salvos nesta conta e aparecem em qualquer celular.</p></div><div class="ls"><button type="button" class="li" id="apw">${ik('key')}<span class="lt"><b>Trocar a senha</b></span>${ik('d')}</button><div id="apwf" class="acf" hidden><label for="npw">Nova senha</label><div class="pww"><input id="npw" type="password" autocomplete="new-password" maxlength="72" placeholder="Pelo menos 6 caracteres"><button type="button" class="pwt" data-for="npw" aria-controls="npw">Mostrar</button></div><button type="button" class="ok" id="npws">Salvar nova senha</button></div><button type="button" class="li" id="aimp">${ik('gift')}<span class="lt"><b>Importar histórico com código</b><small>Para quem recebeu um código de convite.</small></span>${ik('d')}</button><div id="aimf" class="acf" hidden><label for="aimc">Código de convite</label><input id="aimc" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="9" placeholder="XXXX-XXXX"><button type="button" class="ok" id="aimg">Importar</button></div><button type="button" class="li bad" id="aout">${ik('out')}<span class="lt"><b>Sair da conta</b></span></button></div>`
+  a.innerHTML=SS?`<div class="acb"><b>${esc(SS.u)}</b><p>Seus treinos, medidas e fotos ficam salvos nesta conta e aparecem em qualquer celular.</p></div><div class="ls"><button type="button" class="li" id="apw">${ik('key')}<span class="lt"><b>Trocar a senha</b></span>${ik('d')}</button><div id="apwf" class="acf" hidden><label for="npw">Nova senha</label><div class="pww"><input id="npw" type="password" autocomplete="new-password" maxlength="72" placeholder="Pelo menos 8 caracteres"><button type="button" class="pwt" data-for="npw" aria-controls="npw">Mostrar</button></div><button type="button" class="ok" id="npws">Salvar nova senha</button></div><button type="button" class="li" id="aoth">${ik('phone')}<span class="lt"><b>Desconectar outros aparelhos</b><small>Se você perdeu o celular ou entrou em um que não é seu.</small></span></button><button type="button" class="li" id="aimp">${ik('gift')}<span class="lt"><b>Importar histórico com código</b><small>Para quem recebeu um código de convite.</small></span>${ik('d')}</button><div id="aimf" class="acf" hidden><label for="aimc">Código de convite</label><input id="aimc" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="9" placeholder="XXXX-XXXX"><button type="button" class="ok" id="aimg">Importar</button></div><button type="button" class="li bad" id="aout">${ik('out')}<span class="lt"><b>Sair da conta</b></span></button></div>`
    :`<div class="acb"><b>Você está sem conta</b><p>Os treinos ficam só neste celular. Se você trocar ou perder o aparelho, eles se perdem.</p></div><div class="acf"><button type="button" class="ok" id="ain">Entrar ou criar conta</button></div>`}
 let SQT=0;
 $('#acc').addEventListener('click',async e=>{const id=(e.target.closest('button')||e.target).id;
@@ -10343,11 +10368,14 @@ $('#acc').addEventListener('click',async e=>{const id=(e.target.closest('button'
       if(r.nome&&!J('nome',''))S('nome',String(r.nome).slice(0,24));$('#aimc').value='';$('#aimf').hidden=true;
       await carregarHist(20000).catch(()=>{});await puxar().catch(()=>{});render();toast('Histórico importado: '+r.series+' séries.')}
     catch(x){toast(x instanceof TypeError?'Sem conexão. Tente de novo.':x.login?'Entre de novo e tente outra vez.':'Não consegui importar: '+x.message)}return}
-  if(id==='npws'){const p=$('#npw').value;if(p.length<6)return toast('A senha precisa ter pelo menos 6 caracteres.');
-    try{await sbAuth('user',{password:p},'PUT',await sbTok());$('#npw').value='';$('#apwf').hidden=true;toast('Senha trocada.')}catch(x){toast(x instanceof TypeError?'Sem conexão.':'Não consegui trocar: '+x.message)}return}
+  if(id==='npws'){const p=$('#npw').value;{const f=senhaRuim(p,SS&&SS.u);if(f)return toast(f)}
+    try{if(await senhaVazou(p))return toast(VAZOU,null,6000);await sbAuth('user',{password:p},'PUT',await sbTok());sbAuth('logout?scope=others',{},'POST',SS.at).catch(()=>{});$('#npw').value='';$('#apwf').hidden=true;toast('Senha trocada. Os outros aparelhos vão precisar entrar de novo.',null,5000)}catch(x){toast(x instanceof TypeError?'Sem conexão.':'Não consegui trocar: '+x.message)}return}
+  if(id==='aoth'){if(!await ask({t:'Desconectar os outros aparelhos?',x:'Sua conta sai de todos os outros celulares e computadores em até 1 hora. Este continua conectado.<br><br>Se alguém pode saber a sua senha, troque-a também.',ok:'Desconectar',ic:'phone'}))return;
+    try{await sbAuth('logout?scope=others',{},'POST',await sbTok());toast('Pronto. Os outros aparelhos saem da conta em até 1 hora.',null,5000)}catch(x){toast(x instanceof TypeError?semSrv(x):'Não consegui agora. Tente de novo.')}return}
   if(id==='aout'){if(J('pend',[]).length)return toast('Há treinos ainda não enviados. Espere enviar (precisa de internet) antes de sair.');
-    if(!await ask({t:'Sair da conta?',x:'Seus treinos continuam salvos nela. Para vê-los de novo, é só entrar com o mesmo e-mail.',ok:'Sair',ic:'out'}))return;
-    const at=SS&&SS.at;SS=null;localStorage.removeItem('sbs');if(at)fetch(SBU+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:SBK,Authorization:'Bearer '+at}}).catch(()=>{});
+    const sai=await ask({t:'Sair da conta?',x:'Seus treinos continuam salvos nela. Para vê-los de novo, é só entrar com o mesmo e-mail.<br><br>Se este aparelho não é seu, apague também a cópia que fica nele.',ok:'Sair',mid:'Sair e apagar deste aparelho',ic:'out'});if(!sai)return;
+    const at=SS&&SS.at,ui=SS&&SS.uid;SS=null;localStorage.removeItem('sbs');if(at)fetch(SBU+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:SBK,Authorization:'Bearer '+at}}).catch(()=>{});
+    if(sai==='mid'){showLd('Apagando deste aparelho…','Só um instante');try{if(window.fBk)await fBk.wipe(ui)}catch(x){}localStorage.removeItem('pend@'+ui);limpaConta();S('semconta',1);P=mig(null);last={};setTimeout(()=>location.reload(),700);return}
     $('#dlg').close();render();toast('Você saiu da conta.')}});
 </script>
 </body>

@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-m6EfNk5f8LFRGnRflFqVzZp+UaaVLEyFcV7pQCXeOKs=' 'sha256-1lpApljoN5M0FS41pwkLwGhKerTI6aj80/JPmb/3QCQ='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Privacidade e termos de uso · Treino</title>
 <meta name="description" content="O que o app Treino guarda, para que usa, como apagar tudo e as regras de uso.">
@@ -44,7 +45,7 @@ thead th{border-top:0;font-size:15px;color:var(--mut)}tbody th{width:34%;font-we
 <main>
 <a class="volta" href="./">‹ Voltar para o app</a>
 <h1>Privacidade e termos de uso</h1>
-<p class="data">App Treino. Versão de 22 de dezembro de 2026, com ajustes de texto em 23 de dezembro.</p>
+<p class="data">App Treino. Versão de 22 de dezembro de 2026, atualizada em 24 de dezembro (conferência de senhas vazadas e arquivo do app Android no GitHub).</p>
 <nav aria-label="Nesta página"><a href="#privacidade">Política de Privacidade</a><a href="#termos">Termos de Uso</a><a href="#excluir">Como apagar tudo</a></nav>
 
 <div class="res">
@@ -90,6 +91,8 @@ thead th{border-top:0;font-size:15px;color:var(--mut)}tbody th{width:34%;font-we
 <li><b>Vercel:</b> o serviço que coloca o site no ar.</li>
 <li><b>OpenStreetMap:</b> fornece o desenho das ruas. Ao abrir um mapa, o serviço recebe a região mostrada e o endereço de internet do aparelho, mas não o seu nome nem o percurso.</li>
 <li><b>Google Fonts:</b> fornece as letras usadas na tela e recebe o endereço de internet do aparelho.</li>
+<li><b>Have I Been Pwned:</b> quando você cria ou troca a senha, o app confere se ela já apareceu em vazamentos de outros sites. A senha não é enviada: vão só 5 caracteres de um código calculado a partir dela, que servem para milhares de senhas, e o endereço de internet do aparelho.</li>
+<li><b>GitHub:</b> guarda o arquivo do app para Android. Ao baixar, recebe o endereço de internet do aparelho.</li>
 </ul>
 <p>Esses serviços podem usar servidores fora do Brasil. Davi não repassa seus dados a mais ninguém, a não ser que uma ordem da Justiça ou a lei obrigue.</p>
 
@@ -99,7 +102,7 @@ thead th{border-top:0;font-size:15px;color:var(--mut)}tbody th{width:34%;font-we
 
 <h3>Por quanto tempo</h3>
 <p>Enquanto a conta existir. Ao excluir a conta, os dados saem do banco na hora. Cópias de segurança do serviço que guarda o banco, se houver, somem no prazo dele. Os códigos de divisão que você criou continuam funcionando para quem os recebeu, mas sem nenhuma ligação com você.</p>
-<p>Se você apenas sair da conta, uma cópia continua no celular. Ela é apagada quando outra conta entra nele ou quando você limpa os dados do app.</p>
+<p>Se você apenas sair da conta, uma cópia continua no celular. Para apagá-la na hora, escolha “Sair e apagar deste aparelho”. Ela também some quando outra conta entra nele ou quando você limpa os dados do app.</p>
 
 <h3 id="excluir">Como apagar tudo</h3>
 <p>No app: <b>Ajustes, Sua conta, Excluir minha conta</b>. O app pede a senha e apaga a conta, os treinos, as divisões, os dados do corpo, as atividades e as fotos. Não dá para desfazer; se quiser guardar uma cópia, faça um backup antes, em <b>Ajustes, Fazer backup</b>.</p>
@@ -119,7 +122,7 @@ thead th{border-top:0;font-size:15px;color:var(--mut)}tbody th{width:34%;font-we
 <p>O app não é feito para menores de 12 anos. Dos 12 aos 17, só use com a autorização da mãe, do pai ou do responsável.</p>
 
 <h3>Segurança</h3>
-<p>A conexão é criptografada, e o banco de dados tem regras que impedem uma conta de ler os dados de outra. Nenhum sistema é perfeito: use uma senha que você não usa em outros lugares. Se acontecer algum problema que possa prejudicar você, você será avisado.</p>
+<p>A conexão é criptografada, o navegador só executa o código do próprio app e o banco de dados tem regras que impedem uma conta de ler os dados de outra. Se você perder o celular, desconecte-o em Ajustes, Sua conta, Desconectar outros aparelhos. Nenhum sistema é perfeito: use uma senha que você não usa em outros lugares. Se acontecer algum problema que possa prejudicar você, você será avisado.</p>
 
 <h2 id="termos">Termos de Uso</h2>
 

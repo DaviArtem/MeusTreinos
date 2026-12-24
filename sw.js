@@ -1,6 +1,6 @@
-/* Treino · service worker (v2)
+/* Treino · service worker (v3)
    - A página vem sempre da internet quando ela está disponível: cada versão publicada aparece sozinha.
-   - Sem internet, ou com sinal muito fraco, abre a última versão guardada neste aparelho.
+   - Sem internet, com sinal muito fraco ou com o site fora do ar (qualquer página de erro), abre a última versão guardada neste aparelho.
    - Ícones, manifesto e fontes: usa o que já está guardado e atualiza por baixo dos panos.
    - Pedidos que não são GET e outros endereços (Supabase etc.) passam direto, sem cache. */
 const CACHE = 'treino-v2';
@@ -20,7 +20,7 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (k !== CACHE) await caches.delete(k); // apaga o treino-v1 antigo
+    for (const k of await caches.keys()) if (k !== CACHE && k !== 'treino-demos') await caches.delete(k); // apaga o treino-v1 antigo; as fotos dos exercícios ficam
     await self.clients.claim();
   })());
 });
@@ -36,18 +36,20 @@ self.addEventListener('fetch', e => {
   else e.respondWith(arquivo(e, r));
 });
 
+const boa = res => res.ok || res.type === 'opaqueredirect'; // 404, 402, 403, 429 e 5xx não servem para abrir o app
+
 async function pagina(e, r) {
   const c = await caches.open(CACHE), k = chave(r.url);
   const guardada = await c.match(k);
   const rede = fetch(r).then(res => {
-    if (res.status === 200) c.put(k, res.clone()).catch(() => {});
+    if (res.status === 200 && /text\/html/i.test(res.headers.get('content-type') || '')) c.put(k, res.clone()).catch(() => {});
     return res;
   });
   if (!guardada) return rede;
   e.waitUntil(rede.catch(() => {}));
   try {
     const res = await Promise.race([rede, new Promise((_, no) => setTimeout(no, ESPERA))]);
-    return res.status >= 500 ? guardada : res;
+    return boa(res) ? res : guardada;
   } catch (_) {
     return guardada;
   }
