@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261224074821">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hNJVo/C5MVcUpq1PN/Y+EaswrzcKzJM+hDHmLtFZlRc=' 'sha256-lXl6LnNDLYMvaCTS0wcccsZPU3a5UBdRRkft/8AuIjw=' 'sha256-Qg8nBbNdj98Ma7IMsBpBt+K0BJaZUsOutw5gpi7ri/g=' 'sha256-3eYufBalVqBbJvOrNBGnTXnhC6fCINJB965Qxir2Dro='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src blob: data:; connect-src 'self' blob: data: https://ldgljhfjhnvnutupmodm.supabase.co https://api.pwnedpasswords.com https://raw.githubusercontent.com; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="build" content="20261224125134">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hNJVo/C5MVcUpq1PN/Y+EaswrzcKzJM+hDHmLtFZlRc=' 'sha256-lXl6LnNDLYMvaCTS0wcccsZPU3a5UBdRRkft/8AuIjw=' 'sha256-Qg8nBbNdj98Ma7IMsBpBt+K0BJaZUsOutw5gpi7ri/g=' 'sha256-0Zdgg4X3UinhFZ1l8uwzBS4jycZqVX36Uu7dfT5Lg1E='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src blob: data:; connect-src 'self' blob: data: https://ldgljhfjhnvnutupmodm.supabase.co https://api.pwnedpasswords.com https://raw.githubusercontent.com; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f1f4f8" id="thm">
 <script>
@@ -3546,7 +3546,7 @@ document.addEventListener('visibilitychange',wlSync);
 addEventListener('pointerdown',wlSync,{passive:true});
 $('#wlc').checked=J('wl',true);$('#wlc').addEventListener('change',e=>{S('wl',e.target.checked);wlSync()});
 $('#hcc').checked=document.documentElement.classList.contains('hc');$('#hcc').addEventListener('change',e=>{S('hc',e.target.checked);document.documentElement.classList.toggle('hc',e.target.checked);render()});
-function count(){const d=dr();let n=0;cur().ex.forEach(([ex,q])=>{for(let s=1;s<=q;s++){const v=d[ex+'|'+s];if(v&&(v[0]!==''||v[1]!==''))n++}});const b=$('#go');b.disabled=!n||busy;$('#gst').parentNode.classList.toggle('z',!n&&!busy&&T!=='_p'&&RC.m()!=='b'&&cur().ex.some(e=>+e[1]>0));$('#gstt').textContent=($('#data').value||hoje())===hoje()?'Começar treino':'Anotar treino';b.innerHTML=n?`<span>Registrar treino ${T}</span><small>${qt_(n,'série','séries')}</small>`:'Registrar treino';const tot=cur().ex.reduce((a,e)=>a+(+e[1]||0),0),wi=$('#wpi');if(wi)wi.style.width=(tot?Math.min(100,n/tot*100):0)+'%';sesUI(d);try{ddtUp(n)}catch(e){}return n}
+function count(){const d=dr();let n=0;cur().ex.forEach(([ex,q])=>{for(let s=1;s<=q;s++){const v=d[ex+'|'+s];if(v&&(v[0]!==''||v[1]!==''))n++}});const b=$('#go');b.disabled=!n||busy;$('#gst').parentNode.classList.toggle('z',!n&&!busy&&T!=='_p'&&RC.m()!=='b'&&cur().ex.some(e=>+e[1]>0));$('#gstt').textContent=($('#data').value||hoje())===hoje()?'Começar treino':'Anotar treino';b.innerHTML=n?`<span>Registrar treino ${T}</span><small>${qt_(n,'série','séries')}</small>`:'Registrar treino';const tot=cur().ex.reduce((a,e)=>a+(+e[1]||0),0),wi=$('#wpi');if(wi)wi.style.width=(tot?Math.min(100,n/tot*100):0)+'%';sesUI(d);try{ddtUp(n)}catch(e){}tMarca(n);return n}
 const OPX=new Set();let ACT=-1,SIG={},SIGT=0,LI=0;addEventListener('input',e=>{LI=Date.now();try{if(e.target.closest&&e.target.closest('#main .set')){const c=rtCtx(),m=J('t_i',{});if(!m[c]){m[c]=Date.now();const k=Object.keys(m);while(k.length>6)delete m[k.shift()];S('t_i',m)}}}catch(_){}},true);
 function cardDone(ex,q,d){for(let k=1;k<=q;k++){const v=d[ex+'|'+k];if(!v||v[1]==='')return false}return q>0}
 function sesUI(d){const el=$('#ses');if(!el||T==='_p')return;d=d||dr();const E=cur().ex;let st=0,tt=0,ed=0;
@@ -3714,9 +3714,18 @@ function rtTick(){if(RB&&Date.now()-RB.at>=12e4){RB=null;rtUI()}if(!RT)return;co
 function rtRun(){clearInterval(rtIv);rtIv=setInterval(rtTick,250)}
 function rtStart(sec,ex,key){rtAudio();const now=Date.now();RT={ph:'r',t0:now,end:now+sec*1000,d:sec,ex:ex||'',key:key||'',ctx:rtCtx(),done:false};S('rt_s',RT);rtRun();rtUI();rtMenu(false)}
 function rtStop(){RB=null;RT=null;localStorage.removeItem('rt_s');clearInterval(rtIv);rtUI()}
-function durGet(d,t){const k=d+'|'+t;return +((P.dur||{})[k])||+(J('t_d',{})[k])||0}
+function durRaw(d,t){const k=d+'|'+t;return +((P.dur||{})[k])||+(J('t_d',{})[k])||0}
+function durGet(d,t){return Math.floor(durRaw(d,t))}
+function durEst(d,t){return durRaw(d,t)%1!==0}
+function tMarca(n){try{const c=rtCtx(),f=J('t_f',{});if(n>0&&(!f[c]||f[c][0]!==n)){f[c]=[n,Date.now()];const k=Object.keys(f);while(k.length>6)delete f[k.shift()];S('t_f',f);
+  const m=J('t_i',{});if(!m[c]){m[c]=Date.now();const q=Object.keys(m);while(q.length>6)delete m[q.shift()];S('t_i',m)}}}catch(_){}}
+function tLimpa(){const c=rtCtx();['t_i','t_f'].forEach(k=>{const m=J(k,{});if(m[c]){delete m[c];S(k,m)}})}
+/* {m: minutos deste registro, est: foi estimado} */
+function durAuto(rows){let e=0;try{const q={},L=[];rows.forEach(r=>{q[r.exercicio]=(q[r.exercicio]||0)+1});
+    cur().ex.forEach(x=>{if(q[x[0]]){const c=x.slice();c[1]=q[x[0]];L.push(c);delete q[x[0]]}});e=Math.round(dvSeg({ex:L})*ritmoDe(cur())/60)}catch(_){}
+  const m=wdur();return m&&m>=e*.35?{m,est:false}:{m:Math.min(300,Math.max(1,e)),est:true}}
 function durSet(d,t,m){const k=d+'|'+t;try{P.dur=P.dur||{};if(m>0)P.dur[k]=m;else delete P.dur[k];const ks=Object.keys(P.dur);while(ks.length>300)delete P.dur[ks.shift()];const q=J('t_d',{});if(m>0)q[k]=m;else delete q[k];S('t_d',q);savePlan()}catch(_){}}
-function wdur(){const c=rtCtx(),L=rtLog(c),i=(J('t_i',{})[c])||0,a=[L.st,i].filter(x=>x>0),s=a.length?Math.min(...a):0,m=s?Math.round((Date.now()-s)/6e4):0;return m>=5&&m<=300?m:0}
+function wdur(){const c=rtCtx(),L=rtLog(c),i=(J('t_i',{})[c])||0,a=[L.st,i].filter(x=>x>0),s=a.length?Math.min(...a):0,u=Math.max((J('t_f',{})[c]||[])[1]||0,RT&&RT.ctx===c&&RT.t0||0),n=Date.now(),f=u>s&&n-u>9e5?u+12e4:n,m=s?Math.round((f-s)/6e4):0;return m>=5&&m<=300?m:0}
 const fmMin=(m,sh)=>{const h=Math.floor(m/60),r=m%60;return h?(sh?h+'h'+String(r).padStart(2,'0'):h+'h'+(r?' '+r+'min':'')):m+' min'};
 function rtEnd(){RSEL=null;const L=rtLog(),m=L.st?Math.round((Date.now()-L.st)/6e4):0;rtDrop();RH=rtCtx();S('rt_h',RH);rtStop();return m}
 function rtAdj(dl){if(!RT||RT.ph==='s'||RT.done)return;const now=Date.now();RT.d=Math.min(600,Math.max(15,RT.d+dl));RT.end=Math.min(now+6e5,Math.max(now+1000,RT.end+dl*1000));S('rt_s',RT);
@@ -3872,18 +3881,18 @@ $('#go').onclick=async()=>{
   try{
   let H=J('hist',[]),fin=0;
   if(SS&&navigator.onLine!==false&&(!H.length||Date.now()-J('histT',0)>216e5)){try{H=await carregarHist(2500)}catch(e){}}
-  const mnW=wdur();if(mnW)durSet(rows[0].data,rows[0].treino,mnW);
+  const du1=durAuto(rows),du0=durRaw(rows[0].data,rows[0].treino),mnW=Math.min(300,du1.m+Math.floor(du0)),duE=du1.est||du0%1!==0;
   H=[...H,...J('pend',[]).flat().map(r=>[r.data,r.treino,r.exercicio,r.serie,r.meta,r.peso,r.reps])].filter(v=>ndG(v[0])<rows[0].data);
   const D=fimData(rows,H,{min:mnW}),pp=poster(D).catch(()=>null);
   try{
     if(!SS)throw new TypeError('sem conta');
-    await post(rows);fin=1;const mn=rtEnd();localStorage.removeItem(dk());toast(qt_(rows.length,'série registrada','séries registradas')+(mn>=5?' em '+mn+' min':'')+'. Bom treino!'+(DPFB?' Os drops ficaram guardados na observação.':''));DPFB=false;
+    await post(rows);fin=1;const mn=du1.est?0:du1.m;rtEnd();localStorage.removeItem(dk());toast(qt_(rows.length,'série registrada','séries registradas')+(mn>=5?' em '+fmMin(mn):'')+'. Bom treino!'+(DPFB?' Os drops ficaram guardados na observação.':''));DPFB=false;
     puxar().catch(()=>{});carregarHist(8000).catch(()=>{});
   }catch(e){
     if(e instanceof TypeError||e.login){fin=2;rtEnd();S('pend',[...J('pend',[]),rows]);localStorage.removeItem(dk());pend();toast(SS?(e.status?'O servidor não respondeu agora':'Sem conexão')+': treino guardado no celular e enviado depois.':'Treino guardado neste celular.')}
     else{toast('O servidor recusou: '+e.message)}
   }
-  busy=false;if(fin)try{ulReg(rows[0].data,T);SG.fim();prUso()}catch(e){}if(fin)try{hjReg(rows[0].data,rows[0].treino)}catch(e){}render();
+  busy=false;if(fin)try{durSet(rows[0].data,rows[0].treino,mnW+(duE?.5:0));tLimpa()}catch(e){}if(fin)try{ulReg(rows[0].data,T);SG.fim();prUso()}catch(e){}if(fin)try{hjReg(rows[0].data,rows[0].treino)}catch(e){}render();
   if(fin){setLd('Montando sua imagem…','Quase pronto');await fimShow(D,fin===2&&!!SS,pp)}
   }finally{hideLd();busy=false;count()}
 };
@@ -5678,7 +5687,7 @@ function diaDraw(){
       +(DIA.edit?`<details class="dsm"${DIA.more.has(tt)?' open':''} data-t="${esc(tt)}"><summary>Mais ações</summary><div class="dsmb"><label for="dmd${si}">Mudar a data deste treino</label><div class="dsmr"><input type="date" id="dmd${si}" max="${hoje()}" value="${d}"><button type="button" data-da="move" data-t="${esc(tt)}">Mover</button></div><p class="aue" role="alert"></p><button type="button" class="dsx" data-da="delses" data-t="${esc(tt)}">Excluir este treino do dia</button></div></details>`:'')+`</div>`;
     const du=durGet(d,s.t),dE=DIA.dur===s.t,
       dh=dE?`<div class="dsd ed"><label for="ddu">Quanto durou (minutos)</label><div class="dsmr"><input id="ddu" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="Ex.: 60" value="${du||''}"><button type="button" data-da="dursave" data-t="${esc(s.t)}">Salvar</button></div><p class="aue" role="alert"></p></div>`
-        :`<div class="dsd"><button type="button" class="dsdb" data-da="dur" data-t="${esc(s.t)}">${diaIc('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>',15)}${du?'Duração '+esc(fmMin(du)):'Adicionar a duração do treino'}</button></div>`;
+        :`<div class="dsd"><button type="button" class="dsdb" data-da="dur" data-t="${esc(s.t)}">${diaIc('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>',15)}${du?'Duração '+(durEst(d,s.t)?'cerca de ':'')+esc(fmMin(du)):'Adicionar a duração do treino'}</button></div>`;
     return `<section class="dss" style="--k:${inf.acc};--onk:${thOn(inf.acc)}"><div class="dsh"><i class="dsk">${inf.nome==='Histórico'?'H':esc(inf.T)}</i><b>${esc(inf.nome)}</b><small>${exs.length} ${exs.length===1?'exercício':'exercícios'}</small></div>${dh}${hx}${acts}</section>`}).join('');
   const cdd=window.cdDay?cdDay(d):[],cdh=cdd.length?`<section class="dss" style="--k:var(--acc);--onk:var(--onacc,#fff)"><div class="dsh"><i class="dsk">C</i><b>Cardio</b><small>${cdd.length} ${cdd.length===1?'atividade':'atividades'}</small></div>${cdd.map(w=>`<div class="dex"><div class="dxh"><b>${esc(cdName(w))}</b></div><p class="dxa">${esc(cdLine(w))}</p><div class="dsa"><button type="button" class="dsi" data-cdgo="${w.id}">Ver detalhes</button></div></div>`).join('')}</section>`:'';
   $('#dias').textContent=rows.length?`${nEx} ${nEx===1?'exercício':'exercícios'} · ${nS} ${nS===1?'série':'séries'}${vol>0?' · '+fx(Math.round(vol))+' kg':''}${prs?' · '+prs+(prs===1?' recorde':' recordes'):''}${cdd.length?' · +'+cdd.length+' cardio':''}`:(cdd.length?`${cdd.length} ${cdd.length===1?'atividade de cardio':'atividades de cardio'}`:'');
@@ -5777,7 +5786,7 @@ async function diaClick(e){
     b.disabled=true;b.textContent='Movendo…';
     try{if(SS&&DIA.rows.some(r=>!r.loc&&r.treino===t))await diaPatch('data=eq.'+encodeURIComponent(DIA.d)+'&treino=eq.'+encodeURIComponent(t),{data:nd});
       pendMap(x=>{if(ndG(x.data)===DIA.d&&String(x.treino||'')===t){x.data=nd;return 1}return 0});
-      {const du0=durGet(DIA.d,t);if(du0){durSet(nd,t,du0);durSet(DIA.d,t,0)}}
+      {const du0=durRaw(DIA.d,t);if(du0){durSet(nd,t,du0);durSet(DIA.d,t,0)}}
       diaHist(H=>{H.forEach(v=>{if(diaHk(v,DIA.d,t))v[0]=nd})});diaFlush();toast('Treino movido para '+pd(nd).toLocaleDateString('pt-BR')+'.');
       const ms=diaMs();await diaOpen(DIA.rows.some(r=>r.treino!==t)?DIA.d:nd)}
     catch(x){b.disabled=false;b.textContent='Mover';er.textContent=diaErr(x)}
@@ -6751,7 +6760,7 @@ return{junta,leve,ig,tx,cp,chave,troca,um,obj,nomes,divs,prefs}})();
    a conta passa a usar o ritmo da pessoa: o meio entre as últimas vezes, para um dia estranho não pesar. */
 let RIT={k:null,m:{},g:0,n:0};
 function ritmos(){const k=(window.__dv||0)+'|'+(localStorage.getItem('hist')||'').length+'|'+hoje();if(RIT.k===k)return RIT;const o={k,m:{},g:0,n:0};
-  try{const D=Object.assign({},J('t_d',{}),P.dur||{}),ks=Object.keys(D).filter(q=>/^\d{4}-\d\d-\d\d\|./.test(q)&&+D[q]>=8&&+D[q]<=240).sort().slice(-40);
+  try{const D=Object.assign({},J('t_d',{}),P.dur||{}),ks=Object.keys(D).filter(q=>/^\d{4}-\d\d-\d\d\|./.test(q)&&+D[q]>=8&&+D[q]<=240&&+D[q]%1===0).sort().slice(-40);
     if(ks.length>1){const q=new Set(ks),S={},v=[];
       rvRows().forEach(r=>{const z=r.d+'|'+r.t;if(!q.has(z))return;const e=S[z]||(S[z]={});e[r.ex]=(e[r.ex]||0)+1});
       ks.forEach(z=>{const e=S[z];if(!e)return;const t=z.slice(11),L=[];
@@ -8643,7 +8652,7 @@ window.medalPaint=paint;window.medalScan=scan;window.mdConfetti=confetti;
 function durRow(D){
   if(!D||!D.D||!D.T||D.dv)return '';
   const m=D.min||0;
-  return `<div class="pdr" data-pdk="${esc(D.D)}|${esc(D.T)}"><button type="button" class="dsdb" data-pd="open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg>${m?'Duração '+fmMin(m)+' · editar':'Adicionar a duração do treino'}</button></div>`}
+  return `<div class="pdr" data-pdk="${esc(D.D)}|${esc(D.T)}"><button type="button" class="dsdb" data-pd="open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg>${m?'Duração '+(durEst(D.D,D.T)?'cerca de ':'')+fmMin(m)+' · editar':'Adicionar a duração do treino'}</button></div>`}
 let PDD=null;
 function pdOpen(r,D){
   const m=D.min||0;
@@ -9273,7 +9282,7 @@ function deduz(){const o={n:0,meus:[]};try{const H=J('hist',[]);if(!Array.isArra
  H.forEach(v=>{const d=ndG(v[0]);if(!d)return;D[d]=1;if(d>=l5&&v[2]){const n=exCanon(String(v[2]));(E[n]=E[n]||{})[d]=1}});
  const ds=Object.keys(D).sort();o.n=ds.length;
  const r=ds.filter(d=>d>=l8);if(r.length>=6){const c=[0,0,0,0,0,0,0],w=new Set();r.forEach(d=>{c[pd(d).getDay()]++;w.add(wkKey(d))});const s=[1,2,3,4,5,6,0].filter(i=>c[i]>=w.size*.5);o.dias=Math.min(6,Math.max(1,Math.round(r.length/w.size)));if(s.length&&s.length<7&&Math.abs(s.length-o.dias)<=1)o.sem=s}
- const t=Object.keys(P.dur||{}).filter(k=>k.slice(0,10)>=l8).map(k=>+P.dur[k]).filter(v=>v>=15&&v<=180).sort((a,b)=>a-b);if(t.length>=3){const m=t[t.length>>1];o.tempo=[30,45,60,75,90].reduce((a,b)=>Math.abs(b-m)<Math.abs(a-m)?b:a)}
+ const t=Object.keys(P.dur||{}).filter(k=>k.slice(0,10)>=l8).map(k=>+P.dur[k]).filter(v=>v>=15&&v<=180&&v%1===0).sort((a,b)=>a-b);if(t.length>=3){const m=t[t.length>>1];o.tempo=[30,45,60,75,90].reduce((a,b)=>Math.abs(b-m)<Math.abs(a-m)?b:a)}
  const ms=(pd(ds[ds.length-1])-pd(ds[0]))/2592e6;if(ds.length>=20&&ms>=2.5)o.nivel=ms>=11?'inter':'meses';
  o.meus=Object.keys(E).map(n=>{const q=Object.keys(E[n]).length;if(q<2)return null;const c=WZ.classe({n,c:dmFor(n),g:grp(n),s:sgp(n)});return c?Object.assign(c,{q}):null}).filter(Boolean).sort((a,b)=>b.q-a.q)}catch(e){}return o}
 const cls=(n,g,s)=>WZ.classe({n,c:dmFor(n),g:g||grp(n),s:s||sgp(n)});
