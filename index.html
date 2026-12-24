@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261224192603">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hNJVo/C5MVcUpq1PN/Y+EaswrzcKzJM+hDHmLtFZlRc=' 'sha256-lXl6LnNDLYMvaCTS0wcccsZPU3a5UBdRRkft/8AuIjw=' 'sha256-Qg8nBbNdj98Ma7IMsBpBt+K0BJaZUsOutw5gpi7ri/g=' 'sha256-YGr9b4e3PnU35MgmbOwWbNkK3JVe8p42NnFqYlUNd/0='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src blob: data:; connect-src 'self' blob: data: https://ldgljhfjhnvnutupmodm.supabase.co https://api.pwnedpasswords.com https://raw.githubusercontent.com; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="build" content="20261224204902">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hNJVo/C5MVcUpq1PN/Y+EaswrzcKzJM+hDHmLtFZlRc=' 'sha256-lXl6LnNDLYMvaCTS0wcccsZPU3a5UBdRRkft/8AuIjw=' 'sha256-Qg8nBbNdj98Ma7IMsBpBt+K0BJaZUsOutw5gpi7ri/g=' 'sha256-Km4GUCMzMtG1I6YgmBqxGjBwQSi/5ddy2mu+UzImrt0='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src blob: data:; connect-src 'self' blob: data: https://ldgljhfjhnvnutupmodm.supabase.co https://api.pwnedpasswords.com https://raw.githubusercontent.com; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f1f4f8" id="thm">
 <script>
@@ -3013,6 +3013,9 @@ body[data-t=_p] #toast,body[data-t=_p] #toast.ud{bottom:calc(var(--navh) + 14px)
 .cpes .cpfx p{margin:0;font:400 calc(15px*var(--fz))/1.46 Barlow,sans-serif;color:var(--ink)}
 .cpfx button{min-height:44px;margin-top:10px;padding:4px 20px;border:0;border-radius:13px;background:var(--card);color:var(--ink);font:600 calc(16px*var(--fz))/1.2 Barlow,sans-serif;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent)}
 .cpfx button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* correção e histórico */
+.cpms .cplk{margin:4px 0 -8px}.cphb{display:flex;flex:none}.cphb .pxx{width:46px}.cphb .ik{width:19px;height:19px}
 
 /* ===== App Android 2.0: lembrete, widgets e versão nova ===== */
 #ajvr.nova .ik:first-child,#ajvr.nova b{color:var(--acct)}
@@ -8040,7 +8043,7 @@ function pesoSet(d,kg){var o=P.pf||(P.pf={}),h=o.h=arrD(o.h),i=-1;h.forEach(func
 function lastVal(k){var s=serie(k);return s.length?s[s.length-1]:null}
 /* ===================== a aba Corpo: leitura, peso, medidas e estimativas =====================
    As contas ficam em ccalc.js. Aqui só entram os dados da pessoa e o desenho. */
-var EST_G=null,CPJ='r',FCs='',FCv=null;
+var EST_G=null,HTOD={},CPJ='r',FCs='',FCv=null;
 var sgn=function(v,un){return (v>0?'+':v<0?'−':'')+f1(Math.abs(v))+(un?' '+un:'')},plr=function(n,a,b){return n+' '+(n===1?a:b)};
 var dcu=function(d){return String(d).slice(8,10)+'/'+String(d).slice(5,7)};
 var haq=function(n){return n<=0?'hoje':n===1?'ontem':'há '+n+' dias'};
@@ -8062,6 +8065,11 @@ function corpoC(){
   var f=forcaD(kg),r=CC.ritmo(S,hj),w=CC.sinal.peso(mw,kg),c=CC.sinal.cin(mc),fs=CC.sinal.forca(f),cal=window.pfCalc&&pfCalc(o);
   return{o:o,hj:hj,S:S,C:C,u:u,uc:uc,kg:kg,alt:alt,id:id,alvo:al,mw:mw,mc:mc,f:f,r:r,w:w,c:c,fs:fs,fx:fx,prot:prot,os:os,dir:dir,obj:obj,cm:cm,L:CC.leitura(w,c,fs),
     pesoD:u?CC.nd(hj)-u.t:null,cinD:uc?CC.nd(hj)-uc.t:null,pg:cal?Math.round(cal.p):0}}
+
+/* histórico do peso e das medidas: 12 linhas, ou todas. Continua aberto quando a tela é refeita */
+function hAb(q){var d=document.querySelector(q+' .pxdt');return d&&d.open?' open':''}
+function hBot(d,k,nm){return '<span class="cphb"><button type="button" class="pxx" data-pxed="'+d+'" data-k="'+k+'" aria-label="Corrigir '+nm+' de '+fdt(d)+'">'+ik('pen')+'</button><button type="button" class="pxx" data-'+(k==='peso'?'cpdel':'pxdel')+'="'+d+'" aria-label="Excluir '+nm+' de '+fdt(d)+'">'+ic('M6 6l12 12M18 6L6 18',18)+'</button></span>'}
+function hMais(k,n){return n>12&&!HTOD[k]?'<button type="button" class="pfp" data-cptd="'+k+'">Ver '+(k==='peso'?'todos os ':'todas as ')+n+'</button>':''}
 
 /* ---------- leitura ---------- */
 function sinHTML(k,n,s,v,d,q){return '<button type="button" class="cpv'+(s===null?' nd':'')+'" data-cpir="'+k+'"><span>'+n+'</span>'+(s===null?'<b>'+v+'</b>':'<b><i class="s'+(s+1)+'" aria-hidden="true">'+ik(s===0?'igual':'up1')+'</i>'+v+'</b>')+'<small>'+d+'</small>'+(q?'<em class="vo">'+q+'</em>':'')+'</button>'}
@@ -8136,8 +8144,8 @@ function pesoHTML(){
   var lg=u.t-S[0].t>125,V=lg&&CPJ==='r'?S.filter(function(p){return u.t-p.t<=92}):S;if(V.length<2)V=S;
   if(S.length>1){if(lg)h+='<div class="pxch2 cppj" role="group" aria-label="Período do gráfico"><button type="button" class="pxc" data-cpj="r" aria-pressed="'+(CPJ==='r')+'">3 meses</button><button type="button" class="pxc" data-cpj="t" aria-pressed="'+(CPJ==='t')+'">Tudo</button></div>';h+=graf(V,{un:'kg',nm:'Peso',alvo:D.prot?0:D.alvo,r:D.r})}
   h+=ritmoHTML(D)+metaHTML(D);
-  var L=S.slice().reverse().slice(0,12);
-  h+='<details class="pxdt"><summary>Histórico do peso ('+S.length+')</summary>'+L.map(function(p,i){var b=S[S.length-2-i],d=b?CC.r1(p.v-b.v):null;return '<div class="pxhr"><div><b>'+f1(p.v)+' kg</b><small>'+fdt(p.d)+(d===null?'':d?', '+sgn(d,'kg'):', igual')+'</small></div><button type="button" class="pxx" data-cpdel="'+p.d+'" aria-label="Excluir o peso de '+fdt(p.d)+'">'+ic('M6 6l12 12M18 6L6 18',18)+'</button></div>'}).join('')+(S.length>12?'<p class="hint">Aqui ficam as 12 mais recentes. O gráfico usa todas.</p>':'')+'<button type="button" class="pxlk" data-cpir="peso2!">Anotar o peso de outro dia</button></details>';
+  var L=S.slice().reverse().slice(0,HTOD.peso?999:12);
+  h+='<details class="pxdt"'+hAb('#pxw')+'><summary>Histórico do peso ('+S.length+')</summary>'+L.map(function(p,i){var b=S[S.length-2-i],d=b?CC.r1(p.v-b.v):null;return '<div class="pxhr"><div><b>'+f1(p.v)+' kg</b><small>'+fdt(p.d)+(d===null?'':d?', '+sgn(d,'kg'):', igual')+'</small></div>'+hBot(p.d,'peso','o peso')+'</div>'}).join('')+hMais('peso',S.length)+'<button type="button" class="pxlk" data-cpir="peso2!">Anotar o peso de outro dia</button></details>';
   return h}
 /* confere um número muito diferente do último antes de guardar */
 async function pesar(v){
@@ -8163,9 +8171,9 @@ function medHTML(){
    +'<div class="cpmw"><div class="cpm">'+rot('e')+'<svg class="cpf" viewBox="-96 -4 192 452" aria-hidden="true" focusable="false">'+figura(MSEL,tem)+'<g class="i">'+li+'</g><circle class="z" cx="'+so[2]+'" cy="'+so[3]+'" r="4.600"/></svg>'+rot('d')+'</div></div>';
   var S=SR(MSEL),d=dlt(MSEL),nm=MNAME[MSEL],on=MED.filter(function(m){return m[0]===MSEL})[0][2];
   h+='<div class="cpms">';
-  if(S.length)h+='<h3>'+nm+'</h3>'+(S.length>1?graf(S,{un:'cm',nm:nm}):'')+'<p class="pxcd">'+(d?(d.d===0?'Igual à medida anterior ('+fdt(d.since)+').':sgn(d.d,'cm')+' desde '+fdt(d.since)+(S.length>2?'. '+(d.tot?sgn(d.tot,'cm'):'Igual')+' desde '+fdt(d.first)+'.':'.')):f1(S[0].v)+' cm em '+fdt(S[0].d)+'. Registre de novo em 3 ou 4 semanas para ver a evolução.')+'</p>';
+  if(S.length)h+='<h3>'+nm+'</h3>'+(S.length>1?graf(S,{un:'cm',nm:nm}):'')+'<p class="pxcd">'+(d?(d.d===0?'Igual à medida anterior ('+fdt(d.since)+').':sgn(d.d,'cm')+' desde '+fdt(d.since)+(S.length>2?'. '+(d.tot?sgn(d.tot,'cm'):'Igual')+' desde '+fdt(d.first)+'.':'.')):f1(S[0].v)+' cm em '+fdt(S[0].d)+'. Registre de novo em 3 ou 4 semanas para ver a evolução.')+'</p><button type="button" class="cplk" data-pxed="'+S[S.length-1].d+'" data-k="'+MSEL+'">'+ik('pen')+'Corrigir a medida de '+fdt(S[S.length-1].d)+'</button>';
   else h+='<h3>'+nm+'</h3><p class="pxcd">'+(MSEL==='cin'?'É a medida que mais diz sobre gordura e saúde. ':'')+'Passe a fita '+on+'.</p><button type="button" class="pfp" data-cpir="'+MSEL+'!">Medir agora</button>';
-  h+='</div><details class="pxdt"><summary>Histórico de medidas ('+med.length+')</summary>'+(med.length?med.slice(0,12).map(function(e){return '<div class="pxhr"><div><b>'+fdt(e[0])+'</b><small>'+MED.filter(function(m){return e[1]&&e[1][m[0]]!=null}).map(function(m){return m[1]+' '+f1(e[1][m[0]])}).join(', ')+'</small></div><button type="button" class="pxx" data-pxdel="'+e[0]+'" aria-label="Excluir medidas de '+fdt(e[0])+'">'+ic('M6 6l12 12M18 6L6 18',18)+'</button></div>'}).join(''):'<p class="hint">Suas medidas aparecem aqui depois do primeiro registro.</p>')+'</details>';
+  h+='</div><details class="pxdt"'+hAb('#pxm')+'><summary>Histórico de medidas ('+med.length+')</summary>'+(med.length?med.slice(0,HTOD.med?999:12).map(function(e){return '<div class="pxhr"><div><b>'+fdt(e[0])+'</b><small>'+MED.filter(function(m){return e[1][m[0]]!=null&&isFinite(+e[1][m[0]])}).map(function(m){return m[1]+' '+f1(e[1][m[0]])}).join(', ')+'</small></div>'+hBot(e[0],'','as medidas')+'</div>'}).join('')+hMais('med',med.length):'<p class="hint">Suas medidas aparecem aqui depois do primeiro registro.</p>')+'</details>';
   return h}
 function dlt(k){var s=SR(k);if(s.length<2)return null;var a=s[s.length-1],b=s[s.length-2];return{d:CC.r1(a.v-b.v),days:a.t-b.t,since:b.d,tot:CC.r1(a.v-s[0].v),first:s[0].d}}
 
@@ -8202,12 +8210,12 @@ function estHTML(){
   return '<h2>Estimativas</h2><ul class="cpes">'+L.join('')+'</ul><p class="hint cph">São contas gerais para acompanhar, não um diagnóstico.</p>'}
 
 /* ---------- registrar: o desenho mostra onde passar a fita ---------- */
-var MD=null,MDc='',MORD=['cin','pesc','qua','pei','omb','bra','cox','pan'];
+var MD=null,MDe='',MDc='',MORD=['cin','pesc','qua','pei','omb','bra','cox','pan'];
 function mdBuild(){
   if(MD)return MD;MD=document.createElement('dialog');MD.id='pxmd';MD.className='pgd';MD.setAttribute('aria-labelledby','pxmdt');
   var M1=function(k){return MED.filter(function(m){return m[0]===k})[0]},lin=function(k,n,un,on){return '<div class="cpmr" data-r="'+k+'"><label for="pxm_'+k+'">'+n+'</label><span class="cpin"><input id="pxm_'+k+'" data-pxm="'+k+'" inputmode="decimal" autocomplete="off" enterkeyhint="next" maxlength="5" aria-describedby="pxo_'+k+'"><i>'+un+'</i></span><small id="pxo_'+k+'">'+on+'</small><p class="cpdf" aria-live="polite"></p></div>'};
   MD.innerHTML='<div class="pgh"><button type="button" class="pgb" id="pxmc">'+ik('l')+'<span>Voltar</span></button><h2 id="pxmdt" tabindex="-1">Registrar medidas</h2></div>'
-   +'<div class="pgbd"><p class="hint cpmt">Preencha só o que medir hoje. A fita fica justa, sem apertar, sempre do mesmo lado do corpo.</p><div class="cpmg"><div class="cpmf"><svg viewBox="-96 -4 192 452" aria-hidden="true" focusable="false"></svg></div><div class="cpml">'
+   +'<div class="pgbd"><p class="hint cpmt"></p><div class="cpmg"><div class="cpmf"><svg viewBox="-96 -4 192 452" aria-hidden="true" focusable="false"></svg></div><div class="cpml">'
    +lin('peso','Peso','kg','de manhã, antes de comer')+MORD.map(function(k){var m=M1(k);return lin(k,m[1],'cm',m[2])}).join('')
    +'<div class="cpmr cpmd"><label for="pxmdd">Dia da medida</label><span class="cpin"><input type="date" id="pxmdd"></span></div></div></div></div>'
    +'<div class="pgf"><p class="aue" id="pxmerr" role="alert" hidden></p><div class="btns"><button type="button" class="ok" id="pxms">Salvar</button></div></div>';
@@ -8216,34 +8224,54 @@ function mdBuild(){
   MD.querySelector('#pxms').onclick=mdSave;
   var fig=function(k){MD.querySelector('.cpmf svg').innerHTML=figura(TP[k]?k:'',null);MD.querySelectorAll('.cpmr').forEach(function(r){r.classList.toggle('on',r.dataset.r===k)})};
   MD.addEventListener('focusin',function(e){var k=e.target.dataset&&e.target.dataset.pxm;if(k)fig(k)});
-  MD.addEventListener('input',function(e){var k=e.target.dataset&&e.target.dataset.pxm;if(!k)return;MDc='';mdDif(e.target)});
+  MD.addEventListener('input',function(e){var k=e.target.dataset&&e.target.dataset.pxm;if(!k){if(e.target.id==='pxmdd'){MDc='';MD.querySelectorAll('[data-pxm]').forEach(mdDif)}return}MDc='';mdDif(e.target)});
   MD.addEventListener('keydown',function(e){if(e.key!=='Enter'||!e.target.dataset||!e.target.dataset.pxm)return;e.preventDefault();var L=[].slice.call(MD.querySelectorAll('[data-pxm]')),i=L.indexOf(e.target);if(L[i+1])L[i+1].focus();else{e.target.blur();mdSave()}});
   MD.fig=fig;return MD}
-/* embaixo do campo: quanto mudou desde a última vez */
-function mdDif(i){var k=i.dataset.pxm,p=i.closest('.cpmr').querySelector('.cpdf'),v=num(i.value),dd=MD.querySelector('#pxmdd').value||hoje(),l=SR(k).filter(function(x){return x.d!==dd}).pop(),un=k==='peso'?'kg':'cm';
-  if(!l){p.textContent='';return}if(i.value.trim()===''||!isFinite(v)){p.textContent='Última: '+f1(l.v)+' '+un+', em '+fdt(l.d);return}
+/* embaixo do campo: quanto mudou desde a vez anterior */
+var mdOut=function(k,d){return SR(k).filter(function(x){return x.d!==d&&x.d!==MDe})};
+function mdDif(i){var k=i.dataset.pxm,p=i.closest('.cpmr').querySelector('.cpdf'),v=num(i.value),dd=MD.querySelector('#pxmdd').value||hoje(),l=mdOut(k,dd).filter(function(x){return x.d<dd}).pop(),un=k==='peso'?'kg':'cm',vz=i.value.trim()==='';
+  if(vz&&!MDe){var ja=SR(k).filter(function(x){return x.d===dd})[0];if(ja){p.textContent='Já anotado neste dia: '+f1(ja.v)+' '+un;return}}
+  if(vz&&MDe&&i.dataset.era){p.textContent='Será apagado (era '+i.dataset.era+' '+un+')';return}
+  if(!l){p.textContent='';return}if(vz||!isFinite(v)){p.textContent='Última: '+f1(l.v)+' '+un+', em '+fdt(l.d);return}
   var d=CC.r1(v-l.v);p.textContent=d?sgn(d,un)+' desde '+fdt(l.d):'Igual a '+fdt(l.d)}
-function mdOpen(k){
-  var d=mdBuild();d.querySelector('#pxmdd').value=hoje();d.querySelector('#pxmdd').max=hoje();MDc='';
-  d.querySelectorAll('[data-pxm]').forEach(function(i){i.value='';i.removeAttribute('aria-invalid');i.placeholder='';mdDif(i)});
+/* ed: o dia que está sendo corrigido. Sem ele, é um registro novo */
+function mdOpen(k,ed){
+  var d=mdBuild(),vg=function(v){return String(v).replace('.',',')},M=ed?arrD(PFo().med).filter(function(e){return e[0]===ed&&e[1]&&typeof e[1]==='object'}).pop():null,W=ed?SR('peso').filter(function(p){return p.d===ed})[0]:null;
+  MDe=ed||'';d.querySelector('#pxmdd').value=ed||hoje();d.querySelector('#pxmdd').max=hoje();MDc='';
+  d.querySelector('#pxmdt').textContent=ed?'Corrigir medidas':'Registrar medidas';d.querySelector('#pxms').textContent=ed?'Salvar correção':'Salvar';
+  d.querySelector('.cpmt').textContent=ed?'Estas são as medidas de '+fdt(ed)+'. Mude só o que estiver errado. Se apagar um número, ele sai do histórico.':'Preencha só o que medir hoje. A fita fica justa, sem apertar, sempre do mesmo lado do corpo.';
+  d.querySelectorAll('[data-pxm]').forEach(function(i){var c=i.dataset.pxm,v=c==='peso'?W&&W.v:M&&M[1][c];i.value=i.dataset.era=v!=null&&isFinite(+v)?vg(+v):'';i.removeAttribute('aria-invalid');i.placeholder='';mdDif(i)});
   d.querySelector('#pxmerr').hidden=true;d.showModal();var i=k&&document.getElementById('pxm_'+k);d.fig(k||'cin');
-  if(i){i.focus({preventScroll:true});i.closest('.cpmr').scrollIntoView({block:'center'})}else{d.querySelector('.pgbd').scrollTop=0;d.querySelector('#pxmdt').focus({preventScroll:true})}}
+  if(i){i.focus({preventScroll:true});if(ed)i.select();i.closest('.cpmr').scrollIntoView({block:'center'})}else{d.querySelector('.pgbd').scrollTop=0;d.querySelector('#pxmdt').focus({preventScroll:true})}}
 function mdSave(){
-  var d=MD.querySelector('#pxmdd').value,err=MD.querySelector('#pxmerr'),vals={},n=0,bad='',est='',er=function(t){err.textContent=t;err.hidden=false};
+  var d=MD.querySelector('#pxmdd').value,err=MD.querySelector('#pxmerr'),vals={},n=0,bad='',est='',ed=MDe,er=function(t){err.textContent=t;err.hidden=false};
   if(!/^\d{4}-\d\d-\d\d$/.test(d)||d>hoje())return er('Escolha um dia válido, até hoje.');
   MD.querySelectorAll('[data-pxm]').forEach(function(i){var raw=i.value.trim();i.removeAttribute('aria-invalid');if(raw==='')return;var v=num(raw),k=i.dataset.pxm,lim=k==='peso'?[25,350]:[10,250];
     if(!isFinite(v)||v<lim[0]||v>lim[1]){if(!bad)i.focus();bad=bad||(MNAME[k]+' entre '+lim[0]+' e '+lim[1]+(k==='peso'?' kg':' cm')+'.');i.setAttribute('aria-invalid','true');return}
-    v=Math.round(v*10)/10;var l=SR(k).filter(function(x){return x.d!==d}).pop();if(l&&Math.abs(v-l.v)>l.v*(k==='peso'?.1:.15)&&!est){est=MNAME[k]+' '+f1(v)+' está bem diferente da última vez ('+f1(l.v)+'). Se estiver certo, toque em Salvar de novo.';i.setAttribute('aria-invalid','true')}
+    v=Math.round(v*10)/10;var t=CC.nd(d),l=null;mdOut(k,d).forEach(function(x){if(!l||Math.abs(x.t-t)<=Math.abs(l.t-t))l=x});
+    if(l&&!(ed&&raw===i.dataset.era)&&Math.abs(v-l.v)>l.v*(k==='peso'?.1:.15)&&!est){est=MNAME[k]+' '+f1(v)+' está bem diferente de '+fdt(l.d)+' ('+f1(l.v)+'). Se estiver certo, toque em '+(ed?'Salvar correção':'Salvar')+' de novo.';i.setAttribute('aria-invalid','true')}
     vals[k]=v;n++});
   if(bad)return er(bad);
-  if(!n)return er('Preencha pelo menos um valor.');
+  if(!n)return er(ed?'Deixe pelo menos um número. Para apagar o dia todo, use o X no histórico.':'Preencha pelo menos um valor.');
+  var kg=vals.peso,tm=Object.keys(vals).some(function(k){return k!=='peso'});
+  if(ed&&d!==ed&&(tm&&arrD(PFo().med).some(function(e){return e[0]===d})||kg!=null&&arrD(PFo().h).some(function(e){return e[0]===d})))return er('Já existe registro em '+fdt(d)+'. Escolha outro dia, ou corrija aquele no histórico.');
   var ch=JSON.stringify(vals)+d;if(est&&MDc!==ch){MDc=ch;return er(est)}
-  err.hidden=true;MDc='';
-  if(vals.peso!=null){pesoSet(d,vals.peso);delete vals.peso}
-  if(Object.keys(vals).length){var a=medArr(),i=-1;a.forEach(function(e,j){if(e[0]===d)i=j});
-    if(i>=0)Object.keys(vals).forEach(function(k){a[i][1][k]=vals[k]});else{a.push([d,vals]);a.sort(function(x,y){return x[0]<y[0]?-1:x[0]>y[0]?1:0})}
-    if(a.length>80)a.splice(0,a.length-80);if(!vals[MSEL])MSEL=vals.cin?'cin':Object.keys(vals)[0]}
-  savePlan();MD.close();toast('Medidas salvas');pfUpd(true)}
+  err.hidden=true;MDc='';delete vals.peso;
+  if(ed)mdTroca(ed,d,vals,tm,kg);
+  else{if(kg!=null)pesoSet(d,kg);
+    if(tm){var a=medArr(),i=-1;a.forEach(function(e,j){if(e&&e[0]===d)i=j});
+      if(i>=0)a[i][1]=Object.assign({},a[i][1],vals);else mdPoe(a,d,vals);
+      if(!vals[MSEL])MSEL=vals.cin?'cin':Object.keys(vals)[0]}}
+  savePlan();MD.close();toast(ed?'Correção salva':'Medidas salvas');pfUpd(true)}
+function mdPoe(a,d,v){a.push([d,v]);a.sort(function(x,y){return x[0]<y[0]?-1:x[0]>y[0]?1:0});if(a.length>80)a.splice(0,a.length-80)}
+/* correção: o dia antigo sai inteiro e entra como ficou na tela */
+function mdTroca(ed,d,vals,tm,kg){
+  var a=medArr(),v={},o=P.pf,h=o.h=arrD(o.h),era=SR('peso').filter(function(p){return p.d===ed})[0];
+  for(var i=a.length-1;i>=0;i--)if(a[i]&&a[i][0]===ed){v=Object.assign({},a[i][1],v);a.splice(i,1)}
+  MED.forEach(function(m){delete v[m[0]]});if(tm)mdPoe(a,d,Object.assign(v,vals));
+  if((era?era.v:null)===(kg==null?null:kg)&&d===ed)return;
+  for(i=h.length-1;i>=0;i--)if(h[i][0]===ed)h.splice(i,1);
+  if(kg!=null)pesoSet(d,kg);var u=SR('peso').pop();if(u)o.peso=u.v}
 
 /* ---------- toques da aba ---------- */
 function irPara(s,f){var e=document.querySelector(s),h=document.querySelector('header');if(!e)return;scrollBy({top:e.getBoundingClientRect().top-(h?h.getBoundingClientRect().bottom:0)-12,behavior:'instant'});if(f){var i=document.querySelector(f);if(i)try{i.focus({preventScroll:true});if(i.select)i.select()}catch(x){}}}
@@ -8255,6 +8283,8 @@ document.getElementById('main').addEventListener('click',function(e){
     if(k==='forca'){PTAB='e';return navGo('painel')}
     if(go)return mdOpen(k);
     MSEL=k;put('pxm',medHTML());return serie(k).length?irPara('#pxm'):mdOpen(k)}
+  b=t.closest('[data-pxed]');if(b)return mdOpen(b.dataset.k,b.dataset.pxed);
+  b=t.closest('[data-cptd]');if(b){HTOD[b.dataset.cptd]=1;b.dataset.cptd==='peso'?put('pxw',pesoHTML()):put('pxm',medHTML());return}
   if(t.closest('#pxgav')){P.pf.gav=1;savePlan();pfUpd(true);return}
   b=t.closest('[data-cppr]');if(b){var fp=b.dataset.cppr.split('|');return cmOpen(fp[0],fp[1])}
   b=t.closest('[data-cpj]');if(b){CPJ=b.dataset.cpj;put('pxw',pesoHTML());b=document.querySelector('[data-cpj="'+CPJ+'"]');if(b)b.focus({preventScroll:true});return}
@@ -10217,8 +10247,8 @@ registrar:{t:'app',q:'Como registro um treino?',r:'Toque em Começar treino e an
  x:'<ol><li>Na aba Treino, confira a letra do dia. O app já abre na próxima da sequência.</li><li>Toque em <b>Começar treino</b> para ver uma série por vez, ou preencha direto na lista. Mesmo peso da última vez? Digite só as repetições: o número cinza entra sozinho.</li><li>No fim, toque em <b>Registrar treino</b>. É aí que ele entra no seu histórico.</li></ol><p>Fez só uma parte? Pode registrar do mesmo jeito. O app avisa quantas séries ficaram em branco.</p>',
  a:[['tut','Ver o tutorial']],s:'anotar salvar lancar treino serie comecar',j:['corrigir','outrodia','imagem']},
 corrigir:{t:'app',q:'Registrei errado. Como corrijo?',r:'No Painel, abra o Calendário e toque no dia.',
- x:'<p>Toque na série para mudar o peso, as repetições ou o RIR, ou para excluir. Em <b>Mais ações</b>, dá para mudar a data ou excluir o treino daquele dia.</p><p>Para corrigir, você precisa estar com internet.</p>',
- a:[['calendario','Abrir o Calendário']],s:'apagar excluir editar erro errei mudar data historico',j:['outrodia','registrar','salvos']},
+ x:'<p>Toque na série para mudar o peso, as repetições ou o RIR, ou para excluir. Em <b>Mais ações</b>, dá para mudar a data ou excluir o treino daquele dia.</p><p>Para corrigir, você precisa estar com internet.</p><p>Errou uma <b>medida</b> ou o <b>peso</b> do corpo? No Perfil, em Corpo, abra o histórico e toque no lápis.</p>',
+ a:[['calendario','Abrir o Calendário'],['leitura','Abrir o Corpo']],s:'medida peso cintura apagar excluir editar erro errei mudar data historico',j:['outrodia','registrar','salvos']},
 outrodia:{t:'app',q:'Esqueci de registrar. Dá para anotar outro dia?',r:'Dá. Toque em Hoje, no alto da aba Treino, e escolha o dia.',
  x:'<p>Depois anote e registre normalmente. Enquanto isso, o app mostra a data escolhida e um botão para voltar para hoje.</p>',
  a:[['treino','Ir para o treino']],s:'ontem data passada esqueci atrasado retroativo',j:['corrigir','registrar','offline']},
