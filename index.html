@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261225164443">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hNJVo/C5MVcUpq1PN/Y+EaswrzcKzJM+hDHmLtFZlRc=' 'sha256-lXl6LnNDLYMvaCTS0wcccsZPU3a5UBdRRkft/8AuIjw=' 'sha256-Qg8nBbNdj98Ma7IMsBpBt+K0BJaZUsOutw5gpi7ri/g=' 'sha256-H37z0D6bWLXcwhzTAzEBfVTr6tBTB170EVHYb23zBxs='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src 'self' blob: data:; connect-src 'self' blob: data: https://ldgljhfjhnvnutupmodm.supabase.co https://api.pwnedpasswords.com https://raw.githubusercontent.com https://world.openfoodfacts.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="build" content="20261225172238">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hNJVo/C5MVcUpq1PN/Y+EaswrzcKzJM+hDHmLtFZlRc=' 'sha256-lXl6LnNDLYMvaCTS0wcccsZPU3a5UBdRRkft/8AuIjw=' 'sha256-Qg8nBbNdj98Ma7IMsBpBt+K0BJaZUsOutw5gpi7ri/g=' 'sha256-uRLxQWu1rAqY2rosJzzsB1GwHxE+KeUM97XATxqpd5I='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src 'self' blob: data:; connect-src 'self' blob: data: https://ldgljhfjhnvnutupmodm.supabase.co https://api.pwnedpasswords.com https://raw.githubusercontent.com https://world.openfoodfacts.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f1f4f8" id="thm">
 <script>
@@ -4047,6 +4047,14 @@ async function sbq(path,o){o=o||{};
     if(r.status>=500||r.status===402||r.status===408||r.status===429||!r.ok&&!/json/i.test(r.headers.get('content-type')||''))throw srvFora(r.status,await r.json().catch(()=>null));
     if(!r.ok){let m='';try{const j=await r.json();m=j.message||j.hint||''}catch(e){}throw sbErr(m||('erro '+r.status),{status:r.status})}
     return r}}
+/* arquivos (Supabase Storage). Os erros vêm com o número dentro do texto da resposta */
+async function sbf(path,o){o=o||{};
+  for(let t=0;t<2;t++){const at=await sbTok();let r;
+    try{r=await fetch(SBU+'/storage/v1/'+path,{method:o.method||'GET',cache:'no-store',headers:Object.assign({apikey:SBK,Authorization:'Bearer '+at},o.h||{}),body:o.body})}catch(e){throw new TypeError('rede')}
+    if(r.ok)return r;const j=await r.json().catch(()=>({})),st=+j.statusCode||r.status;
+    if(t===0&&(st===401||/jwt|exp/i.test(String(j.message||''))&&(st===400||st===403))){SS.exp=0;continue}
+    if(st>=500||st===402||st===408||st===429)throw srvFora(st,null);
+    throw sbErr(j.message||('erro '+st),{status:st})}}
 async function post(rows){
   const mk=nat=>rows.map(r=>{const o={id:r.id||uuid(),data:r.data,treino:r.treino,exercicio:r.exercicio,serie:r.serie,meta:r.meta||null,peso:r.peso,reps:r.reps,obs:r.obs||null,rir:(r.rir===''||r.rir==null)?null:r.rir};
     if(nat)o.drops=(r.drops&&r.drops.length)?r.drops:null;
@@ -8428,7 +8436,7 @@ function b64(blob){return new Promise(function(ok,no){var r=new FileReader();r.o
 function unb64(s){var bin=atob(s),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:'image/jpeg'})}
 /* foto inteira: do aparelho; se veio de outro aparelho, baixa da conta e guarda aqui */
 function fBlob(id){return fBlobL(id).then(function(b){if(b||!SS)return b;
-  return sbq('fotos?select=img&id=eq.'+enc(id)).then(function(r){return r.json()}).then(function(rows){var x=rows&&rows[0]&&rows[0].img;if(!x)return null;var bl=unb64(x);
+  return sbq('fotos?select=img&id=eq.'+enc(id)).then(function(r){return r.json()}).then(function(rows){if(!rows||!rows[0])return null;return rows[0].img?unb64(rows[0].img):faBaixa(id)}).then(function(bl){if(!bl)return null;
     return dbq('b','readwrite',function(t){t.objectStore('b').put({id:id,blob:bl})}).then(function(){return bl},function(){return bl})})}).catch(function(){return null})}
 function viaImg(f){return new Promise(function(ok,no){var u=URL.createObjectURL(f),i=new Image();i.onload=function(){URL.revokeObjectURL(u);ok(i)};i.onerror=function(){URL.revokeObjectURL(u);no(new Error('img'))};i.src=u})}
 function decode(f){if(window.createImageBitmap)return createImageBitmap(f,{imageOrientation:'from-image'}).catch(function(){return viaImg(f)});return viaImg(f)}
@@ -8460,6 +8468,31 @@ window.fBk={
   put:async function(L){for(var i=0;i<L.length;i++){var x=L[i],id=FA.some(function(f){return f.id===x.id})?x.id.slice(0,18)+Math.random().toString(36).slice(2,6):x.id,kg=+x.kg,o={id:id,d:x.d,pose:/^(frente|lado|costas)$/.test(x.pose)?x.pose:'',kg:kg>=25&&kg<=350?kg:null,t:+x.t||Date.now(),u:Date.now(),w:+x.w||0,h:+x.h||0,th:unb64(x.th),uid:SS?SS.uid:'',sy:false};
     var db=await idb();await new Promise(function(ok,no){var t=db.transaction(['f','b'],'readwrite');t.objectStore('f').put(o);t.objectStore('b').put({id:o.id,blob:unb64(x.img)});t.oncomplete=ok;t.onerror=t.onabort=function(){no(t.error)}});FA.push(o)}fVis();fSyncSoon()},
   wipe:async function(u){await fEnsure();var L=FA.filter(function(f){return !f.uid||f.uid===u});for(var i=0;i<L.length;i++)await fDel(L[i].id);FA=FA.filter(function(f){return L.indexOf(f)<0});fVis()}};
+/* ---- a foto inteira em arquivo: conta/foto.jpg, em uma pasta privada (12_fotos_arquivos.sql) ---- */
+var faNome=function(id){return SS.uid+'/'+id+'.jpg'};
+function faBaixa(id){return sbf('object/authenticated/fotos/'+faNome(id)).then(function(r){return r.blob()}).then(function(b){return new Blob([b],{type:'image/jpeg'})})}
+function faApaga(L){return sbf('object/fotos',{method:'DELETE',h:{'Content-Type':'application/json'},body:JSON.stringify({prefixes:L})})}
+/* envia, baixa de volta, compara byte por byte e só então avisa o banco. Falso: a cópia não ficou boa */
+async function faGuarda(id,bl){
+  try{await sbf('object/fotos/'+faNome(id),{method:'POST',h:{'Content-Type':'image/jpeg','x-upsert':'false'},body:new Blob([bl],{type:'image/jpeg'})})}
+  catch(e){if(!(e&&(e.status===409||/exists/i.test(e.message||''))))throw e&&e.status===403?Object.assign(e,{pq:'espera'}):e}
+  var a=new Uint8Array(await bl.arrayBuffer()),b=new Uint8Array(await (await faBaixa(id)).arrayBuffer()),ok=a.length===b.length;
+  for(var i=0;ok&&i<a.length;i++)if(a[i]!==b[i])ok=false;
+  if(ok)ok=await (await sbq('rpc/foto_guardada',{method:'POST',body:{i:id,n:a.length}})).json()===true;
+  if(!ok)await faApaga([faNome(id)]);
+  return ok}
+/* antes de excluir a conta: apaga todos os arquivos dela */
+window.fArqTudo=async function(){for(var n=0;n<20;n++){var L;try{L=await (await sbf('object/list/fotos',{method:'POST',h:{'Content-Type':'application/json'},body:JSON.stringify({prefix:SS.uid,limit:100,offset:0})})).json()}
+    catch(e){if(e&&e.status===404)return;throw e}
+  if(!Array.isArray(L)||!L.length)return;await faApaga(L.map(function(x){return SS.uid+'/'+x.name}))}
+  throw new Error('fotos')};
+/* fotos antigas que ainda estão dentro do banco: muda uma por vez. Se algo falhar, a do banco continua lá */
+var FMU=0;
+async function faMuda(L,uid){if(FMU)return;FMU=1;
+  try{for(var i=0;i<L.length;i++){if(!SS||SS.uid!==uid)return;
+      var r=await (await sbq('fotos?select=img,arq&id=eq.'+enc(L[i]))).json();if(!r[0]||r[0].arq!==0||!r[0].img)continue;
+      await faGuarda(L[i],unb64(r[0].img))}}
+  catch(e){}finally{FMU=0}}
 function fSyncSoon(){clearTimeout(FTMR);FTMR=setTimeout(function(){fSync()},500)}
 function statHTML(){
   if(!SS)return '<p class="hint pxhn">'+ic(IC.lock,13)+'<span>As fotos ficam só neste aparelho. Entre na sua conta (em Ajustes) para guardá-las e ver em outros aparelhos.</span></p>';
@@ -8483,22 +8516,27 @@ async function fSync(){
     /* fotos feitas sem conta passam a ser desta conta */
     for(i=0;i<FA.length;i++){f=FA[i];if(!f.uid){f.uid=uid;await fPut(f)}}
     fVis();
+    /* a coluna arq só existe depois do 12_fotos_arquivos.sql. Sem ela, as fotos continuam no banco */
+    var CO='id,dia,pose,kg,u,w,h',rows,ARQ=true;
+    try{rows=await (await sbq('fotos?select='+CO+',arq&order=dia.asc&limit=200')).json();if(Array.isArray(rows)&&rows.length&&rows[0].arq==null)ARQ=false}
+    catch(e){if(!(e&&e.status===400&&/arq/.test(e.message||'')))throw e;ARQ=false}
     /* exclusões que ficaram na fila (sem rede, por exemplo) */
     var dl=J('pf_fdel',[]),rest=[];
     for(i=0;i<dl.length;i++){if(dl[i].u!==uid){rest.push(dl[i]);continue}
-      try{await sbq('fotos?id=eq.'+enc(dl[i].id),{method:'DELETE',h:{Prefer:'return=minimal'}})}catch(e){rest=rest.concat(dl.slice(i));throw e}}
+      try{if(ARQ)await faApaga([faNome(dl[i].id)]);await sbq('fotos?id=eq.'+enc(dl[i].id),{method:'DELETE',h:{Prefer:'return=minimal'}})}catch(e){rest=rest.concat(dl.slice(i));throw e}}
     if(dl.length)S('pf_fdel',rest);
-    var r=await sbq('fotos?select=id,dia,pose,kg,u,w,h&order=dia.asc&limit=200'),rows=await r.json();if(!Array.isArray(rows))throw new Error('fotos');
+    if(!ARQ||dl.length)rows=await (await sbq('fotos?select='+CO+(ARQ?',arq':'')+'&order=dia.asc&limit=200')).json();if(!Array.isArray(rows))throw new Error('fotos');
     var rm={},pode=fPode(),max=false;rows.forEach(function(x){rm[x.id]=x});
     var mine=FA.filter(function(x){return x.uid===uid});
     /* o que existe só aqui: sobe. Se já subiu antes e sumiu da conta, foi excluído em outro aparelho */
-    for(i=0;i<mine.length;i++){f=mine[i];if(rm[f.id]||f.bad||f.lo)continue;
-      if(f.sy&&rows.length){await fDel(f.id);FA=FA.filter(function(x){return x.id!==f.id});if(TU[f.id]){URL.revokeObjectURL(TU[f.id]);delete TU[f.id]}continue}
-      if(max||Object.keys(rm).length>=pode){max=true;continue}
+    for(i=0;i<mine.length;i++){f=mine[i];var fal=ARQ&&rm[f.id]&&rm[f.id].arq===1;if(rm[f.id]&&!fal||f.bad||f.lo)continue;
+      if(f.sy&&!fal&&rows.length){await fDel(f.id);FA=FA.filter(function(x){return x.id!==f.id});if(TU[f.id]){URL.revokeObjectURL(TU[f.id]);delete TU[f.id]}continue}
+      if(!fal&&(max||Object.keys(rm).length>=pode)){max=true;continue}
       var bl=await fBlobL(f.id);if(!bl)continue;
-      try{await sbq('fotos?on_conflict=user_id,id',{method:'POST',body:{user_id:uid,id:f.id,dia:f.d,pose:f.pose||null,kg:f.kg,u:f.u||f.t,w:f.w,h:f.h,mini:await b64(f.th),img:await b64(bl)},h:{Prefer:'resolution=ignore-duplicates,return=minimal'}})}
+      try{if(!fal)await sbq('fotos?on_conflict=user_id,id',{method:'POST',body:Object.assign(ARQ?{arq:1}:{},{user_id:uid,id:f.id,dia:f.d,pose:f.pose||null,kg:f.kg,u:f.u||f.t,w:f.w,h:f.h,mini:await b64(f.th),img:ARQ?'':await b64(bl)}),h:{Prefer:'resolution=ignore-duplicates,return=minimal'}})}
       catch(e){if(e&&e.pq==='fotos'){max=true;continue}if(e&&e.status>=400&&e.status<500&&e.status!==401&&e.status!==404){f.bad=1;await fPut(f);continue}throw e}
-      f.sy=true;await fPut(f);rm[f.id]={id:f.id,u:f.u||f.t,dia:f.d}}
+      if(ARQ){rm[f.id]=rm[f.id]||{id:f.id,u:f.u||f.t,dia:f.d,arq:1};if(!await faGuarda(f.id,bl))throw new TypeError('copia')}
+      f.sy=true;await fPut(f);rm[f.id]=rm[f.id]||{id:f.id,u:f.u||f.t,dia:f.d}}
     mine=FA.filter(function(x){return x.uid===uid});
     /* quem foi editado por último vale: dia, pose e peso */
     for(i=0;i<mine.length;i++){f=mine[i];var x=rm[f.id];if(!x||!f.sy)continue;var ru=+x.u||0,lu=f.u||0;
@@ -8511,7 +8549,8 @@ async function fSync(){
       for(var k=0;k<mm.length;k++){var y=rm[mm[k].id];if(!y||!mm[k].mini)continue;
         var o={id:y.id,d:y.dia,pose:y.pose||'',kg:y.kg==null?null:+y.kg,t:Date.now(),u:+y.u||0,w:y.w,h:y.h,th:unb64(mm[k].mini),uid:uid,sy:true,rem:true};
         await fPut(o);FA.push(o)}}
-    FN=Object.keys(rm).length;fVis();FSTAT=max?'max':'ok'
+    FN=Object.keys(rm).length;fVis();FSTAT=max?'max':'ok';
+    if(ARQ){var vel=rows.filter(function(x){return x.arq===0}).map(function(x){return x.id});if(vel.length)faMuda(vel,uid)}
   }catch(e){fErr(e)}
   finally{SBSY=0;fVis();paintStat();if(T==='_p'&&PVIEW()==='perfil'){put('pxp',fotosHTML());upd(false)}}}
 var POSE=[['frente','Frente'],['lado','Lado'],['costas','Costas']];
@@ -9634,6 +9673,7 @@ $('#acc').addEventListener('click',async function(e){var b=e.target.closest('but
   catch(x){return fim(x instanceof TypeError?'Sem conexão. Tente de novo quando a internet voltar.':/rate|many|limit/i.test(x.message+x.code)?'Muitas tentativas. Espere um pouco e tente de novo.':'Senha incorreta.')}
   if(!await ask({t:'Excluir a conta de vez?',x:'Tudo o que está em <b>'+esc(SS.u)+'</b> será apagado agora.',ok:'Excluir',bad:true,ic:'bin'}))return fim();
   b.textContent='Excluindo…';
+  try{if(window.fArqTudo)await fArqTudo()}catch(x){return fim(x instanceof TypeError?'Sem conexão. A conta não foi excluída. Tente de novo.':'Não consegui apagar as fotos agora. A conta não foi excluída. Tente de novo mais tarde.')}
   try{await sbq('rpc/excluir_conta',{method:'POST',body:{}})}
   catch(x){return fim(x instanceof TypeError?'Sem conexão. Nada foi apagado.':x.status===404?'A exclusão ainda não foi ligada no servidor. Nada foi apagado. Fale com o responsável pelo app.':'Não consegui excluir agora. Nada foi apagado.')}
   var id=SS.uid;SS=null;try{if(window.fBk)await fBk.wipe(id)}catch(x){}localStorage.removeItem('pend@'+id);limpaConta();S('semconta',1);
