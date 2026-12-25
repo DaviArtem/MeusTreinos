@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261224232050">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hNJVo/C5MVcUpq1PN/Y+EaswrzcKzJM+hDHmLtFZlRc=' 'sha256-lXl6LnNDLYMvaCTS0wcccsZPU3a5UBdRRkft/8AuIjw=' 'sha256-Qg8nBbNdj98Ma7IMsBpBt+K0BJaZUsOutw5gpi7ri/g=' 'sha256-Pr0/ESK1IiegTC+X4EefNxy4dTPjcSTGgKoGoLlZkIo='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src blob: data:; connect-src 'self' blob: data: https://ldgljhfjhnvnutupmodm.supabase.co https://api.pwnedpasswords.com https://raw.githubusercontent.com https://world.openfoodfacts.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="build" content="20261225000231">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hNJVo/C5MVcUpq1PN/Y+EaswrzcKzJM+hDHmLtFZlRc=' 'sha256-lXl6LnNDLYMvaCTS0wcccsZPU3a5UBdRRkft/8AuIjw=' 'sha256-Qg8nBbNdj98Ma7IMsBpBt+K0BJaZUsOutw5gpi7ri/g=' 'sha256-mwhNgma3uu9WEXFa9x/Id5usV1CGICnHSc/tXwyYLd8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src blob: data:; connect-src 'self' blob: data: https://ldgljhfjhnvnutupmodm.supabase.co https://api.pwnedpasswords.com https://raw.githubusercontent.com https://world.openfoodfacts.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f1f4f8" id="thm">
 <script>
@@ -2374,6 +2374,14 @@ body[data-t=_p] .dtc,body[data-t=_p] #pend,body.fresh .dtc,body.fresh .hr2,body.
 .xit>.ik{width:18px;height:18px;color:var(--mut)}.xit.xno>.ik{width:22px;height:22px;margin:0 8px 0 10px;color:var(--acct,var(--acc))}
 .xit.on{border-color:var(--acc);box-shadow:none;background:var(--tint)}.xit.on .opk{background:var(--accf,var(--acc));color:var(--onacc,#fff);box-shadow:none}
 .xit:disabled{opacity:.6}
+
+/* arrastar para mudar a ordem */
+#ed .ehd{margin:-2px 4px 10px;font:400 calc(14px*var(--fz))/1.35 Barlow,sans-serif;color:var(--mut)}
+.exr{display:flex;align-items:stretch}.exr .exh{flex:1 1 auto;min-width:0;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.exg+.exh{padding-left:0}.exh img{-webkit-user-drag:none;pointer-events:none}
+.exg{flex:none;display:grid;place-items:center;width:44px;padding:0;border:0;border-radius:18px;background:none;color:color-mix(in srgb,var(--mut) 80%,var(--ink));cursor:grab;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.exg i{width:16px;height:24px;background:radial-gradient(circle,currentColor 1.9px,transparent 2.5px) 0 0/8px 8px}.exg:focus-visible{outline:2px solid var(--acc);outline-offset:-3px}
+#edl.arr{cursor:grabbing}#edl.arr .er{position:relative;transition:transform .17s cubic-bezier(.2,.8,.3,1);will-change:transform}#edl.arr .er.peg{z-index:3;transition:none;border-color:var(--acc);border-radius:19px;box-shadow:0 0 0 1px var(--acc),0 14px 30px -8px rgba(0,0,0,.45)}#edl.arr .er.peg.cai{transition:transform .15s ease-out}#edl.arr .exg{cursor:grabbing}
+@media(prefers-reduced-motion:reduce){#edl.arr .er{transition:none}}
 
 
 /* =====================================================================
@@ -9241,8 +9249,8 @@ function edBody(r,i){const n=E.ex.length,g=r[4]||gg(r[0]),ex=String(r[2]||'').tr
    +`<details class="emo"${op?' open':''}><summary><span>Nota e músculo</span><em>${esc(res)||'opcional'}</em></summary><label class="fl" for="eo${i}">Nota</label><input class="eo" id="eo${i}" value="${esc(r[3]||'')}" placeholder="Ex.: descer devagar" autocomplete="off"><div class="e2"><div><label class="fl" for="eg${i}">Músculo</label><select class="eg" id="eg${i}">${GOPT(r[4])}</select></div><div><label class="fl" for="es${i}">Parte do músculo</label><select class="es" id="es${i}">${SOPT(r[4]||gg(r[0]),r[5])}</select></div></div></details>`
    +`<div class="eb"><button type="button" data-m="up"${i===0?' disabled':''}>${ik('up1')}Subir</button><button type="button" data-m="dn"${i===n-1?' disabled':''}>${ik('dn1')}Descer</button><button type="button" data-m="cp">Duplicar</button><button type="button" data-m="rm">Remover</button></div></div>`}
 function edList(foco){const n=E.ex.length;
-  $('#edl').innerHTML=`<p class="eh"></p>`+E.ex.map((r,i)=>{const op=EDO===r,nm=String(r[0]).trim();
-    return `<div class="er ex${fl(r,'S')&&i<n-1?' lk':''}${op?' op':''}" data-i="${i}"><button type="button" class="exh" data-m="tg" aria-expanded="${op}">${nm?dmTh(nm):'<span class="thm" aria-hidden="true" data-l="?"></span>'}<span class="lt"><b>${esc(nm)||'Novo exercício'}</b><small>${esc(edMeta(r,i))}</small></span>${ik('d')}</button>${op?edBody(r,i):''}</div>`}).join('');
+  $('#edl').innerHTML=`<p class="eh"></p>${n>1?'<p class="ehd">Arraste pelos pontinhos para mudar a ordem.</p>':''}`+E.ex.map((r,i)=>{const op=EDO===r,nm=String(r[0]).trim();
+    return `<div class="er ex${fl(r,'S')&&i<n-1?' lk':''}${op?' op':''}" data-i="${i}"><div class="exr">${n>1?`<button type="button" class="exg" aria-label="Mover ${esc(nm)||'exercício'}: arraste, ou use as setas do teclado"><i aria-hidden="true"></i></button>`:''}<button type="button" class="exh" data-m="tg" aria-expanded="${op}">${nm?dmTh(nm):'<span class="thm" aria-hidden="true" data-l="?"></span>'}<span class="lt"><b>${esc(nm)||'Novo exercício'}</b><small>${esc(edMeta(r,i))}</small></span>${ik('d')}</button></div>${op?edBody(r,i):''}</div>`}).join('');
   edTot();if(foco){const x=$('#edl '+foco);if(x)try{x.focus({preventScroll:true})}catch(e){}}}
 function openEd(id,k){EDT={id:id||DV().id,k:k||T};E=JSON.parse(JSON.stringify(edW()));E.ex=E.ex||[];EDO=null;edSug();ED0=edSnap();$('#edr').hidden=!(EDT.id==='abc'&&!!DEF[EDT.k]);$('#edt').textContent='Editar treino '+EDT.k;$('#edn').value=E.n;edList();$('#ed').showModal();$('#edb').scrollTop=0;$('#edt').focus({preventScroll:true})}
 function edVer(i){const r=$('#edl .er[data-i="'+i+'"]');if(r)r.scrollIntoView({block:'start',behavior:foRed()?'auto':'smooth'})}
@@ -9348,7 +9356,7 @@ $('#edl').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!
   if(m==='pk'){XP.open({t:'Trocar o exercício',ja:a.filter(y=>y!==x).map(y=>y[0]),g:'',on:l=>{const n=l[0];x[0]=n;x[7]='';if(x[4]&&grp(n)!==x[4]){x[4]='';x[5]=''}edList();edVer(i)}});return}
   if(m==='rp'){x[2]=b.dataset.v;row.querySelector('.em').value=x[2];row.querySelectorAll('[data-m=rp]').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));edHead(row,x);return}
   if(m==='rm'){a.splice(i,1);if(EDO===x)EDO=null;edList();toast('Exercício removido.',()=>{if($('#ed').open&&E.ex===a){a.splice(Math.min(i,a.length),0,x);edList()}else toast('Não foi possível desfazer: o editor foi fechado.')});return}
-  let j=i;if(m==='up'&&i>0){[a[i-1],a[i]]=[a[i],a[i-1]];j=i-1}else if(m==='dn'&&i<a.length-1){[a[i+1],a[i]]=[a[i],a[i+1]];j=i+1}else if(m==='cp'){a.splice(i+1,0,JSON.parse(JSON.stringify(x)));EDO=a[i+1];j=i+1;toast('Cópia criada. Mude o nome para salvar.')}
+  let j=i;if(m==='up'&&i>0){EDA.troca(i,i-1);j=i-1}else if(m==='dn'&&i<a.length-1){EDA.troca(i,i+1);j=i+1}else if(m==='cp'){a.splice(i+1,0,JSON.parse(JSON.stringify(x)));EDO=a[i+1];j=i+1;toast('Cópia criada. Mude o nome para salvar.')}
   edList('.er.op [data-m="'+m+'"]');edVer(j)});
 $('#eda').onclick=()=>XP.open({t:'Adicionar exercícios',multi:true,ja:E.ex.map(x=>x[0]),on:l=>{const v=!E.ex.length;l.forEach(n=>E.ex.push([n,3,'8–12','']));EDO=l.length===1?E.ex[E.ex.length-1]:null;edList();edVer(E.ex.length-l.length);toast(l.length===1?'Exercício adicionado: 3 séries de 8–12. Mude se quiser.':qt_(l.length,'exercício','exercícios')+' adicionados: 3 séries de 8–12 em cada um. Toque em um para mudar.',null,5200)}});
 $('#edr').onclick=async()=>{if(await ask({t:'Voltar ao treino original?',x:'As mudanças que você fez neste treino serão desfeitas.',ok:'Voltar ao original',ic:'up2'})){E=JSON.parse(JSON.stringify(DEF[EDT.k]));$('#edn').value=E.n;EDO=null;edList()}};
@@ -9370,6 +9378,71 @@ async function importDiv(o){if(!canEdit())return toast('Importar exige a senha d
   fuDrop();d.id=uid(d.nome);
   d.treinos.forEach(w=>w.ex.forEach(e=>{if(e[4]&&![...GBASE,'Outros',...GR()].includes(e[4]))GR().push(e[4]);if(e[4]&&e[5]&&![...(SUBS[e[4]]||[]),...SR(e[4])].includes(e[5]))SR(e[4]).push(e[5])}));
   P.divs.push(d);localStorage.setItem('ativa',d.id);T=d.treinos[0].k;savePlan();fixT();if($('#dv').open)$('#dv').close();render();toast('Divisão importada: '+d.nome)}
+
+/* ---- mudar a ordem no Editar treino: arrastar pela alça, ou segurar o cartão ----
+   Supersets andam por grupo: quem sai do grupo se solta, e quem cai no meio de um entra nele. */
+const EDA=(()=>{
+const L=$('#edl'),B=$('#edb'),VZ=document.createElement('p');VZ.className='vo';VZ.setAttribute('role','status');$('#ed').appendChild(VZ);
+/* a: lista de exercícios. Tira do lugar i, põe no lugar j e refaz as ligações. Devolve o que aconteceu com o superset */
+function move(a,i,j){if(i===j||!a[i]||j<0||j>=a.length)return '';
+  const G=[];let g=0;a.forEach((x,k)=>{if(k&&!fl(a[k-1],'S'))g++;G.push([x,g])});
+  const n=q=>G.filter(x=>x[1]===q).length,el=G.splice(i,1)[0],ant=el[1],era=n(ant)>0;G.splice(j,0,el);
+  const p=G[j-1],s=G[j+1];let r='';
+  if(era&&(p&&p[1]===ant||s&&s[1]===ant)){}
+  else if(p&&s&&p[1]===s[1]){el[1]=p[1];r='entrou'}
+  else if(era){el[1]=-1;r='saiu'}
+  G.forEach((x,k)=>{const y=x[0],liga=k<G.length-1&&G[k+1][1]===x[1];if(liga===fl(y,'S'))return;while(y.length<6)y.push('');y[6]=exF(y).replace('S','')+(liga?'S':'')});
+  a.splice(0,a.length,...G.map(x=>x[0]));return r}
+const nome=x=>String(x[0]).trim()||'Exercício';
+function avisa(x,j,r,ant){VZ.textContent=nome(x)+', posição '+(j+1)+' de '+E.ex.length+(r==='saiu'?'. Saiu do superset':r==='entrou'?'. Entrou no superset':'');
+  if(r)toast(r==='saiu'?nome(x)+' saiu do superset.':nome(x)+' entrou no superset.',ant)}
+/* guarda a ordem e as ligações para poder desfazer */
+function foto(){const a=E.ex,o=a.slice(),f=o.map(x=>x[6]);return()=>{if(!$('#ed').open||E.ex!==a||a.length!==o.length||o.some(x=>!a.includes(x)))return toast('Não foi possível desfazer.');o.forEach((x,k)=>{if(f[k]===undefined)x.length=Math.min(x.length,6);else x[6]=f[k]});a.splice(0,a.length,...o);edList()}}
+function troca(i,j){const a=E.ex,x=a[i],d=foto(),r=move(a,i,j);avisa(x,j,r,d);return x}
+
+/* ---------- arrastar ---------- */
+let S=null,tm=0,ini=null,mata=0;
+const red=()=>foRed();
+function pega(el,y,id){
+  let i=+el.dataset.i;B.scrollTo({top:B.scrollTop,behavior:'instant'});const topo=el.getBoundingClientRect().top;
+  /* o que estiver aberto fecha, e o cartão continua embaixo do dedo */
+  if(EDO){EDO=null;edList();el=L.querySelector('.er[data-i="'+i+'"]');B.scrollTop+=el.getBoundingClientRect().top-topo}
+  const R=[...L.querySelectorAll('.er')],b=B.getBoundingClientRect(),P=R.map(r=>{const q=r.getBoundingClientRect();return{t:q.top-b.top+B.scrollTop,h:q.height}});
+  S={i,j:i,el,R,P,y0:y,y,s0:B.scrollTop,id,off:y-el.getBoundingClientRect().top,pas:i<R.length-1?P[i+1].t-P[i].t:i?P[i].h+(P[i].t-P[i-1].t-P[i-1].h):P[i].h,raf:0};
+  L.classList.add('arr');el.classList.add('peg');L.style.height=L.offsetHeight+'px';try{L.setPointerCapture(id)}catch(e){}
+  try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}if(document.activeElement&&/^(INPUT|SELECT)$/.test(document.activeElement.tagName))document.activeElement.blur();
+  VZ.textContent='Arrastando '+nome(E.ex[i]);quadro()}
+function quadro(){if(!S)return;const b=B.getBoundingClientRect(),z=72,mx=B.scrollHeight-B.clientHeight;let v=0;
+  S.a=S.a||S.y>=b.top+z||S.y<S.y0-8;S.b=S.b||S.y<=b.bottom-z||S.y>S.y0+8; /* pegar perto da borda não rola: só ao ir na direção dela */
+  if(S.a&&S.y<b.top+z)v=-Math.min(1,(b.top+z-S.y)/z);else if(S.b&&S.y>b.bottom-z)v=Math.min(1,(S.y-b.bottom+z)/z);
+  if(v){const n=Math.max(0,Math.min(mx,B.scrollTop+v*13));if(Math.abs(n-B.scrollTop)>.4)B.scrollTop=n}
+  const p=S.P[S.i],ult=S.P[S.P.length-1];let d=S.y-S.y0+B.scrollTop-S.s0;d=Math.max(S.P[0].t-p.t-14,Math.min(ult.t+ult.h-p.h-p.t+14,d));
+  S.el.style.transform='translateY('+d.toFixed(1)+'px) scale(1.02)';
+  let j=S.i;const c=p.t+d;if(d>0){for(let k=S.i+1;k<S.P.length;k++)if(c+p.h>S.P[k].t+S.P[k].h/2)j=k}else for(let k=S.i-1;k>=0;k--)if(c<S.P[k].t+S.P[k].h/2)j=k;
+  if(j!==S.j){S.j=j;try{navigator.vibrate&&navigator.vibrate(5)}catch(e){}S.R.forEach((r,k)=>{if(k===S.i)return;const m=k>S.i&&k<=j?-S.pas:k<S.i&&k>=j?S.pas:0;r.style.transform=m?'translateY('+m+'px)':''})}
+  S.raf=requestAnimationFrame(quadro)}
+function solta(vale){clearTimeout(tm);ini=null;if(!S)return;const s=S,j=vale?s.j:s.i;S=null;cancelAnimationFrame(s.raf);mata=Date.now();
+  const p=s.P,des=j===s.i?0:j>s.i?p[j].t+p[j].h-p[s.i].h-p[s.i].t:p[j].t-p[s.i].t,fim=()=>{L.classList.remove('arr');L.style.height='';const y=B.scrollTop;if(j!==s.i)troca(s.i,j);edList('.er[data-i="'+j+'"] .exg');B.scrollTop=y};
+  if(!vale)s.R.forEach((r,k)=>{if(k!==s.i)r.style.transform=''});
+  if(red())return fim();s.el.classList.add('cai');s.el.style.transform='translateY('+des+'px)';setTimeout(()=>{if($('#ed').open)fim();else{L.classList.remove('arr');L.style.height=''}},150)}
+L.addEventListener('pointerdown',e=>{if(S||e.button>0||E.ex.length<2||L.classList.contains('arr'))return;const el=e.target.closest('.er');if(!el)return;
+  if(e.target.closest('.exg')){e.preventDefault();pega(el,e.clientY,e.pointerId);return}
+  if(!e.target.closest('.exh')||e.pointerType==='mouse')return;
+  ini={x:e.clientX,y:e.clientY,id:e.pointerId};clearTimeout(tm);tm=setTimeout(()=>{if(ini){const y=ini.y,id=ini.id;ini=null;if(el.isConnected)pega(el,y,id)}},380)});
+addEventListener('pointermove',e=>{if(S){if(e.pointerId===S.id)S.y=e.clientY}else if(ini&&e.pointerId===ini.id&&Math.hypot(e.clientX-ini.x,e.clientY-ini.y)>9){clearTimeout(tm);ini=null}},{passive:true});
+addEventListener('pointerup',e=>{if(S&&e.pointerId===S.id)solta(true);else{clearTimeout(tm);ini=null}});
+addEventListener('pointercancel',e=>{if(S&&e.pointerId===S.id)solta(false);else{clearTimeout(tm);ini=null}});
+/* com um cartão na mão, a página não rola junto */
+L.addEventListener('touchmove',e=>{if(S&&e.cancelable)e.preventDefault()},{passive:false});
+L.addEventListener('contextmenu',e=>{if(S||e.target.closest('.exg,.exh .thm'))e.preventDefault()});
+L.addEventListener('dragstart',e=>e.preventDefault());
+/* o toque que terminou o arraste não abre o cartão */
+L.addEventListener('click',e=>{if(S||Date.now()-mata<350||L.classList.contains('arr')){e.stopPropagation();e.preventDefault()}},true);
+$('#ed').addEventListener('cancel',e=>{if(S){e.preventDefault();e.stopImmediatePropagation();solta(false)}},true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)solta(false)});
+/* pelo teclado: setas na alça */
+L.addEventListener('keydown',e=>{const g=e.target.closest('.exg'),k=e.key==='ArrowUp'?-1:e.key==='ArrowDown'?1:0;if(!g||!k||S)return;e.preventDefault();const i=+g.closest('.er').dataset.i,j=i+k;if(j<0||j>=E.ex.length)return;troca(i,j);edList('.er[data-i="'+j+'"] .exg');const r=L.querySelector('.er[data-i="'+j+'"]');if(r)r.scrollIntoView({block:'nearest'})});
+return{move,troca,on:()=>!!S}})();
 
 /* =====================================================================
    Painel: aba Resumo, em linguagem simples
@@ -10352,7 +10425,7 @@ ocupado:{t:'app',q:'O aparelho está ocupado. Como troco o exercício?',r:'Toque
  x:'<p>Escolha outro na lista. Amanhã o treino volta ao normal sozinho, e o que você fez hoje fica registrado com o nome certo.</p><p>Quer trocar de vez? Use <b>Editar este treino</b>, no fim da lista.</p>',
  a:[['treino','Ir para o treino']],s:'substituir trocar hoje cheio fila academia maquina quebrada',j:['editar','ordem','trocar']},
 editar:{t:'app',q:'Como mudo o meu treino?',r:'No fim da lista de exercícios, toque em Editar este treino.',
- x:'<p>Dá para trocar, tirar e mudar a ordem dos exercícios, além das séries, do descanso e do aquecimento. O que você já registrou não se perde.</p><p>Para usar outra ficha, toque no nome da divisão, no alto da aba Treino.</p>',
+ x:'<p>Dá para trocar e tirar exercícios, arrastar para mudar a ordem, e ajustar as séries, o descanso e o aquecimento. O que você já registrou não se perde.</p><p>Para usar outra ficha, toque no nome da divisão, no alto da aba Treino.</p>',
  a:[['editar','Editar meu treino'],['divs','Ver minhas divisões']],s:'ficha divisao adicionar exercicio remover criar',j:['ocupado','enviar','trocar']},
 enviar:{t:'app',q:'Como mando meu treino para um amigo?',r:'Em Divisões, toque em Enviar. Ele recebe um link que abre o treino no app.',
  x:'<p>Em <b>Mais</b>, você também pode copiar um código curto, mandar como texto ou gerar uma imagem. Para criar o código curto, precisa ter conta.</p><p>Vai só a ficha: exercícios, séries e as notas que você escreveu. Seus pesos e o seu histórico não vão junto.</p>',
