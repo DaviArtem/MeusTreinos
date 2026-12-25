@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261225120505">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hNJVo/C5MVcUpq1PN/Y+EaswrzcKzJM+hDHmLtFZlRc=' 'sha256-lXl6LnNDLYMvaCTS0wcccsZPU3a5UBdRRkft/8AuIjw=' 'sha256-Qg8nBbNdj98Ma7IMsBpBt+K0BJaZUsOutw5gpi7ri/g=' 'sha256-NQe4FFVKBEuYrvHnkNIcSVWU2moxCqc7xb4zN5NCc6w='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src 'self' blob: data:; connect-src 'self' blob: data: https://ldgljhfjhnvnutupmodm.supabase.co https://api.pwnedpasswords.com https://raw.githubusercontent.com https://world.openfoodfacts.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="build" content="20261225162705">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hNJVo/C5MVcUpq1PN/Y+EaswrzcKzJM+hDHmLtFZlRc=' 'sha256-lXl6LnNDLYMvaCTS0wcccsZPU3a5UBdRRkft/8AuIjw=' 'sha256-Qg8nBbNdj98Ma7IMsBpBt+K0BJaZUsOutw5gpi7ri/g=' 'sha256-m5vbq177QltxBC93rOuPkONkozamThHm911MTh9J1zM='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src 'self' blob: data:; connect-src 'self' blob: data: https://ldgljhfjhnvnutupmodm.supabase.co https://api.pwnedpasswords.com https://raw.githubusercontent.com https://world.openfoodfacts.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f1f4f8" id="thm">
 <script>
@@ -3074,6 +3074,65 @@ html.trx #main *,html.trx #nav *,html.trx #bar *{animation:none!important;transi
   #trf i{opacity:.9}
 }
 
+
+/* =====================================================================
+   Perfil, aba Amigos
+   ===================================================================== */
+.pf[data-pg=a] .pgs:not(.pg-a),.pf:not([data-pg=a]) .pg-a{display:none}
+.pg-a{grid-column:1/-1;min-width:0;display:flex;flex-direction:column;gap:14px;width:100%;max-width:640px;margin:0 auto}.pf[data-pg=a] .pfcol{display:none}
+.pg-a>*{margin:0}.pg-a .lsh{margin:4px 4px -6px}.pg-a .hint{margin:-4px 4px 0}
+/* quatro partes no alto do Perfil: cabem lado a lado, e viram duas linhas com letras grandes */
+.pfgm button{position:relative;padding:4px 5px}.pfgm .nv::after{content:"";position:absolute;top:8px;right:calc(50% - 33px);width:8px;height:8px;border-radius:50%;background:var(--accf,var(--acc))}.pfgm .nv[aria-pressed=true]::after{display:none}
+html[data-fz="1"] .pfgm,html[data-fz="2"] .pfgm{display:grid;grid-template-columns:1fr 1fr}
+@media(max-width:374px){.pfgm button{padding:4px 3px;font-size:calc(13.5px*var(--fz))}}
+.amca h2,.ampd h2,.amrq h2,.amls h2{margin:0;font-size:calc(24px*var(--fzh))}.amca p{margin:8px 0 0;font:400 calc(16px*var(--fz))/1.45 Barlow,sans-serif;text-wrap:pretty}
+.amca .amb2,.amca>.ambt{margin-top:15px}
+.amb2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.2em),1fr));gap:9px;font-size:calc(16px*var(--fz))}
+.ambt{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:50px;padding:7px 12px;border:0;border-radius:15px;background:var(--accf,var(--acc));color:var(--onacc,#fff);font:600 calc(16px*var(--fz))/1.15 Barlow,sans-serif}
+.ambt.b{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 22%,transparent)}.ambt .ik{width:21px;height:21px}.ambt:disabled{opacity:.55}
+.amch .li:first-child{cursor:default}.amch .li{min-height:62px}
+.amnv{display:flex;gap:11px;margin:0 4px 16px;font:500 calc(15px*var(--fz))/1.42 Barlow,sans-serif;text-wrap:pretty}.pg-a .amnv{margin:0 4px}.amnv .ik{width:20px;height:20px;margin-top:1px;color:var(--acct,var(--acc))}
+.amtm{text-align:center;text-wrap:balance}.amtm .lnk{color:var(--acct,var(--acc));padding:6px 0}
+.amav{margin:0 4px;padding:11px 14px;border-radius:14px;background:var(--tint);font:500 calc(15px*var(--fz))/1.4 Barlow,sans-serif}
+/* rosto */
+.amf{flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--tint);color:color-mix(in srgb,var(--acct,var(--acc)) 82%,var(--ink));font:700 calc(23px*var(--fz))/1 "Barlow Condensed",sans-serif;overflow:hidden}.amf img,.amcf{display:block;width:100%;height:100%;object-fit:cover}
+.amf.m{width:38px;height:38px;font-size:calc(18px*var(--fz))}.amf.g{width:76px;height:76px;font-size:calc(34px*var(--fzh))}
+.amcf{width:84px;height:84px;margin:0 0 12px;border-radius:50%}
+/* amigos: a sequência é o que se lê primeiro */
+.amhd{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.amhd span{font:500 calc(15px*var(--fz))/1.2 Barlow,sans-serif;color:var(--mut)}
+.amls{padding-bottom:6px}
+.ampe{position:relative;display:flex;align-items:center;gap:13px;width:100%;min-height:76px;padding:11px 0;border:0;background:none;color:var(--ink);text-align:left}
+.ampe+.ampe::before{content:"";position:absolute;left:63px;right:0;top:0;height:1px;background:var(--line)}
+.ampe .lt b{font-size:calc(17px*var(--fz))}.ampe .lt small{font-size:calc(14.5px*var(--fz));overflow-wrap:anywhere}
+.amsq{flex:none;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:3px;color:var(--acct,var(--acc))}.amsq .ik{justify-self:end;width:22px;height:22px;fill:color-mix(in srgb,var(--acc) 28%,transparent)}.amsq b{font:700 calc(29px*var(--fzh))/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.amsq small{grid-column:1/-1;margin-top:2px;font:500 calc(13.5px*var(--fz))/1.1 Barlow,sans-serif;color:var(--mut);text-align:right}.amsq.z{color:var(--mut)}.amsq.z .ik{fill:none}
+.ampe:focus-visible,.ambt:focus-visible,.amem button:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:15px}
+@media(hover:hover){.ampe:hover .lt b{text-decoration:underline;text-underline-offset:3px}}
+/* pedidos, reações e convite */
+.ampr{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:11px 13px;margin-top:13px}.ampr+.ampr{padding-top:14px;border-top:1px solid var(--line)}.ampr>b{min-width:0;font:600 calc(18px*var(--fz))/1.25 Barlow,sans-serif;overflow-wrap:anywhere}.ampr .amb2{grid-column:1/-1;grid-template-columns:1fr 1fr}
+.amrq ul{margin:9px 0 0;padding:0;list-style:none}.amrq li{display:flex;align-items:center;gap:10px;min-height:48px;font:400 calc(16px*var(--fz))/1.35 Barlow,sans-serif}.amrq li b{font-weight:600}.amrq li>span{min-width:0;overflow-wrap:anywhere}.amrq i{flex:none;display:grid;place-items:center;width:38px;height:38px;margin-left:-4px;border-radius:50%;font:normal 22px/1 sans-serif}.amrq .nv i{background:var(--tint)}
+.amcd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 -8px 3px;font:500 calc(15.5px*var(--fz))/1.3 Barlow,sans-serif;color:var(--mut)}.amcd b{color:var(--ink);font-weight:600;letter-spacing:.4px;white-space:nowrap}.amcd .pxx{margin-right:-9px;color:var(--acct,var(--acc))}
+.amen{cursor:default}.amen .lnk{min-height:44px;padding:0 4px;color:var(--acct,var(--acc))}.li.amen+.li.amen::before{left:66px}
+/* perfil do amigo */
+#amdb{max-width:640px;width:100%;margin:0 auto}#amdb>.pfk2{margin:0 0 14px;background:var(--card)}
+.amtp{display:flex;align-items:center;gap:16px;margin:4px 3px 16px}.amtp>div{min-width:0}.amtp p{margin:2px 0 0;font:400 calc(15.5px*var(--fz))/1.4 Barlow,sans-serif;color:color-mix(in srgb,var(--mut) 55%,var(--ink))}.amtp .amn{margin:0;font:700 calc(30px*var(--fzh))/1.05 "Barlow Condensed",sans-serif;color:var(--ink);overflow-wrap:anywhere}
+.amst{margin:0 0 14px;padding:18px 16px 16px;border-radius:24px;background:linear-gradient(158deg,color-mix(in srgb,var(--acc) 27%,var(--card)),color-mix(in srgb,var(--acc) 7%,var(--card)) 78%)}.amst.z{background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.amsn{display:flex;align-items:center;gap:11px}.amsn .ik{width:58px;height:58px;stroke-width:1.600;margin:-4px -9px 0 -13px;color:var(--acct,var(--acc));fill:color-mix(in srgb,var(--acc) 32%,transparent)}.amst.z .ik{color:var(--mut);fill:none}.amsn b{font:700 min(calc(74px*var(--fzh)),21.5vw)/.82 "Barlow Condensed",sans-serif;letter-spacing:-1px;font-variant-numeric:tabular-nums}.amsn span{font:700 min(calc(25px*var(--fzh)),7.4vw)/1.02 "Barlow Condensed",sans-serif}
+.amst .wd7{margin-top:19px}.amst:not(.z) .wd7 i{background:color-mix(in srgb,var(--ink) 9%,var(--card));color:var(--ink)}.amst .wd7 .on i{background:var(--accf,var(--acc));color:var(--onacc,#fff)}.amst:not(.z) .wd7 .ft i{background:none;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 24%,transparent)}.amst:not(.z) .wd7 span{color:color-mix(in srgb,var(--mut) 40%,var(--ink))}.amst .wd7 i .ik{width:19px;height:19px;margin:0;color:inherit;fill:none;stroke-width:3}
+.amst p{margin:15px 0 0;color:var(--ink);font:500 calc(15.5px*var(--fz))/1.42 Barlow,sans-serif;text-wrap:pretty}
+#amdb h3{margin:0;font:700 calc(22px*var(--fzh))/1.1 "Barlow Condensed",sans-serif}#amdb .lsh{font:600 calc(15px*var(--fz))/1.3 Barlow,sans-serif;margin:20px 4px 8px}
+.amul>p{margin:6px 0 0;color:var(--ink);font:400 calc(16.5px*var(--fz))/1.4 Barlow,sans-serif}.amul b{font-weight:600}
+.amem{display:flex;gap:9px;margin-top:13px}.amem button{flex:1 1 0;max-width:110px;min-height:52px;padding:0;border:2px solid transparent;border-radius:16px;background:var(--field);font-size:calc(25px*var(--fzh));line-height:1}.amem [aria-pressed=true]{border-color:var(--acc);background:var(--tint)}
+@media(prefers-reduced-motion:no-preference){.amem button{transition:transform .12s}.amem button:active{transform:scale(1.14)}}
+.amdi{padding:14px 0 16px}.amdi+.amdi{border-top:1px solid var(--line)}.amdi:last-child{padding-bottom:2px}.amdi>p{margin:0;color:var(--ink)}.amdi>p b{font:600 calc(18px*var(--fz))/1.25 Barlow,sans-serif;overflow-wrap:anywhere}.amdi em{display:inline-block;margin-left:8px;padding:3px 9px;border-radius:99px;background:var(--tint);font:600 calc(13px*var(--fz))/1.2 Barlow,sans-serif;color:color-mix(in srgb,var(--acct,var(--acc)) 82%,var(--ink));vertical-align:2px}.amdi small{display:block;margin-top:2px;font:400 calc(15px*var(--fz))/1.4 Barlow,sans-serif;color:color-mix(in srgb,var(--mut) 60%,var(--ink));overflow-wrap:anywhere}
+.amdi summary{display:inline-flex;align-items:center;min-height:46px;color:var(--acct,var(--acc));font:600 calc(15.5px*var(--fz))/1.2 Barlow,sans-serif;cursor:pointer;list-style:none}.amdi summary::-webkit-details-marker{display:none}.amdi summary::after{content:"";width:8px;height:8px;margin:-4px 0 0 9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}.amdi [open]>summary::after{margin-top:4px;transform:rotate(225deg)}.amdi summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:9px}
+.amdi h4{margin:6px 0 0;font:700 calc(18px*var(--fzh))/1.2 "Barlow Condensed",sans-serif}.amdi h4 span{font-weight:600;color:color-mix(in srgb,var(--mut) 50%,var(--ink))}.amdi ul,.amrc ul,.amcq ul{margin:4px 0 0;padding:0;list-style:none}.amdi details ul{margin-bottom:12px}
+.amdi li,.amrc li{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:8px 0;font:400 calc(15.5px*var(--fz))/1.3 Barlow,sans-serif}.amdi li+li,.amrc li+li{border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}.amdi li span,.amrc li span{min-width:0;overflow-wrap:anywhere}.amdi li b,.amrc li b{flex:none;font-weight:600;font-variant-numeric:tabular-nums}
+.amrc li{padding:10px 0}.amrc li:last-child{padding-bottom:0}.amrc small{display:block;font-size:calc(14px*var(--fz));color:var(--mut)}
+.amcq h3{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.amcq h3 span{font:500 calc(15px*var(--fz))/1.2 Barlow,sans-serif;color:var(--mut)}.amcq li{display:flex;align-items:center;gap:12px;padding:9px 0}.amcq li:last-child{padding-bottom:0}.amcq li>svg{color:var(--acct,var(--acc))}.amcq b{display:block;font:600 calc(16px*var(--fz))/1.3 Barlow,sans-serif}.amcq small{font:400 calc(14.5px*var(--fz))/1.35 Barlow,sans-serif;color:var(--mut)}
+.amfm{margin-top:6px}
+@media(max-width:319px){.pfgm{display:grid;grid-template-columns:1fr 1fr}}
+
 </style>
 </head>
 <body data-t="A">
@@ -3156,6 +3215,11 @@ html.trx #main *,html.trx #nav *,html.trx #bar *{animation:none!important;transi
   <div class="pgf" id="dief" hidden></div>
   <p class="vo" id="dien" role="status"></p>
   <input type="file" id="diep" accept="image/*" capture="environment" hidden aria-hidden="true" tabindex="-1">
+</dialog>
+<dialog id="amd" class="pgd" aria-labelledby="amdh">
+  <div class="pgh"><button type="button" class="pgb" id="amdx"><svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Voltar</span></button><h2 id="amdh" tabindex="-1">Amigos</h2></div>
+  <div class="pgbd" id="amdb"></div>
+  <div class="pgf" id="amdf" hidden></div>
 </dialog>
 <dialog id="faq" class="pgd" aria-labelledby="faqt">
   <div class="pgh"><button type="button" class="pgb" id="faqx"><svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Voltar</span></button><h2 id="faqt" tabindex="-1">Dúvidas e dicas</h2></div>
@@ -4057,7 +4121,7 @@ $('#go').onclick=async()=>{
   }finally{hideLd();busy=false;count()}
 };
 async function carregarHist(ms){if(!SS)return J('hist',[]);const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),ms);
-  try{const h=await histSrv(ac.signal);S('hist',h);S('histT',Date.now());try{obsFix()}catch(e){}return h}finally{clearTimeout(tm)}}
+  try{const h=await histSrv(ac.signal);S('hist',h);S('histT',Date.now());try{obsFix()}catch(e){}if(window.AMG)AMG.sinc();return h}finally{clearTimeout(tm)}}
 function showLd(t,u){$('#ldq').textContent=qRand();$('#ldt').textContent=t;$('#lds').textContent=u||'';$('#ld').hidden=false}
 function setLd(t,u){$('#ldt').textContent=t;$('#lds').textContent=u||''}
 function hideLd(){$('#ld').hidden=true}
@@ -5437,9 +5501,9 @@ const TR=(()=>{
       +'<div class="pgf"><div class="btns"><button type="button" tabindex="-1">Fechar</button></div></div>'}},
    graf:()=>({c:'p',h:topo('Painel')+corpo('<div class="s-seg">'+abas(['Resumo','Músculos','Exercícios','Calendário'],2)+'</div>'+graf())+nav('painel')}),
    /* ---- perfil ---- */
-   perfil:o=>({c:'p',h:topo('Perfil')+corpo('<div class="pf">'+abas(['Progresso','Corpo','Meus dados'],0)+'<div class="s-niv" data-a="niv"><section class="pfk2 pxh"><div class="pxtp"><div class="pxrg" style="--p:'+(o.n?8:84)+'"><span class="pxav"><span>V</span></span></div><div class="pxn"><h2>Você</h2><p class="pxlv"><b data-a="nv">Nível '+(o.n?4:3)+'</b> · <span data-a="nn">'+(o.n?'Dedicado':'Constante')+'</span></p></div></div><div class="pxgb pxlb"><i data-a="nb" style="width:100%;transform:scaleX('+(o.n?.08:.84)+')"></i></div><p class="pxnx" data-a="nx">'+(o.n?'Faltam 40 treinos para o próximo nível':'Falta 1 treino para ser Dedicado')+'</p></section>'
+   perfil:o=>({c:'p',h:topo('Perfil')+corpo('<div class="pf">'+abas(['Progresso','Corpo','Amigos','Meus dados'],0)+'<div class="s-niv" data-a="niv"><section class="pfk2 pxh"><div class="pxtp"><div class="pxrg" style="--p:'+(o.n?8:84)+'"><span class="pxav"><span>V</span></span></div><div class="pxn"><h2>Você</h2><p class="pxlv"><b data-a="nv">Nível '+(o.n?4:3)+'</b> · <span data-a="nn">'+(o.n?'Dedicado':'Constante')+'</span></p></div></div><div class="pxgb pxlb"><i data-a="nb" style="width:100%;transform:scaleX('+(o.n?.08:.84)+')"></i></div><p class="pxnx" data-a="nx">'+(o.n?'Faltam 40 treinos para o próximo nível':'Falta 1 treino para ser Dedicado')+'</p></section>'
       +'<section class="pfk2"><div class="pxhd"><h2>Missões</h2></div><ul class="msl">'+missao(ik('cal'),'Meta da semana','Treine em 3 dias diferentes',o.n?'3 de 3':'2 de 3','dias',o.n?1:.67,'mis')+missao(SV(IC.hal),'Corpo inteiro','Treine 6 grupos musculares',o.n?'6 de 6':'5 de 6','grupos',o.n?1:.83,'mi2')+'</ul></section></div></div>')+nav('perfil')}),
-   corpo:()=>({c:'p',h:topo('Perfil')+corpo('<div class="pf">'+abas(['Progresso','Corpo','Meus dados'],1)+'<section class="pfk2 cphe"><p class="cplb">O que seu corpo está mostrando</p><h2 class="cplt">Menos gordura, mais força</h2><div class="cpvw"><div class="cpvs">'+[['Peso','−3 kg','s0'],['Cintura','−4 cm','s0'],['Força','+7%','s2']].map(x=>'<span class="cpv"><span>'+x[0]+'</span><b><i class="'+x[2]+'">'+ik('up1')+'</i>'+x[1]+'</b><small>em 2 meses</small></span>').join('')+'</div></div></section>'
+   corpo:()=>({c:'p',h:topo('Perfil')+corpo('<div class="pf">'+abas(['Progresso','Corpo','Amigos','Meus dados'],1)+'<section class="pfk2 cphe"><p class="cplb">O que seu corpo está mostrando</p><h2 class="cplt">Menos gordura, mais força</h2><div class="cpvw"><div class="cpvs">'+[['Peso','−3 kg','s0'],['Cintura','−4 cm','s0'],['Força','+7%','s2']].map(x=>'<span class="cpv"><span>'+x[0]+'</span><b><i class="'+x[2]+'">'+ik('up1')+'</i>'+x[1]+'</b><small>em 2 meses</small></span>').join('')+'</div></div></section>'
       +'<section class="pfk2" data-a="fotos"><div class="pxhd"><h2>Fotos de evolução</h2></div><div class="pxst s-cmp"><div class="s-ft dp">'+meia(()=>({c:'var(--accf)'}))+'</div><div class="s-ft an">'+meia(()=>({c:'color-mix(in srgb,var(--ink) 20%,var(--card))'}))+'</div><span class="pxhl"></span><em class="l">Antes</em><em class="r">Depois</em><input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois"></div></section></div>')+nav('perfil'),
      i:P=>{const r=P.querySelector('.s-cmp input'),an=P.querySelector('.an'),hl=P.querySelector('.pxhl');let mx=0;const v=()=>{const x=+r.value;mx=Math.max(mx,Math.abs(x-50));an.style.clipPath='inset(0 '+(100-x)+'% 0 0)';hl.style.left=x+'%'};v();
        r.addEventListener('input',()=>{v();sem()});r.addEventListener('change',()=>{if(mx>=9)feito(900)})}}),
@@ -5728,7 +5792,7 @@ thBuild();
 function openTut(){TR.open()}
 var TRJ=false;
 $('#tutb').onclick=()=>{const d=$('#dlg');if(d.open)d.close();if(FRESH()){TD=true;render()}setTimeout(openTut,60)};
-if(!J('tut',false)&&!/^#d=/.test(location.hash)){if(FRESH())TD=true;setTimeout(openTut,500)}
+if(!J('tut',false)&&!/^#[ad]=/.test(location.hash)){if(FRESH())TD=true;setTimeout(openTut,500)}
 
 // ---- compartilhar, exportar e importar divisões
 const b64=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -5763,7 +5827,7 @@ function cleanDiv(o){if(!o||o.v!==1||!Array.isArray(o.treinos)||!o.treinos.lengt
     return{k,n:c(w.n,30)||'Treino '+k,ex}});
   const nd=parseInt(o.dias);return{nome:c(o.nome,40)||'Divisão importada',...(nd>=1&&nd<=7?{dias:nd}:{}),treinos:tr}}
 
-async function fromCode(t){const m=String(t).match(/(?:#d=|\/d\/)([A-Za-z0-9_-]+)/),code=m?m[1]:String(t).replace(/\s+/g,'').replace(/^TR-/i,'');let o;const sk=shortOf(m?m[1]:t);
+async function fromCode(t){if(/^\s*AM-|#a=/i.test(t)&&window.AMG)return AMG.convite(t);const m=String(t).match(/(?:#d=|\/d\/)([A-Za-z0-9_-]+)/),code=m?m[1]:String(t).replace(/\s+/g,'').replace(/^TR-/i,'');let o;const sk=shortOf(m?m[1]:t);
   if(sk){let a;try{a=await sbRpc('buscar_divisao',{c:sk})}catch(e){return toast('Sem conexão para buscar o código. Tente de novo.')}
     if(!Array.isArray(a))return toast('Código não encontrado. Confira as letras e os números.');
     return importDiv({v:1,nome:a[0],treinos:a.slice(1).filter(Array.isArray).map(w=>({k:w[0],n:w[1],ex:w[2]}))})}
@@ -7072,7 +7136,7 @@ async function puxar(){if(!SS)return false;const uid=SS.uid;
   if(!SS||SS.uid!==uid)return false;
   PXT=Date.now();ULS=JUN.tx(u||{});last=u||{};S('last',last);try{obsFix()}catch(e){}ED=false;S('ed',false);
   if(planoJunta(uid,pl[0]&&pl[0].plano).envia)sendPlano();
-  if(window.avSync)avSync();
+  if(window.avSync)avSync();if(window.AMG)AMG.sinc();
   try{if(window.wkSync)wkSync()}catch(e){}
   return true}
 /* um envio por vez. Mudou de novo durante o envio: vai mais uma vez no fim */
@@ -7082,7 +7146,7 @@ function sendPlano(){if(!SS)return Promise.resolve(false);SPN++;
   return SPQ}
 /* só grava por cima da versão que este aparelho conhece. Se a conta já tem outra, busca, junta e tenta de novo */
 async function planoEnvia(){const uid=SS&&SS.uid;if(!uid)return false;const meu=()=>!!SS&&SS.uid===uid,cab=()=>({plano:JUN.cp(P),updated_at:new Date().toISOString()});
-  const foi=p=>{if(meu()){baseSet(uid,p);localStorage.removeItem('planoPend')}return true};
+  const foi=p=>{if(meu()){baseSet(uid,p);localStorage.removeItem('planoPend');if(window.AMG)AMG.sinc()}return true};
   try{for(let i=0;i<4;i++){
       const b=baseDe(uid);
       if(b){prColhe();const c=cab(),r=await sbq('plans?user_id=eq.'+uid+'&plano->>t=eq.'+(+b.t||0)+'&select=user_id',{method:'PATCH',body:c,h:{Prefer:'return=representation'}}).then(r=>r.json());
@@ -7234,7 +7298,7 @@ function hdrHTML(){
 var APK=null;
 function apkChk(){var b=$('#pfapk');if(b)b.hidden=!(APD&&andr());apdVe()}
 window.PFPG0='p';window.PFPG=PFPG0;
-function pfTabs(){return '<div class="sgm pfgm" role="group" aria-label="Partes do Perfil">'+[['p','Progresso'],['b','Corpo'],['d','Meus dados']].map(function(x){return '<button type="button" data-pgt="'+x[0]+'" aria-pressed="'+(PFPG===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>'}
+function pfTabs(){return '<div class="sgm pfgm" role="group" aria-label="Partes do Perfil">'+[['p','Progresso'],['b','Corpo'],['a','Amigos'],['d','Meus dados']].map(function(x){return '<button type="button" data-pgt="'+x[0]+'" aria-pressed="'+(PFPG===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>'}
 window.pfPg=function(p){PFPG=p;var r=document.querySelector('#main .pf');if(!r)return;r.setAttribute('data-pg',p);if(p==='d'&&window.ferUpd)ferUpd();r.querySelectorAll('.pfgm [data-pgt]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.pgt===p))});
   var g=r.querySelector('.pfgm'),h=document.querySelector('header'),y=g.getBoundingClientRect().top-(h?h.getBoundingClientRect().bottom:0)-8;if(y<0)scrollBy({top:y,behavior:'instant'})};
 window.pfDraw=function(){
@@ -8907,7 +8971,7 @@ window.navSync=function(){var s=sec(),b=document.body;b.dataset.s=s;
   var on={treino:s==='treino'||s==='cardio',painel:s==='painel',dieta:s==='dieta',perfil:s==='perfil'};
   [].forEach.call(nav.querySelectorAll('[data-nv]'),function(x){if(on[x.dataset.nv])x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
   var h=document.querySelector('header h1');if(h)h.textContent=s==='painel'?'Painel':s==='dieta'?'Dieta':s==='perfil'?'Perfil':'Treino';
-  var pn=0;try{pn=window.pfNew?pfNew():0}catch(e){}var pb=nav.querySelector('[data-nv=perfil]');if(pb){var dt=pb.querySelector('.nvn');if(dt)dt.hidden=!(pn>0&&s!=='perfil');if(pn>0&&s!=='perfil'){var kk=window.pfNewK?pfNewK():[pn,0],tx=kk[1]===0?(kk[0]===1?'nova conquista':kk[0]+' novas conquistas'):kk[0]===0?(kk[1]===1?'missão concluída':kk[1]+' missões concluídas'):pn+' novidades';pb.setAttribute('aria-label','Perfil, '+tx)}else pb.removeAttribute('aria-label')}
+  var pn=0,an=0;try{pn=window.pfNew?pfNew():0}catch(e){}try{an=window.AMG?AMG.novos():0}catch(e){}var pb=nav.querySelector('[data-nv=perfil]');if(pb){var dt=pb.querySelector('.nvn');if(dt)dt.hidden=!(pn+an>0&&s!=='perfil');if(pn+an>0&&s!=='perfil'){var kk=window.pfNewK?pfNewK():[pn,0],tx=kk[1]===0?(kk[0]===1?'nova conquista':kk[0]+' novas conquistas'):kk[0]===0?(kk[1]===1?'missão concluída':kk[1]+' missões concluídas'):pn+' novidades';pb.setAttribute('aria-label','Perfil, '+(pn?tx:'')+(an?(pn?' e ':'')+(an===1?'uma novidade':an+' novidades')+' em Amigos':''))}else pb.removeAttribute('aria-label')}
   var d=nav.querySelector('[data-nv=treino] .wkd');if(d)d.hidden=!(window.wkOn&&wkOn()&&s!=='cardio')};
 window.navGo=function(s){
   if(s==='treino'){if(T==='_p'){T=lastW();localStorage.setItem('t',T);render()}else{scrollTo({top:0,behavior:'smooth'});return}}
@@ -9324,9 +9388,11 @@ async function importDiv(o){if(!canEdit())return toast('Importar exige a senha d
   let d;try{d=cleanDiv(o)}catch(e){return toast('Esse código ou arquivo não é uma divisão válida.')}
   const ne=d.treinos.reduce((a,w)=>a+w.ex.length,0);
   if(!await ask({t:'Importar “'+d.nome+'”?',x:qt_(d.treinos.length,'treino','treinos')+' com '+qt_(ne,'exercício','exercícios')+'. Ela entra na sua lista e passa a ser a divisão em uso. As outras não mudam.',ok:'Importar',ic:'down'}))return;
-  fuDrop();d.id=uid(d.nome);
+  divPoe(d,true);if($('#dv').open)$('#dv').close();toast('Divisão importada: '+d.nome)}
+/* põe uma divisão pronta na lista; com usa, ela vira a divisão em uso */
+function divPoe(d,usa){if(fuDrop())usa=true;const T0=T;d.id=uid(d.nome);
   d.treinos.forEach(w=>w.ex.forEach(e=>{if(e[4]&&![...GBASE,'Outros',...GR()].includes(e[4]))GR().push(e[4]);if(e[4]&&e[5]&&![...(SUBS[e[4]]||[]),...SR(e[4])].includes(e[5]))SR(e[4]).push(e[5])}));
-  P.divs.push(d);localStorage.setItem('ativa',d.id);T=d.treinos[0].k;savePlan();fixT();if($('#dv').open)$('#dv').close();render();toast('Divisão importada: '+d.nome)}
+  P.divs.push(d);if(usa){localStorage.setItem('ativa',d.id);T=d.treinos[0].k}savePlan();fixT();render()}
 
 /* ---- mudar a ordem no Editar treino: arrastar pela alça, ou segurar o cartão ----
    Supersets andam por grupo: quem sai do grupo se solta, e quem cai no meio de um entra nele. */
@@ -9551,12 +9617,12 @@ $('#lgx').onclick=function(){$('#lg').close()};$('#lg').addEventListener('close'
 $('#lgok').onclick=async function(){var b=this;b.disabled=true;try{await sbAuth('user',{data:{termos:LEGV}},'PUT',await sbTok());S('leg',LEGV);$('#lg').close();if(T!=='_p')render();toast('Obrigado! Você pode reler quando quiser em Ajustes.')}
   catch(e){toast(e instanceof TypeError?'Sem conexão. Tente de novo quando a internet voltar.':'Não consegui salvar agora. Tente de novo mais tarde.')}finally{b.disabled=false}};
 /* tudo o que pertence a uma conta neste aparelho */
-function limpaConta(){var fica={th:1,fz:1,hc:1,wl:1,noinst:1,noapk:1,tut:1,wk_np:1,lemb:1,rt_nb:1,apk_np:1,apk_av:1};Object.keys(localStorage).forEach(function(k){if(!fica[k]&&!/^(pend@|__)/.test(k))localStorage.removeItem(k)})}
+function limpaConta(){var fica={am_c:1,th:1,fz:1,hc:1,wl:1,noinst:1,noapk:1,tut:1,wk_np:1,lemb:1,rt_nb:1,apk_np:1,apk_av:1};Object.keys(localStorage).forEach(function(k){if(!fica[k]&&!/^(pend@|__)/.test(k))localStorage.removeItem(k)})}
 /* outra conta entrou: treinos ainda não enviados ficam guardados para a dona e voltam quando ela entrar */
 function trocaConta(ant,novo){var p=J('pend',[]);if(p.length)S('pend@'+ant,(J('pend@'+ant,[])).concat(p));
   limpaConta();var q=J('pend@'+novo,[]);if(q.length)S('pend',q);localStorage.removeItem('pend@'+novo);P=mig(null);last={};OKN.clear();DIA.rows=[];if(typeof FO!=='undefined')FO.k=null;var n=$('#nome');if(n)n.value='';T=WK()[0].k}
 var accUI0=accUI;accUI=function(){accUI0();if(!SS||!SBOK)return;
-  $('#acc').insertAdjacentHTML('beforeend','<div class="ls adl"><button type="button" class="li bad" id="adel" aria-expanded="false" aria-controls="adelf">'+ik('bin')+'<span class="lt"><b>Excluir minha conta</b><small>Apaga a conta e tudo o que está nela.</small></span>'+ik('d')+'</button><div id="adelf" class="acf" hidden><p>Saem para sempre seus treinos, divisões, dados do corpo, atividades e fotos. Não dá para desfazer nem recuperar depois.</p><button type="button" class="adb" id="adelb">'+ik('down')+'<span>Fazer um backup antes</span></button><label for="adelp">Sua senha, para confirmar</label><div class="pww"><input id="adelp" type="password" autocomplete="current-password" maxlength="72"><button type="button" class="pwt" data-for="adelp" aria-controls="adelp">Mostrar</button></div><p class="aue" id="adele" role="alert"></p><button type="button" class="ok bad" id="adelok">Excluir para sempre</button></div></div>')};
+  $('#acc').insertAdjacentHTML('beforeend','<div class="ls adl"><button type="button" class="li bad" id="adel" aria-expanded="false" aria-controls="adelf">'+ik('bin')+'<span class="lt"><b>Excluir minha conta</b><small>Apaga a conta e tudo o que está nela.</small></span>'+ik('d')+'</button><div id="adelf" class="acf" hidden><p>Saem para sempre seus treinos, divisões, dados do corpo, atividades, fotos e amizades. Não dá para desfazer nem recuperar depois.</p><button type="button" class="adb" id="adelb">'+ik('down')+'<span>Fazer um backup antes</span></button><label for="adelp">Sua senha, para confirmar</label><div class="pww"><input id="adelp" type="password" autocomplete="current-password" maxlength="72"><button type="button" class="pwt" data-for="adelp" aria-controls="adelp">Mostrar</button></div><p class="aue" id="adele" role="alert"></p><button type="button" class="ok bad" id="adelok">Excluir para sempre</button></div></div>')};
 $('#acc').addEventListener('click',async function(e){var b=e.target.closest('button');if(!b)return;
   if(b.id==='adel'){var f=$('#adelf');f.hidden=!f.hidden;b.setAttribute('aria-expanded',String(!f.hidden));if(!f.hidden)f.scrollIntoView({block:'nearest'});return}
   if(b.id==='adelb')return bkOut();
@@ -10378,7 +10444,10 @@ editar:{t:'app',q:'Como mudo o meu treino?',r:'No fim da lista de exercícios, t
  a:[['editar','Editar meu treino'],['divs','Ver minhas divisões'],['pr_ficha','Ver na prática']],s:'ficha divisao adicionar exercicio remover criar',j:['ocupado','enviar','trocar']},
 enviar:{t:'app',q:'Como mando meu treino para um amigo?',r:'Em Divisões, toque em Enviar. Ele recebe um link que abre o treino no app.',
  x:'<p>Em <b>Mais</b>, você também pode copiar um código curto, mandar como texto ou gerar uma imagem. Para criar o código curto, precisa ter conta.</p><p>Vai só a ficha: exercícios, séries e as notas que você escreveu. Seus pesos e o seu histórico não vão junto.</p>',
- a:[['divs','Abrir Divisões']],s:'compartilhar codigo link whatsapp passar treino personal',j:['editar','imagem','privacidade']},
+ a:[['divs','Abrir Divisões']],s:'compartilhar codigo link whatsapp passar treino personal',j:['amigos','editar','imagem']},
+amigos:{t:'app',q:'Como adiciono amigos no app?',r:'No Perfil, em Amigos, toque em Convidar e mande o link.',
+ x:'<p>Quando a pessoa aceita, vocês passam a ver as <b>semanas seguidas</b>, o último treino, as divisões e os recordes um do outro. Dá para reagir ao treino e <b>copiar a divisão</b> com um toque.</p><p>A semana conta quando a pessoa treina o número de dias da meta dela. Por isso, quem treina 3 vezes e quem treina 5 podem ter a mesma sequência.</p><p>Os dois precisam ter conta e ativar a opção. Você escolhe o que mostrar, e pode desfazer a amizade ou bloquear alguém quando quiser.</p>',
+ a:[['amigos','Abrir Amigos']],s:'amigo amizade adicionar convite codigo social rede seguir streak semanas seguidas copiar divisao bloquear',j:['enviar','privacidade','recorde']},
 imagem:{t:'app',q:'Como pego a imagem do treino para postar?',r:'Ela aparece sozinha quando você registra o treino.',
  x:'<p>Para pegar depois, toque em <b>Imagens dos treinos</b>, no fim da lista da aba Treino, e escolha o dia.</p>',
  a:[['imagens','Abrir as imagens']],s:'story instagram foto resumo postar compartilhar whatsapp',j:['recorde','enviar','registrar']},
@@ -10438,9 +10507,9 @@ appandroid:{t:'app',q:'O que o app para Android tem a mais?',r:'Widgets, lembret
 senha:{t:'app',q:'Esqueci minha senha. E agora?',r:'Na tela de entrar, toque em Esqueci a senha. O link chega no seu e-mail.',
  x:'<p>Não chegou em alguns minutos? Olhe na caixa de spam e confira se o e-mail é o mesmo da conta. O link vale por 1 hora.</p>',
  a:()=>SS?[]:[['entrar','Ir para Entrar']],s:'login entrar recuperar email acesso conta',j:['salvos','privacidade','offline']},
-privacidade:{t:'app',q:'Quem vê meus treinos, fotos e medidas?',r:'No app, só você.',
- x:'<p>Cada conta só enxerga os próprios dados. Davi, que mantém o app, tem acesso técnico ao banco de dados, usado apenas para manter tudo funcionando ou atender a um pedido seu.</p><p>Só sai do app o que você compartilhar, como uma imagem ou um código.</p><p>Para apagar tudo, vá em Ajustes, Sua conta, <b>Excluir minha conta</b>.</p>',
- a:[['lg','Ler a política completa']],s:'seguranca dados privado excluir apagar conta lgpd fotos corpo',j:['salvos','enviar','senha']}
+privacidade:{t:'app',q:'Quem vê meus treinos, fotos e medidas?',r:'No app, só você. Com Amigos ativado, eles veem um resumo que você escolhe.',
+ x:'<p>Cada conta só enxerga os próprios dados. Davi, que mantém o app, tem acesso técnico ao banco de dados, usado apenas para manter tudo funcionando ou atender a um pedido seu.</p><p>Só sai do app o que você compartilhar, como uma imagem ou um código. Se você ativar <b>Amigos</b>, quem você aceitar vê as suas semanas seguidas e o que mais você deixar marcado. Peso, medidas, fotos do corpo, dieta e percursos nunca entram.</p><p>Para apagar tudo, vá em Ajustes, Sua conta, <b>Excluir minha conta</b>.</p>',
+ a:[['lg','Ler a política completa']],s:'seguranca dados privado excluir apagar conta lgpd fotos corpo',j:['salvos','amigos','senha']}
 };
 
 /* =====================================================================
@@ -10579,7 +10648,7 @@ const AC={
   leve:[1,()=>{fora();LV.abre('d')}],volta:[1,()=>{fora();LV.abre('r')}],  editar:[1,()=>{fora();if(T==='_p')navGo('treino');openEd()}],divs:[1,()=>{fora();$('#dvm').click()}],
   treino:[1,()=>{fora();navGo('treino')}],cardio:[1,()=>{fora();navGo('cardio')}],imagens:[1,()=>{fora();galOpen()}],
   evolucao:[1,()=>painelEm('e')],musculos:[1,()=>painelEm('g')],calendario:[1,()=>painelEm('c')],
-  perfil:[1,()=>perfilEm('p')],corpo:[1,()=>perfilEm('b','#pxp')],kcal:[1,()=>dietaEm('#pfcal')],dieta:[1,()=>dietaEm()],produto:[1,()=>dietaEm('#dim')],cardapio:[1,()=>dietaEm('#dip')],leitura:[1,()=>perfilEm('b')],carga:[0,()=>ferAbre('carga')],bat:[0,()=>ferAbre('bat')],prot:[1,()=>dietaEm()],meta:[1,()=>perfilEm('d','[data-pf=dias]')],
+  perfil:[1,()=>perfilEm('p')],amigos:[1,()=>perfilEm('a')],corpo:[1,()=>perfilEm('b','#pxp')],kcal:[1,()=>dietaEm('#pfcal')],dieta:[1,()=>dietaEm()],produto:[1,()=>dietaEm('#dim')],cardapio:[1,()=>dietaEm('#dip')],leitura:[1,()=>perfilEm('b')],carga:[0,()=>ferAbre('carga')],bat:[0,()=>ferAbre('bat')],prot:[1,()=>dietaEm()],meta:[1,()=>perfilEm('d','[data-pf=dias]')],
   desc:[0,()=>aj(RC.m()==='n'?'crono':'desc')],aviso:[0,()=>aj(RC.m()==='n'?'crono':'aviso')],ajustes:[0,()=>aj('root')],
   backup:[0,()=>{aj('root');const b=$('#bko');b.scrollIntoView({block:'center'});b.focus({preventScroll:true})}],
   conta:[0,()=>{fora();openAuth('up')}],entrar:[0,()=>{fora();openAuth('in')}],pr_treino:[0,pratica('treino')],pr_ficha:[0,pratica('ficha')],pr_dieta:[0,pratica('dieta')],pr_painel:[0,pratica('painel')],pr_perfil:[0,pratica('perfil')],pr_cardio:[0,pratica('cardio')],apk:[0,()=>{fora();apdBaixa()}],lg:[0,()=>lgAbre('privacidade')]};
@@ -12004,6 +12073,263 @@ try{localStorage.removeItem('fer_prot')}catch(e){}
 window.diUpd=aba;window.diMt=()=>dd().mt;if(VIS()&&!document.getElementById('dih'))pfRender();else aba();
 return{abre,volta,dd,muda,cD,cP,metas,cam,achou,pi:()=>PI,ir:()=>{perfilN()}}})();
 function perfilN(){document.querySelectorAll('dialog[open]').forEach(d=>d.close());navGo('dieta')}
+
+/* =====================================================================
+   Amigos (Perfil): convite por código, semanas seguidas, treinos da semana e copiar a divisão.
+   O banco nunca mostra os treinos de ninguém: cada app publica um resumo pequeno, só com o que a
+   pessoa escolheu, e os amigos leem esse resumo. As regras estão em supabase/11_amigos.sql.
+   ===================================================================== */
+Object.assign(IK,{gente:'<circle cx="9" cy="8.500" r="3.500"/><path d="M2.800 20c0-3.600 2.700-6 6.200-6s6.200 2.400 6.200 6"/><path d="M15.500 5.300a3.500 3.500 0 0 1 0 6.400M17.300 14.500c2.400.7 3.900 2.700 3.900 5.500"/>',
+ chama:'<path d="M12 3c1 3.500 5 5.500 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .3 1.200 1 2 2 2 0-3-.5-5 1-8z"/>',
+ gmais:'<circle cx="10" cy="8.500" r="3.500"/><path d="M3.500 20c0-3.600 2.800-6 6.500-6 1.500 0 2.900.4 4 1.100M18.500 14v7M15 17.500h7"/>',
+ bloq:'<circle cx="12" cy="12" r="8.500"/><path d="M6 6l12 12"/>'});
+window.AMG=(()=>{
+const D=$('#amd'),DB=$('#amdb'),DH=$('#amdh'),DF=$('#amdf'),X=()=>window.pfX,H=()=>X().H;
+const EMO=['','💪','🔥','👏'],EMN=['','força','fogo','palmas'],LINK=()=>location.origin+location.pathname.replace(/index\.html$/,'');
+const VE=[[1,'cal','Treinos da semana','Os dias em que você treinou e o nome do último treino'],[2,'list','Minhas divisões','Os exercícios, sem as suas observações'],[4,'star','Recordes e conquistas','Os três recordes mais novos, com a carga'],[8,'user','Foto de perfil','']];
+
+/* ---------- o que fica guardado no aparelho: { on, cod, mostra, L, t, v, h } ---------- */
+let RW='',RO={};
+function A(){let r='';try{r=localStorage.getItem('am')||''}catch(e){}if(r!==RW){RW=r;try{RO=JSON.parse(r)||{}}catch(e){RO={}}}return RO}
+function G(o){const n=Object.assign({},A(),o);let t=JSON.stringify(n);try{localStorage.setItem('am',t)}
+  catch(e){/* sem espaço: guarda sem as fotos dos amigos */n.L=n.L&&Object.assign({},n.L,{gente:n.L.gente.map(g=>Object.assign({},g,{av:'',avt:-1}))});t=JSON.stringify(n);try{localStorage.setItem('am',t)}catch(x){}}
+  RO=n;RW=t}
+
+/* ---------- conversa com o banco ---------- */
+async function rpc(f,b){const r=await sbq('rpc/amigos_'+f,{method:'POST',body:b||{}}),t=await r.text();return t?JSON.parse(t):null}
+const falta=e=>!!e&&(e.status===404||e.code==='PGRST202');
+function erro(e){const m=String(e&&e.message||'');
+  if(e instanceof TypeError)return e.status?'O servidor não respondeu agora. Tente de novo daqui a pouco.':'Sem conexão. Tente de novo quando a internet voltar.';
+  if(e&&e.login)return 'Entre de novo na sua conta, em Ajustes.';
+  if(falta(e))return 'Os amigos ainda não foram ligados no servidor. Seus treinos continuam funcionando.';
+  if(/limite de amigos/.test(m))return 'Você já tem 100 amigos, o máximo por enquanto.';
+  if(/limite do outro/.test(m))return 'Essa pessoa não pode receber mais amigos agora.';
+  if(/limite de pedidos/.test(m))return 'Você já mandou muitos pedidos. Espere responderem ou tente amanhã.';
+  if(/limite/.test(m))return 'Muitas mudanças por hoje. Tente de novo amanhã.';
+  return 'Não deu certo agora. Tente de novo mais tarde.'}
+
+/* ---------- o que vem de fora nunca entra na tela sem conferir ---------- */
+const nu=(v,a,b)=>{v=Math.floor(+v);return v>=a&&v<=b?v:0},dt=v=>/^\d{4}-\d\d-\d\d$/.test(v)?v:'',tx=(v,n)=>String(v==null||typeof v==='object'?'':v).slice(0,n).trim(),ar=v=>Array.isArray(v)?v:[],ob=v=>ar(v).filter(x=>x&&typeof x==='object'),
+ foto=v=>typeof v==='string'&&v.length<17000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(v)?v:'',pid=v=>/^[0-9a-f-]{36}$/.test(v)?v:'';
+function limpaR(r){r=r&&typeof r==='object'?r:{};const s=ar(r.sq),c=ar(r.cq),p=ar(r.pr),u=ar(r.ult);
+  return{n:nu(r.n,0,1e5),d0:/^\d{4}-\d\d$/.test(r.d0)?r.d0:'',g:nu(r.g,1,7)||3,sq:[nu(s[0],0,3000),dt(s[1]),nu(s[2],0,3000)],
+    sem:Array.isArray(r.sem)?[dt(r.sem[0]),nu(r.sem[1],0,127)]:null,ult:dt(u[0])&&dt(u[0])<=hoje()?[dt(u[0]),tx(u[1],2),tx(u[2],30)]:null,
+    cq:Array.isArray(r.cq)?[nu(c[0],0,999),nu(c[1],0,999),ar(c[2]).slice(0,3).map(x=>tx(x,20))]:null,
+    pr:Array.isArray(r.pr)?[nu(p[0],0,1e5),ar(p[1]).slice(0,3).map(q=>{q=ar(q);return[tx(q[0],60),Math.min(2000,Math.max(0,+q[1]||0)),nu(q[2],0,1000),dt(q[3])]}).filter(q=>q[0]&&q[2])]:null}}
+function limpaL(o,ant){const av={};ar(ant&&ant.gente).forEach(g=>{av[g.pid]=g});
+  return{gente:ob(o.gente).map(g=>{const p=pid(g.pid),t=+g.avt||0,v=av[p];return{pid:p,nome:tx(g.nome,24)||'Amigo',e:/^[aer]$/.test(g.e)?g.e:'e',avt:t,av:foto(g.av)||(v&&v.avt===t&&!('av' in g)?v.av:''),r:g.e==='a'?limpaR(g.r):null}}).filter(g=>g.pid),
+    reacoes:ob(o.reacoes).map(q=>({nome:tx(q.nome,24)||'Amigo',r:nu(q.r,1,3)||1,d:dt(q.d),t:nu(q.t,0,1e11)})).filter(q=>q.d),
+    minhas:o.minhas&&typeof o.minhas==='object'?o.minhas:{},bloqueados:ob(o.bloqueados).map(b=>({id:pid(b.id),nome:tx(b.nome,24)})).filter(b=>b.id)}}
+
+/* ---------- semana e datas ---------- */
+const seg=()=>wkKey(hoje()),menos=(d,n)=>{const x=pd(d);x.setDate(x.getDate()-n);return iso(x)};
+/* a sequência vale enquanto a última semana completa for esta ou a passada */
+const seguidas=r=>r.sq[1]&&r.sq[1]>=menos(seg(),7)?r.sq[0]:0,sem_=n=>n===1?'semana':'semanas',plu=(n,a,b)=>n+' '+(n===1?a:b);
+function quando(d){const n=Math.round((pd(hoje())-pd(d))/864e5);return n<=0?'hoje':n===1?'ontem':n<=30?'há '+n+' dias':'em '+pd(d).toLocaleDateString('pt-BR',{day:'numeric',month:'long',...(d.slice(0,4)===hoje().slice(0,4)?{}:{year:'numeric'})})}
+
+/* =====================================================================
+   O meu resumo: o que os meus amigos recebem
+   ===================================================================== */
+const hs=t=>{let a=5381,b=52711;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=(a*33)^c;b=(b*31)^c}return (a>>>0).toString(36)+(b>>>0).toString(36)};
+let PRk='',PRv=[];
+/* os três recordes mais novos, um por exercício */
+function recs(k){if(PRk===k)return PRv;const E={};
+  const p=(d,e,kg,r)=>{d=typeof d==='string'&&d.charAt(4)==='-'?d.slice(0,10):ndG(d);kg=parseFloat(String(kg==null?'':kg).replace(',','.'))||0;r=parseFloat(String(r==null?'':r).replace(',','.'));if(!dt(d)||d>hoje()||!e||!(r>0))return;
+    const v=e1(kg,r,e),x=(E[e]=E[e]||{});if(!x[d]||v>x[d][0])x[d]=[v,kg,r]};
+  J('hist',[]).forEach(v=>p(v[0],v[2],v[5],v[6]));J('pend',[]).flat().forEach(r=>p(r.data,r.exercicio,r.peso,r.reps));
+  const L=[];Object.keys(E).forEach(e=>{let b=-1,u=null;Object.keys(E[e]).sort().forEach((d,i)=>{const x=E[e][d];if(x[0]>b+1e-9){if(i)u=[String(e).slice(0,60),x[1],Math.floor(x[2]),d];b=x[0]}});if(u)L.push(u)});
+  PRk=k;return PRv=L.sort((a,b)=>a[3]<b[3]?1:a[3]>b[3]?-1:0).slice(0,3)}
+function resumo(m){const s=X().stats(),h=hoje(),w=seg(),o={v:1,n:s.sess,d0:s.first.slice(0,7),g:s.goal},dias=new Set([...Object.keys(s.day),...Object.keys(s.cdd)].filter(d=>d<=h));
+  let mask=0,q=0;for(let i=0;i<7;i++)if(dias.has(menos(w,-i))){mask|=1<<i;q++}
+  o.sq=[s.streak,s.streak?(q>=s.goal?w:menos(w,7)):'',s.best];
+  if(m&1){o.sem=[w,mask];const d=[...dias].sort().pop();
+    if(d&&s.day[d]){let t='';J('pend',[]).flat().forEach(r=>{if(r.data===d)t=r.treino});if(!t)J('hist',[]).forEach(v=>{if((String(v[0]).charAt(4)==='-'?String(v[0]).slice(0,10):ndG(v[0]))===d)t=String(v[1]||'')});
+      const I=treinoInfo(t);o.ult=[d,String(I.T||'').slice(0,2),I.nome==='Histórico'?'Treino':String(I.nome||'Treino').slice(0,30)]}
+    else if(d){const c=(window.cdMap?cdMap()[d]:null)||[];o.ult=[d,'',c[0]?String(cdName(c[0])).slice(0,30):'Cardio']}}
+  if(m&4){const L=X().ach();o.cq=[L.filter(a=>a.ok).length,L.length,L.filter(a=>a.ok).sort((a,b)=>b.ts-a.ts||b.n-a.n).slice(0,3).map(a=>a.id)];o.pr=[s.prs,recs(s.sig)]}
+  return o}
+/* as divisões, com a que está em uso na frente. As observações não vão */
+function divs(m){if(!(m&2))return [];const at=DV(),L=[];let n=0;
+  for(const d of [at,...P.divs.filter(x=>x!==at)].slice(0,20)){if(!d||!d.treinos.some(w=>w.ex.length))continue;
+    const a=JSON.parse(compact({nome:d.nome,treinos:d.treinos.map(w=>({k:w.k,n:w.n,ex:w.ex.map(e=>{const x=[...e];if(x.length>3)x[3]='';return x})}))}));if(+d.dias>0)a.splice(1,0,+d.dias);
+    const t=JSON.stringify(a);n+=new Blob([t]).size+(t.match(/[,:]/g)||[]).length+4;if(n>56000)break;L.push(a)}
+  return L}
+let MNk='',MNv='';
+async function mini(m){if(!(m&8))return ['',0];let i='';try{i=localStorage.getItem('pf_av')||''}catch(e){}if(!i)return ['',0];const k=hs(i);if(MNk===k)return [MNv,parseInt(k.slice(0,8),36)];
+  try{const im=new Image();im.src=i;await im.decode();const c=document.createElement('canvas');c.width=c.height=112;c.getContext('2d').drawImage(im,0,0,112,112);let q=.82,u;do{u=c.toDataURL('image/jpeg',q);q-=.15}while(u.length>15000&&q>.2);MNv=foto(u);MNk=k}catch(e){return ['',0]}
+  return [MNv,parseInt(k.slice(0,8),36)]}
+async function monta(m){const a=await mini(m);return{nome:String(J('nome','')||'').trim().slice(0,24),resumo:resumo(m),divs:divs(m),av:a[0]||null,avt:a[1]}}
+const marcas=o=>({n:hs(o.nome),r:hs(JSON.stringify(o.resumo)),d:hs(JSON.stringify(o.divs)),a:String(o.avt)});
+/* manda só o que mudou desde a última vez */
+let PB=false;
+async function publica(){const a=A();if(PB||!SS||a.on!==1||navigator.onLine===false)return;const u=SS.uid;PB=true;
+  try{const o=await monta(a.mostra),h=marcas(o),v=a.h||{},d={};
+    if(h.n!==v.n&&o.nome)d.nome=o.nome;if(h.r!==v.r)d.resumo=o.resumo;if(h.d!==v.d)d.divs=o.divs;if(h.a!==v.a){d.av=o.av;d.avt=o.avt}
+    if(!Object.keys(d).length)return;const r=await rpc('publicar',{d});if(!SS||SS.uid!==u)return;
+    if(r)G({h,cod:r.codigo,mostra:r.mostra});else{G({on:0,L:null,h:null});pinta()}}
+  catch(e){}finally{PB=false}}
+
+/* =====================================================================
+   Buscar a lista
+   ===================================================================== */
+let BUS=null,ERR='';
+/* nova: depois de mudar algo. Uma busca que já estava a caminho traria a lista de antes da mudança */
+function busca(nova){if(BUS)return nova?BUS.then(()=>busca()):BUS;if(!SS)return Promise.resolve(false);const u=SS.uid;
+  BUS=(async()=>{try{const a=A(),f={};ar(a.L&&a.L.gente).forEach(g=>{if(g.av)f[g.pid]=g.avt});
+      const o=await rpc('lista',{fotos:f});if(!SS||SS.uid!==u)return false;ERR='';
+      if(!o){G({on:0,L:null,h:null,cod:'',t:Date.now(),no:0});return true}
+      const L=limpaL(o,a.L),ac=ar(a.L&&a.L.gente).filter(g=>g.e==='e'&&L.gente.some(x=>x.pid===g.pid&&x.e==='a'));
+      const eu=o.eu||{};G({on:1,cod:tx(eu.codigo,8),mostra:nu(eu.mostra,0,15),L,t:Date.now(),no:0});
+      if(ac.length&&!TR.on)toast(ac.length===1?ac[0].nome+' aceitou seu pedido de amizade.':ac.length+' pessoas aceitaram seu pedido de amizade.');return true}
+    catch(e){if(falta(e))G({no:Date.now()});ERR=erro(e);return false}finally{BUS=null}})();
+  return BUS}
+const aberta=()=>T==='_p'&&!!document.querySelector('#main .pf[data-pg=a]');
+/* novidades: pedidos esperando resposta e reações ainda não vistas */
+function novos(){const a=A();if(!SS||a.on!==1||!a.L)return 0;return a.L.gente.filter(g=>g.e==='r').length+a.L.reacoes.filter(q=>q.t>(a.v||0)).length}
+function ponto(){const b=document.querySelector('.pfgm [data-pgt=a]');if(b){const n=novos();b.classList.toggle('nv',n>0);if(n)b.setAttribute('aria-label','Amigos, '+plu(n,'novidade','novidades'));else b.removeAttribute('aria-label')}try{navSync()}catch(e){}}
+/* chamada quando o app abre, volta para a frente, registra um treino ou guarda o plano */
+let ST=0;
+function sinc(){clearTimeout(ST);ST=setTimeout(async()=>{if(!SS||navigator.onLine===false)return;const c=J('am_c',null);
+    if(c&&c.c){if(TR.on||ocupado())return sinc();localStorage.removeItem('am_c');if(Date.now()-c.t<864e5)await convite(c.c);return}
+    const a=A();if(a.no&&Date.now()-a.no<864e5)return;
+    if(a.on===undefined||a.on===1&&Date.now()-(a.t||0)>6e5){if(await busca()){if(aberta())pinta();else ponto()}}
+    /* só publica com o histórico e o plano da conta já baixados: um aparelho parado há dias não manda dados velhos */
+    if(A().on===1&&PXT&&Date.now()-J('histT',0)<9e5)publica()},3500)}
+
+/* =====================================================================
+   A aba
+   ===================================================================== */
+const letra=n=>esc(((n.match(/[A-Za-zÀ-ÿ0-9]/)||['•'])[0]).toUpperCase()),rosto=(av,n,c)=>'<span class="amf'+(c?' '+c:'')+'" aria-hidden="true">'+(av?'<img src="'+av+'" alt="">':letra(n))+'</span>',
+ codF=c=>'AM-'+c.slice(0,4)+'-'+c.slice(4),bt=(k,t,c,i)=>'<button type="button" class="ambt'+(c?' '+c:'')+'" data-am="'+k+'">'+(i?ik(i):'')+'<span>'+t+'</span></button>';
+const NUNCA='<p class="amnv">'+ik('lock')+'<span>Peso, medidas, fotos do corpo, dieta e percursos nunca aparecem para ninguém. E ninguém encontra você pelo nome: só por convite.</span></p>';
+const chaves=m=>'<div class="ls amch"><div class="li" role="group">'+ik('chama')+'<span class="lt"><b>Nome, nível e semanas seguidas</b><small>Aparecem sempre</small></span></div>'+VE.map(v=>'<label class="li">'+ik(v[1])+'<span class="lt"><b>'+v[2]+'</b>'+(v[3]?'<small>'+v[3]+'</small>':'')+'</span><input type="checkbox" role="switch" class="sw0" data-amv="'+v[0]+'"'+(m&v[0]?' checked':'')+'></label>').join('')+'</div>';
+let OP=15;
+function html(){
+  if(!SBOK||!SS)return '<section class="pfk2 amca"><h2>Treine com seus amigos</h2><p>Veja quantas semanas seguidas eles estão treinando, reaja aos treinos e copie a divisão que quiser. Para isso, você precisa de uma conta.</p><div class="amb2">'+bt('conta','Criar minha conta')+bt('entrar','Já tenho conta','b')+'</div></section>';
+  const a=A(),L=a.L;
+  if(a.on===1&&L)return lista(a,L);
+  if(ERR&&a.on===undefined)return '<section class="pfk2 amca"><h2>Treine com seus amigos</h2><p role="status">'+esc(ERR)+'</p>'+bt('denovo','Tentar de novo','b')+'</section>';
+  if(a.on===undefined)return '<section class="pfk2 amca" aria-busy="true"><h2>Treine com seus amigos</h2><p role="status">Carregando…</p></section>';
+  return '<section class="pfk2 amca"><h2>Treine com seus amigos</h2><p>Adicione amigos por convite, veja quantas semanas seguidas eles estão treinando e copie a divisão que quiser.</p></section><h3 class="lsh">O que seus amigos vão ver</h3>'+chaves(OP)+NUNCA+bt('ligar','Ativar amigos')+'<p class="hint amtm">Dá para mudar ou desligar quando quiser. <button type="button" class="lnk" data-lg="amigos">Como funciona a privacidade</button></p>'}
+function linha(g){const n=seguidas(g.r),u=g.r.ult;
+  return '<button type="button" class="ampe" data-am="ver|'+g.pid+'">'+rosto(g.av,g.nome)+'<span class="lt"><b>'+esc(g.nome)+'</b><small>'+(u?esc(u[2]||'Treino')+', '+quando(u[0]):'Nível '+X().level(g.r.n).n+', '+X().level(g.r.n).name)+'</small></span>'
+    +'<span class="amsq'+(n?'':' z')+'">'+ik('chama')+'<b>'+n+'</b><small>'+sem_(n)+'<span class="vo"> '+(n===1?'seguida':'seguidas')+'</span></small></span></button>'}
+function lista(a,L){const R=L.gente.filter(g=>g.e==='r'),F=L.gente.filter(g=>g.e==='a').sort((x,y)=>((y.r.ult||[''])[0]).localeCompare((x.r.ult||[''])[0])||x.nome.localeCompare(y.nome,'pt-BR')),E=L.gente.filter(g=>g.e==='e'),Q=L.reacoes.slice(0,4);let h='';
+  if(ERR)h+='<p class="amav" role="status">'+esc(ERR)+' Mostrando o que foi carregado antes.</p>';
+  if(R.length)h+='<section class="pfk2 ampd"><h2>'+(R.length===1?'Pedido de amizade':'Pedidos de amizade')+'</h2>'+R.map(g=>'<div class="ampr">'+rosto(g.av,g.nome)+'<b>'+esc(g.nome)+'</b><span class="amb2">'+bt('nao|'+g.pid,'Recusar<span class="vo"> '+esc(g.nome)+'</span>','b')+bt('sim|'+g.pid,'Aceitar<span class="vo"> '+esc(g.nome)+'</span>')+'</span></div>').join('')+'</section>';
+  if(Q.length)h+='<section class="pfk2 amrq"><h2>Reações aos seus treinos</h2><ul>'+Q.map(q=>'<li'+(q.t>VIS?' class="nv"':'')+'><i aria-hidden="true">'+EMO[q.r]+'</i><span><b>'+esc(q.nome)+'</b> reagiu com '+EMN[q.r]+' ao seu treino '+(quando(q.d)==='hoje'||quando(q.d)==='ontem'?'de '+quando(q.d):quando(q.d).replace(/^há (\d+) dias$/,'de $1 dias atrás').replace(/^em /,'de '))+'</span></li>').join('')+'</ul></section>';
+  h+=F.length?'<section class="pfk2 amls"><div class="amhd"><h2>Amigos</h2><span>'+plu(F.length,'amigo','amigos')+'</span></div>'+F.map(linha).join('')+'</section>'
+    :R.length?'':'<section class="pfk2 amca"><h2>Chame o primeiro amigo</h2><p>Mande o convite. Quando a pessoa aceitar, ela aparece aqui com as semanas seguidas, os treinos e as divisões dela.</p></section>';
+  h+='<section class="pfk2 amcv"><div class="amb2">'+bt('convidar','Convidar','','gmais')+bt('codigo','Tenho um código','b')+'</div><p class="amcd"><span>Seu código <b>'+codF(a.cod)+'</b></span><button type="button" class="pxx" data-am="copiar" aria-label="Copiar meu código">'+ik('copy')+'</button></p></section>';
+  if(E.length)h+='<h3 class="lsh">Esperando resposta</h3><div class="ls">'+E.map(g=>'<div class="li amen">'+rosto('',g.nome,'m')+'<span class="lt"><b>'+esc(g.nome)+'</b></span><button type="button" class="lnk" data-am="cancelar|'+g.pid+'">Cancelar<span class="vo"> pedido para '+esc(g.nome)+'</span></button></div>').join('')+'</div>';
+  return h+'<div class="ls"><button type="button" class="li" data-am="ajustes">'+ik('eye')+'<span class="lt"><b>O que meus amigos veem</b><small>Escolher, trocar o código ou desligar</small></span>'+ik('r')+'</button></div>'}
+let VIS=0,HT_='';
+function pinta(){const e=$('#pfam');if(e&&aberta()){const h=html();if(h!==HT_||!e.firstChild){HT_=h;const f=document.activeElement,k=f&&e.contains(f)&&f.dataset.am;e.innerHTML=h;if(k){const n=[...e.querySelectorAll('[data-am]')].find(x=>x.dataset.am===k);if(n)n.focus({preventScroll:true})}}
+    /* as reações que estão na tela contam como vistas */
+    const a=A();if(a.L&&a.L.reacoes.length&&a.L.reacoes[0].t>(a.v||0))G({v:a.L.reacoes[0].t})}
+  ponto()}
+let AB=0;
+function abre(){VIS=A().v||0;HT_='';pinta();if(!SS||!SBOK)return;if(Date.now()-AB<2e4&&A().on!==undefined&&!ERR)return;AB=Date.now();busca().then(()=>{pinta();if(A().on===1&&PXT&&Date.now()-J('histT',0)<9e5)publica()})}
+async function faz(b,f){if(b)b.disabled=true;try{return await f()}catch(e){toast(erro(e));return undefined}finally{if(b&&b.isConnected)b.disabled=false}}
+const recarrega=async()=>{await busca(true);pinta()},pessoa=p=>((A().L||{}).gente||[]).find(g=>g.pid===p);
+
+/* ---------- ligar ---------- */
+async function pedeNome(){let n=String(J('nome','')||'').trim();if(n)return n;
+  n=await ask({t:'Como seus amigos chamam você?',inp:'Seu nome',max:24,ok:'Continuar',need:'Escreva um nome para continuar.',ic:'user'});if(!n)return '';n=n.trim().slice(0,24);S('nome',n);const i=$('#nome');if(i)i.value=n;return n}
+async function ligar(m){if(!await pedeNome())return false;const u=SS.uid,o=await monta(m),r=await rpc('publicar',{d:Object.assign({ligar:true,mostra:m},o)});if(!SS||SS.uid!==u)return false;
+  G({on:1,cod:r.codigo,mostra:r.mostra,h:marcas(o),v:Math.floor(Date.now()/1000)});await busca(true);return true}
+
+/* ---------- convite ---------- */
+async function convidar(){const c=A().cod,url=LINK()+'#a='+c,t='Me adiciona no Treino para a gente acompanhar os treinos um do outro';
+  if(navigator.share){try{await navigator.share({title:'Convite de amizade',text:t+':',url});return}catch(e){if(e.name==='AbortError')return}}
+  copiar(t+': '+url,'Convite copiado. Cole no WhatsApp.','Copie o convite:')}
+const codDe=t=>{t=String(t||'');const m=t.match(/#a=([A-Za-z0-9-]{8,14})/);const s=(m?m[1]:t).toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^AM(?=.{8}$)/,'');return /^[2-9A-HJ-NP-Z]{8}$/.test(s)?s:''};
+async function digitar(){const t=await ask({t:'Adicionar amigo',x:'Cole o link do convite ou digite o código que a pessoa mandou.',inp:'Código do amigo',ph:'AM-XXXX-XXXX',max:300,ok:'Procurar',need:'Digite o código do convite.',ic:'gmais'});if(!t)return;
+  if(/^\s*TR-|#d=|\/d\//i.test(t))return fromCode(t);const c=codDe(t);if(!c)return toast('Esse código não parece certo. Ele tem 8 letras e números depois do AM.');return convite(c)}
+async function convite(c){c=codDe(c);if(!c)return toast('Convite inválido. Peça para a pessoa mandar de novo.');
+  if(!SS||!SBOK){S('am_c',{c,t:Date.now()});const r=await ask({t:'Convite de amizade',x:'Para adicionar quem mandou este link, entre na sua conta ou crie uma. O convite fica guardado até lá.',ok:'Criar minha conta',mid:'Já tenho conta',no:'Agora não',ic:'gmais'});
+    if(r===true)openAuth('up');else if(r==='mid')openAuth('in');else localStorage.removeItem('am_c');return}
+  showLd('Procurando o convite…','Só um instante');let o,er='';try{o=await rpc('buscar',{c})}catch(e){er=erro(e)}finally{hideLd()}
+  if(er){if(navigator.onLine===false)S('am_c',{c,t:Date.now()});return toast(er)}
+  if(!o)return toast('Convite não encontrado. A pessoa pode ter trocado o código: peça um novo.');
+  const nm=tx(o.nome,24)||'Essa pessoa';if(o.e==='eu')return toast('Este é o seu próprio convite. Mande para um amigo.');if(o.e==='a'){irAba();recarrega();return toast('Você e '+nm+' já são amigos.')}if(o.e==='e'){irAba();recarrega();return toast('Pedido já enviado. Falta '+nm+' aceitar.')}
+  const liga=A().on!==1,av=foto(o.av),r=await ask({t:o.e==='r'?nm+' quer ser seu amigo':'Adicionar '+nm+'?',x:(av?'<img class="amcf" src="'+av+'" alt="">':'')+(o.e==='r'?'Aceitando, vocês passam a ver o resumo de treino um do outro.':nm==='Essa pessoa'?'O pedido vai para ela aceitar.':'O pedido vai para '+esc(nm)+' aceitar.')
+      +(liga?' Seus amigos vão ver seu nome, sua foto de perfil, as semanas seguidas, os treinos da semana, as divisões e os recordes. Peso, medidas e fotos do corpo, nunca. Você muda isso no Perfil, em Amigos.':''),ok:o.e==='r'?'Aceitar':'Enviar pedido',ic:av?'':'gmais'});if(!r)return;
+  await faz(null,async()=>{if(A().on!==1){await busca();if(A().on!==1&&!await ligar(15))return}
+    const z=await rpc('pedir',{c});await busca(true);irAba();toast(!z?'Convite não encontrado. Peça um novo.':z.e==='a'?'Você e '+nm+' agora são amigos.':'Pedido enviado. Quando '+nm+' aceitar, aparece aqui.')})}
+function irAba(){document.querySelectorAll('dialog[open]').forEach(d=>d.close());AB=Date.now();navGo('perfil');pfPg('a')}
+
+/* =====================================================================
+   O perfil de um amigo
+   ===================================================================== */
+let QM=null,DVA=[];
+function perfil(g,V){const r=g.r,L=X().level(r.n),n=seguidas(r),W=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'],me=!!g.eu,q=!me&&(A().L.minhas||{})[g.pid],mr=q&&r.ult&&q[0]===r.ult[0]?q[1]:0;
+  let h='<div class="amtp">'+rosto(g.av,g.nome,'g')+'<div><p class="amn">'+esc(g.nome)+'</p><p>Nível '+L.n+', '+L.name+'<br>'+plu(r.n,'treino registrado','treinos registrados')+(r.d0?', desde '+pd(r.d0+'-01').toLocaleDateString('pt-BR',{month:'long',year:'numeric'}):'')+'</p></div></div>';
+  h+='<section class="amst'+(n?'':' z')+'"><div class="amsn">'+ik('chama')+'<b>'+n+'</b><span>'+sem_(n)+'<br>'+(n===1?'seguida':'seguidas')+'</span></div>'
+    +(r.sem?'<div class="wd7" role="img" aria-label="Dias treinados nesta semana: '+(W.filter((x,i)=>r.sem[0]===seg()&&r.sem[1]>>i&1).join(', ').toLowerCase()||'nenhum ainda')+'">'+W.map((x,i)=>{const on=r.sem[0]===seg()&&r.sem[1]>>i&1,d=menos(seg(),-i);return '<div class="'+(on?'on':d>hoje()?'ft':'')+(d===hoje()?' hj':'')+'"><span>'+x.charAt(0)+'</span><i>'+(on?ik('ok'):+d.slice(8))+'</i></div>'}).join('')+'</div>':'')
+    +'<p>'+(n?'':r.sq[2]?'A sequência parou, mas dá para começar outra. ':'Ainda sem uma semana completa. ')+'Meta: '+plu(r.g,'dia','dias')+' de treino por semana.'+(r.sq[2]>n?' Melhor sequência: '+plu(r.sq[2],'semana','semanas')+'.':n>1?' É a melhor sequência até hoje.':'')+'</p></section>';
+  if(r.ult)h+='<section class="pfk2 amul"><h3>Último treino</h3><p><b>'+esc(r.ult[2]||'Treino')+'</b>, '+quando(r.ult[0])+'</p>'+(me?'':'<div class="amem" role="group" aria-label="Reagir a este treino">'+[1,2,3].map(i=>'<button type="button" data-am="reagir|'+i+'" aria-pressed="'+(mr===i)+'" aria-label="Reagir com '+EMN[i]+'">'+EMO[i]+'</button>').join('')+'</div>')+'</section>';
+  if(V===null)h+='<p class="hint" role="status">Carregando as divisões…</p>';else if(V===false)h+='<p class="amav" role="status">Sem conexão para carregar as divisões. '+'<button type="button" class="lnk" data-am="ver|'+g.pid+'">Tentar de novo</button></p>';
+  else if(DVA.length)h+='<section class="pfk2 amdv"><h3>Divisões de treino</h3>'+DVA.map((d,i)=>'<div class="amdi"><p><b>'+esc(d.nome)+'</b>'+(i===0&&DVA.length>1?'<em>Em uso</em>':'')+'<small>'+esc(d.treinos.map(w=>w.n).join(', '))+'</small></p><details><summary>Ver os exercícios</summary>'+d.treinos.map(w=>'<h4>'+esc(w.k)+' <span>'+esc(w.n)+'</span></h4><ul>'+w.ex.map(e=>'<li><span>'+esc(e[0])+'</span><b>'+e[1]+' × '+esc(e[2])+'</b></li>').join('')+'</ul>').join('')+'</details>'+(me?'':bt('levar|'+i,'Copiar esta divisão',i?'b':'','down'))+'</div>').join('')+'</section>';
+  if(r.pr&&r.pr[1].length)h+='<section class="pfk2 amrc"><h3>Recordes mais novos</h3><ul>'+r.pr[1].map(p=>'<li><span>'+esc(p[0])+'<small>'+(p[3]?quando(p[3]).replace(/^./,c=>c.toUpperCase()):'')+'</small></span><b>'+(p[1]>0?fx(p[1])+' kg'+(ajud(p[0])?' de ajuda':'')+' × '+p[2]:p[2]+' reps')+'</b></li>').join('')+'</ul></section>';
+  if(r.cq){const T_=X().ach(),B=r.cq[2].map(id=>T_.find(a=>a.id===id)).filter(Boolean);h+='<section class="pfk2 amcq"><h3>Conquistas <span>'+r.cq[0]+' de '+T_.length+'</span></h3>'+(B.length?'<ul>'+B.map(a=>'<li>'+H().ic(H().IC[a.i],22)+'<span><b>'+esc(a.t)+'</b><small>'+esc(a.d)+'</small></span></li>').join('')+'</ul>':'')+'</section>'}
+  if(!me)h+='<div class="ls amfm"><button type="button" class="li" data-am="desfazer">'+ik('x')+'<span class="lt"><b>Desfazer amizade</b></span></button><button type="button" class="li bad" data-am="bloquear">'+ik('bloq')+'<span class="lt"><b>Bloquear</b><small>A pessoa não é avisada e não encontra mais você.</small></span></button></div>';
+  return h}
+function lerDivs(v){return ar(v).slice(0,20).map(a=>{try{const nd=typeof a[1]==='number'?a[1]:0;return cleanDiv({v:1,nome:a[0],dias:nd,treinos:a.slice(1).filter(Array.isArray).map(w=>({k:w[0],n:w[1],ex:w[2]}))})}catch(e){return null}}).filter(d=>d&&d.treinos.some(w=>w.ex.length))}
+function janela(t,h){DH.textContent=t;DB.innerHTML=h;DF.hidden=true;if(!D.open){D.showModal();DB.scrollTop=0;DH.focus({preventScroll:true})}}
+async function ver(p){const g=pessoa(p);if(!g||g.e!=='a')return recarrega();QM=g;DVA=[];janela('Perfil',perfil(g,null));if(!D.dataset.p||D.dataset.p!==p)DB.scrollTop=0;D.dataset.p=p;
+  let o,ok=true;try{o=await rpc('ver',{p})}catch(e){ok=false}if(!D.open||D.dataset.p!==p||QM!==g)return;
+  if(ok&&!o){D.close();await recarrega();return toast('Vocês não são mais amigos.')}
+  if(ok){const r=limpaR(o.r);QM=Object.assign({},g,{nome:tx(o.nome,24)||g.nome,av:foto(o.av),r});DVA=lerDivs(o.divs)}
+  const y=DB.scrollTop;DB.innerHTML=perfil(QM,ok?true:false);DB.scrollTop=y}
+async function levar(i,b){const d=DVA[i];if(!d)return;const ne=d.treinos.reduce((a,w)=>a+w.ex.length,0),nm=QM.nome,ig=P.divs.some(x=>x.nome===d.nome);
+  const r=await ask({t:'Copiar “'+d.nome+'”?',x:'São '+plu(d.treinos.length,'treino','treinos')+' com '+plu(ne,'exercício','exercícios')+'. Ela entra na sua lista de divisões'+(FRESH0()?'.':', e a que você usa hoje continua guardada.'),ok:'Copiar e usar agora',mid:FRESH0()?'':'Só guardar na lista',ic:'down'});if(!r)return;
+  const n=JSON.parse(JSON.stringify(d));if(ig)n.nome=(d.nome.slice(0,Math.max(4,36-nm.length))+' de '+nm).slice(0,40);const usa=r===true;if(usa)D.close();divPoe(n,usa);if(usa)navGo('treino');toast(usa?'Divisão copiada e em uso: '+n.nome:'Divisão guardada na sua lista: '+n.nome)}
+async function reagir(i){const g=QM,L=A().L;if(!g||!g.r.ult)return;const at=L.minhas[g.pid],novo=at&&at[0]===g.r.ult[0]&&at[1]===i?0:i,M=Object.assign({},L.minhas);if(novo)M[g.pid]=[g.r.ult[0],novo];else delete M[g.pid];
+  const mostra=v=>DB.querySelectorAll('.amem button').forEach((b,k)=>b.setAttribute('aria-pressed',String(v===k+1)));mostra(novo);
+  try{if(!await rpc('reagir',{p:g.pid,r:novo}))throw new Error('x');G({L:Object.assign({},A().L,{minhas:M})});if(novo)toast(EMO[novo]+' enviado para '+g.nome+'.')}catch(e){mostra(at&&at[0]===g.r.ult[0]?at[1]:0);toast(erro(e))}}
+
+/* ---------- o que meus amigos veem ---------- */
+function ajustes(){const a=A(),B=a.L.bloqueados;D.dataset.p='';QM=null;
+  janela('O que meus amigos veem',chaves(a.mostra)+NUNCA+'<div class="ls"><button type="button" class="li" data-am="eu">'+ik('eye')+'<span class="lt"><b>Ver como meus amigos me veem</b></span>'+ik('r')+'</button><button type="button" class="li" data-am="trocar">'+ik('shuf')+'<span class="lt"><b>Trocar meu código</b><small>O convite antigo para de funcionar. As amizades continuam.</small></span></button></div>'
+    +(B.length?'<h3 class="lsh">Bloqueados</h3><div class="ls">'+B.map(b=>'<div class="li amen">'+rosto('',b.nome,'m')+'<span class="lt"><b>'+esc(b.nome)+'</b></span><button type="button" class="lnk" data-am="liberar|'+b.id+'">Desbloquear<span class="vo"> '+esc(b.nome)+'</span></button></div>').join('')+'</div>':'')
+    +'<div class="ls"><button type="button" class="li bad" data-am="desligar">'+ik('out')+'<span class="lt"><b>Desligar amigos</b><small>Apaga as amizades e o que eles viam. Seus treinos continuam iguais.</small></span></button></div>')}
+let MU=0;
+async function muda(i){const v=+i.dataset.amv;if(!D.open){OP=i.checked?OP|v:OP&~v;return}
+  const a=A(),m=i.checked?a.mostra|v:a.mostra&~v,k=++MU;G({mostra:m});
+  try{const o=await monta(m),r=await rpc('publicar',{d:Object.assign({mostra:m},o)});if(k!==MU)return;if(!r){D.close();G({on:0,L:null});return pinta()}G({h:marcas(o),mostra:r.mostra});toast(i.checked?'Seus amigos agora veem isso.':'Escondido dos seus amigos.')}
+  catch(e){if(k!==MU)return;G({mostra:a.mostra});i.checked=!i.checked;toast(erro(e))}}
+
+/* ---------- toques ---------- */
+async function toque(b){const [k,v]=b.dataset.am.split('|');
+  if(k==='conta')return openAuth('up');if(k==='entrar')return openAuth('in');
+  if(k==='denovo'){ERR='';AB=0;HT_='';pinta();return abre()}
+  if(k==='ligar')return faz(b,async()=>{if(await ligar(OP)){HT_='';pinta();toast('Pronto. Agora mande o convite para um amigo.')}});
+  if(k==='convidar')return convidar();if(k==='codigo')return digitar();if(k==='copiar')return copiar(codF(A().cod),'Código copiado: '+codF(A().cod)+'.','Seu código:');
+  if(k==='sim')return faz(b,async()=>{const g=pessoa(v),ok=await rpc('aceitar',{p:v});await recarrega();toast(ok?'Você e '+(g?g.nome:'essa pessoa')+' agora são amigos.':'Esse pedido não existe mais.')});
+  if(k==='nao')return faz(b,async()=>{await rpc('remover',{p:v});await recarrega();toast('Pedido recusado. A pessoa não é avisada.')});
+  if(k==='cancelar')return faz(b,async()=>{await rpc('remover',{p:v});await recarrega();toast('Pedido cancelado.')});
+  if(k==='ver')return ver(v);if(k==='levar')return levar(+v,b);if(k==='reagir')return reagir(+v);if(k==='ajustes')return ajustes();
+  if(k==='eu'){const m=A().mostra,o=await monta(m);QM={eu:1,pid:'',nome:o.nome||'Você',av:o.av||'',r:limpaR(JSON.parse(JSON.stringify(o.resumo)))};DVA=lerDivs(o.divs);D.dataset.p='eu';janela('Como amigos veem você',perfil(QM,true));DB.scrollTop=0;return}
+  if(k==='desfazer'){const g=QM;if(!await ask({t:'Desfazer a amizade com '+g.nome+'?',x:'Vocês deixam de ver os treinos um do outro. A pessoa não é avisada. O que você copiou continua com você.',ok:'Desfazer',bad:true,ic:'x'}))return;
+    return faz(b,async()=>{await rpc('remover',{p:g.pid});D.close();await recarrega();toast('Amizade desfeita.')})}
+  if(k==='bloquear'){const g=QM;if(!await ask({t:'Bloquear '+g.nome+'?',x:'A amizade acaba e a pessoa não consegue mais encontrar você nem mandar pedidos. Ela não é avisada.',ok:'Bloquear',bad:true,ic:'bloq'}))return;
+    return faz(b,async()=>{await rpc('bloquear',{p:g.pid});D.close();await recarrega();toast(g.nome+' foi bloqueado.')})}
+  if(k==='liberar')return faz(b,async()=>{await rpc('desbloquear',{i:v});await busca(true);ajustes();pinta();toast('Desbloqueado. Para voltar a ser amigo, é preciso um convite novo.')});
+  if(k==='trocar'){if(!await ask({t:'Trocar o código?',x:'Quem tiver o convite antigo não consegue mais usar. Seus amigos de agora continuam.',ok:'Trocar',ic:'shuf'}))return;
+    return faz(b,async()=>{const c=await rpc('novo_codigo');if(c)G({cod:tx(c,8)});HT_='';pinta();toast('Código novo: '+codF(A().cod))})}
+  if(k==='desligar'){if(!await ask({t:'Desligar amigos?',x:'Seus amigos deixam de ver você, e as amizades, os pedidos e as reações são apagados. Para voltar, vocês precisam se adicionar de novo.',ok:'Desligar',bad:true,ic:'out'}))return;
+    return faz(b,async()=>{await rpc('desligar');G({on:0,L:null,h:null,cod:''});OP=15;D.close();HT_='';pinta();toast('Amigos desligado. Ninguém mais vê seus treinos.')})}}
+const clica=e=>{const b=e.target.closest('[data-am]');if(b)toque(b)},troca=e=>{const i=e.target.closest('[data-amv]');if(i)muda(i)};
+$('#main').addEventListener('click',clica);D.addEventListener('click',clica);$('#main').addEventListener('change',troca);D.addEventListener('change',troca);
+$('#amdx').onclick=()=>{if(D.dataset.p==='eu')ajustes();else D.close()};D.addEventListener('close',()=>{D.dataset.p='';DB.innerHTML='';QM=null;HT_='';pinta()});
+/* link de convite aberto */
+{const m=location.hash.match(/^#a=([A-Za-z0-9-]{8,14})$/);if(m){history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>convite(m[1]),1200)}}
+/* a aba entra no desenho do Perfil que já existe */
+{const d0=window.pfDraw,p0=window.pfPg;window.pfDraw=function(){d0.apply(this,arguments);const r=document.querySelector('#main .pf .pfgm');if(!r)return;r.insertAdjacentHTML('afterend','<div class="pgs pg-a" id="pfam"></div>');HT_='';if(aberta())abre();else ponto()};
+  window.pfPg=function(p){p0(p);if(p==='a')abre()}}
+if(SS){sinc();ponto()}
+return{html,abre,sinc,novos,pinta,convite,ponto}})();
 
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 proxAuto();render();pend();puxar().then(render).catch(()=>{});reenviar();if(SS)carregarHist(8000).catch(()=>{});
