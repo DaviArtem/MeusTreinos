@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261224224804">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hNJVo/C5MVcUpq1PN/Y+EaswrzcKzJM+hDHmLtFZlRc=' 'sha256-lXl6LnNDLYMvaCTS0wcccsZPU3a5UBdRRkft/8AuIjw=' 'sha256-Qg8nBbNdj98Ma7IMsBpBt+K0BJaZUsOutw5gpi7ri/g=' 'sha256-dOWKLnHECNcttPYjjtgq3OvUSz0rKMcLaoHaiPdmMEw='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src blob: data:; connect-src 'self' blob: data: https://ldgljhfjhnvnutupmodm.supabase.co https://api.pwnedpasswords.com https://raw.githubusercontent.com https://world.openfoodfacts.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="build" content="20261224231024">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hNJVo/C5MVcUpq1PN/Y+EaswrzcKzJM+hDHmLtFZlRc=' 'sha256-lXl6LnNDLYMvaCTS0wcccsZPU3a5UBdRRkft/8AuIjw=' 'sha256-Qg8nBbNdj98Ma7IMsBpBt+K0BJaZUsOutw5gpi7ri/g=' 'sha256-Fu6OZ+HuUXfvkxjFO25j9DlSHpT+rikMQa4rbGtekVs='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src blob: data:; connect-src 'self' blob: data: https://ldgljhfjhnvnutupmodm.supabase.co https://api.pwnedpasswords.com https://raw.githubusercontent.com https://world.openfoodfacts.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f1f4f8" id="thm">
 <script>
@@ -3212,6 +3212,7 @@ html[data-fz="2"] .dimc{grid-template-columns:1fr}
 #die :is(button,.diit):focus-visible,.pg-n :is(button):focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 @media(hover:hover){.diit:hover,.dxdid button:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}.dxdid [aria-pressed=true]:hover{background:var(--card)}}
 .ditl .pxc:not([aria-pressed=true]){background:var(--card);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 18%,transparent)}
+.dihm{display:flex;align-items:center;justify-content:space-between;margin:0 0 6px}.dihm h3{margin:0;font:700 calc(25px*var(--fzh))/1.1 "Barlow Condensed",sans-serif}.d-hist .li::before{left:14px!important}
 
 </style>
 </head>
@@ -10380,7 +10381,7 @@ calorias:{t:'app',q:'As calorias que o app mostra são exatas?',r:'Não. São es
  e:3,a:[['kcal','Ver minhas calorias']],f:['frank05|a fórmula de Mifflin ficou a até 10% do valor medido em mais gente do que as outras.','herr24|o Compêndio de Atividades Físicas, com o gasto médio de cada atividade.','ludlow16|a fórmula da caminhada, com velocidade e altura.'],
  s:'calorias kcal gasto calorico exato certo errado relogio smartwatch conta formula mifflin met',j:['emagrecer','ritmo','cardioapp']},
 dieta:{t:'app',q:'Como planejo o que vou comer?',r:'Na barra de baixo, abra Dieta e monte um cardápio.',
- x:'<p>Escolha os alimentos de cada refeição e os dias da semana. O cardápio aparece pronto em cada dia, e você só marca o que comeu.</p><p>Quer um ponto de partida? <b>Ver um exemplo</b> monta um dia com as porções ajustadas para as suas metas. Troque o que quiser. O que você muda em um dia vale só para ele.</p><p>A lista de compras soma tudo para a semana.</p>',
+ x:'<p>Escolha os alimentos de cada refeição e os dias da semana. O cardápio aparece pronto em cada dia, e você só marca o que comeu.</p><p>Quer um ponto de partida? <b>Ver um exemplo</b> monta um dia com as porções ajustadas para as suas metas. Troque o que quiser. O que você muda em um dia vale só para ele.</p><p>A lista de compras soma tudo para a semana.</p><p>O que você comeu fica guardado sem prazo. Para ver outros meses, toque no calendário, ao lado da data.</p>',
  a:[['cardapio','Abrir o cardápio']],s:'dieta cardapio planejar refeicao comida calorias macros proteina lista compras marmita alimento',j:['produto','proteina','calorias']},
 produto:{t:'app',q:'Como cadastro um produto pelo código de barras?',r:'Na aba Dieta, em Meus produtos, toque em Ler código.',
  x:'<p>Aponte a câmera para as listras. O app busca o produto e preenche calorias, proteína, carboidrato e gordura. Confira com o rótulo e salve.</p><p>A busca usa o Open Food Facts, um banco aberto feito por voluntários. Muitos produtos brasileiros ainda não estão lá, e algum número pode estar errado. Se não achar, copie o rótulo uma vez: na próxima leitura, o app já conhece.</p><p>A câmera não abriu? Libere o acesso nas configurações do navegador, tire uma foto do código ou digite os números.</p>',
@@ -11563,7 +11564,7 @@ const dn=t=>new Date(t*864e5).toISOString().slice(0,10),nd=d=>Math.round(Date.pa
 function planoDe(di,d){const s=sem(d),L=Object.keys(di.pl||{}).filter(i=>di.pl[i].d[s]==='1').sort((a,b)=>(di.pl[b].t||0)-(di.pl[a].t||0));return L[0]||''}
 const novas=()=>REF.map(n=>({n,i:[]})),limpaOk=R=>R.map(r=>({n:r.n,i:r.i.map(x=>[x[0],x[1],x[2]])}));
 /* as refeições de um dia: o que foi anotado, ou o cardápio do dia da semana, ou quatro refeições vazias */
-function dia(di,d){const x=di.d&&di.d[d];if(x)return{r:x.r,de:'dia'};const p=planoDe(di,d);return p?{r:limpaOk(di.pl[p].r),de:'plano',p}:{r:novas(),de:''}}
+function dia(di,d,velho){const x=di.d&&di.d[d];if(x)return{r:x.r,de:'dia'};if(velho){const h=abreH((di.h||{})[d],di.al);return{r:h||novas(),de:h?'dia':''}}const p=planoDe(di,d);return p?{r:limpaOk(di.pl[p].r),de:'plano',p}:{r:novas(),de:''}}
 function diasTx(s){const n=s.split('').map(Number),t=n.reduce((a,b)=>a+b,0);if(t===7)return'Todos os dias';if(!t)return'Nenhum dia escolhido';if(s==='1111100')return'Segunda a sexta';if(s==='0000011')return'Sábado e domingo';if(s==='1111110')return'Segunda a sábado';
   const L=DS.filter((x,i)=>n[i]).map(x=>x.toLowerCase());const q=(L.length>1?L.slice(0,-1).join(', ')+' e '+L[L.length-1]:L[0]);return q[0].toUpperCase()+q.slice(1)}
 
@@ -11573,17 +11574,25 @@ function lpAl(a){if(!ob(a)||!Array.isArray(a.v))return null;const v=a.v.slice(0,
   const o={n,v:v.map(r3)},m=tx(a.m,40),e=typeof EAN!=='undefined'?EAN.norm(a.e):'';if(m)o.m=m;if(e)o.e=e;if(a.u==='ml')o.u='ml';if(Array.isArray(a.d)&&tx(a.d[0],24)&&nu(a.d[1])>0&&nu(a.d[1])<=3000)o.d=[tx(a.d[0],24),r1(nu(a.d[1]))];if(a.o)o.o=1;if(a.q)o.q=1;if(a.x)o.x=1;o.t=+a.t>0?Math.round(+a.t):0;return o}
 function lpR(R,al,ok){return(Array.isArray(R)?R:[]).filter(ob).slice(0,10).map(r=>({n:tx(r.n,30)||'Refeição',i:(Array.isArray(r.i)?r.i:[]).filter(x=>Array.isArray(x)&&ali(String(x[0]),al)&&nu(x[1])>0&&nu(x[1])<=5000).slice(0,30).map(x=>{const q=[String(x[0]),r1(nu(x[1])),x[2]>=0&&x[2]<9?Math.floor(x[2]):-1];if(ok&&x[3])q.push(1);return q})}))}
 function limpa(x,hj){const o={al:{},pl:{},d:{},h:{}};if(!ob(x))return o;
-  if(ob(x.al))Object.keys(x.al).slice(0,300).forEach(i=>{const a=/^m[a-z0-9]{4,16}$/.test(i)&&lpAl(x.al[i]);if(a)o.al[i]=a});
+  if(ob(x.al))Object.keys(x.al).slice(0,3000).forEach(i=>{const a=/^m[a-z0-9]{4,16}$/.test(i)&&lpAl(x.al[i]);if(a)o.al[i]=a});
   if(ob(x.pl))Object.keys(x.pl).slice(0,12).forEach(i=>{const p=x.pl[i];if(!/^c[a-z0-9]{4,16}$/.test(i)||!ob(p))return;o.pl[i]={n:tx(p.n,30)||'Cardápio',d:/^[01]{7}$/.test(p.d)?p.d:'0000000',r:lpR(p.r,o.al),t:+p.t>0?Math.round(+p.t):0}});
   if(ob(x.d))Object.keys(x.d).filter(d=>DIA.test(d)&&!isNaN(nd(d))).sort().slice(-60).forEach(d=>{if(ob(x.d[d]))o.d[d]={r:lpR(x.d[d].r,o.al,1)}});
-  if(ob(x.h))Object.keys(x.h).filter(d=>DIA.test(d)&&!isNaN(nd(d))).sort().slice(-120).forEach(d=>{const v=x.h[d];if(Array.isArray(v)&&v.length===4&&v.every(q=>nu(q)>=0&&nu(q)<30000))o.h[d]=v.map(q=>Math.round(nu(q)))});
+  /* dia guardado: texto compacto. Lista de 4 números: só os totais (formato das primeiras versões) */
+  if(ob(x.h))Object.keys(x.h).forEach(d=>{if(!DIA.test(d)||isNaN(nd(d)))return;const v=x.h[d];if(typeof v==='string'){if(v&&v.length<9000&&ARQ.test(v))o.h[d]=v}else if(Array.isArray(v)&&v.length===4&&v.every(q=>nu(q)>=0&&nu(q)<30000))o.h[d]=v.map(q=>Math.round(nu(q)))});
   if(ob(x.mt)){const m=x.mt,k=nu(m.k),p=nu(m.p),c=nu(m.c),f=nu(m.f);if(k>=800&&k<=8000&&p>=10&&p<=500&&c>=0&&c<=1500&&f>=0&&f<=500)o.mt={k:Math.round(k),p:Math.round(p),c:Math.round(c),f:Math.round(f)}}
   if(Array.isArray(x.nc))o.nc=x.nc.filter(q=>NC.some(z=>z[0]===q));
   return hj?poda(o,hj):o}
-/* 21 dias com todos os detalhes; antes disso, só os totais de cada dia. Produto apagado some de vez quando ninguém mais usa */
-function poda(o,hj){const lim=dn(nd(hj)-21);Object.keys(o.d).forEach(d=>{if(d>=lim)return;const t=soma(o.d[d].r,o.al,1);if(t[0]>0)o.h[d]=t.map(Math.round);delete o.d[d]});
-  const k=Object.keys(o.h).sort();k.slice(0,Math.max(0,k.length-120)).forEach(d=>{delete o.h[d]});
-  const us={};[...Object.values(o.d),...Object.values(o.pl)].forEach(x=>x.r.forEach(r=>r.i.forEach(i=>{us[i[0]]=1})));Object.keys(o.al).forEach(i=>{if(o.al[i].x&&!us[i])delete o.al[i]});return o}
+/* ---------- histórico sem fim ----------
+   Depois de 21 dias, o que foi comido vira um texto curto, uns 150 bytes por dia: 'nome da refeição>código,gramas,medida ...', com ';' entre refeições.
+   As quatro refeições de sempre viram um número. */
+const ARQ=/^[^<>;]{1,30}>[a-z0-9,. -]*(;[^<>;]{1,30}>[a-z0-9,. -]*)*$/;
+function guarda(R){return R.map(r=>[r.n,r.i.filter(x=>x[3])]).filter(r=>r[1].length).map(([n,L])=>{const k=REF.indexOf(n);return(k>=0?k:n.replace(/[<>;]/g,' ').replace(/^(\d)$/,'$1.'))+'>'+L.map(x=>x[0]+','+x[1]+(x[2]===0?'':','+(x[2]>0?x[2]:'g'))).join(' ')}).join(';')}
+function abreH(v,al){return typeof v!=='string'?null:lpR(v.split(';').map(q=>{const j=q.indexOf('>'),n=q.slice(0,j);return{n:/^[0-3]$/.test(n)?REF[+n]:n,i:q.slice(j+1).split(' ').filter(Boolean).map(z=>{z=z.split(',');return[z[0],+z[1],z[2]==='g'?-1:+(z[2]||0),1]})}}),al,1)}
+/* totais de um dia, esteja como estiver guardado */
+function totais(o,d){if(o.d[d])return soma(o.d[d].r,o.al,1);const h=o.h[d];return typeof h==='string'?soma(abreH(h,o.al),o.al):h||null}
+/* os últimos 21 dias ficam como estão, com o que falta comer. Produto apagado some de vez quando ninguém mais usa */
+function poda(o,hj){const lim=dn(nd(hj)-21);Object.keys(o.d).forEach(d=>{if(d>=lim)return;const t=guarda(o.d[d].r);if(t)o.h[d]=t;else delete o.h[d];delete o.d[d]});
+  const us={};[...Object.values(o.d),...Object.values(o.pl)].forEach(x=>x.r.forEach(r=>r.i.forEach(i=>{us[i[0]]=1})));if(Object.keys(o.al).some(i=>o.al[i].x))Object.values(o.h).forEach(v=>{if(typeof v==='string')(v.match(/m[a-z0-9]{4,16}(?=,)/g)||[]).forEach(i=>{us[i]=1})});Object.keys(o.al).forEach(i=>{if(o.al[i].x&&!us[i])delete o.al[i]});return o}
 /* quantas vezes cada alimento apareceu: os de sempre vêm primeiro na busca */
 function usos(di){const u={};Object.keys(di.d).sort().forEach(d=>di.d[d].r.forEach(r=>r.i.forEach(i=>{u[i[0]]=(u[i[0]]||0)+1})));Object.values(di.pl).forEach(p=>p.r.forEach(r=>r.i.forEach(i=>{u[i[0]]=(u[i[0]]||0)+1})));return u}
 
@@ -11623,7 +11632,7 @@ function off(j){const p=j&&j.product;if(!ob(p))return null;const N=ob(p.nutrimen
   return{n,m:nor(n).indexOf(nor(m))>=0?'':m,v,q:r1(q),u,falta:v.some(x=>x===null)}}
 /* as calorias batem com o resto do rótulo? Fibras e adoçantes mudam um pouco a conta */
 const bate=v=>{const e=4*v[1]+4*v[2]+9*v[3];return Math.abs(e-v[0])<=Math.max(25,.22*Math.max(e,v[0]))};
-return{GR,REF,DS,NC,tab,ali,meu,nor,plural,qn,nb,qt,val,soma,busca,meta,piso,dn,nd,sem,planoDe,novas,limpaOk,dia,diasTx,limpa,lpAl,poda,usos,exemplo,compra,peso,off,bate,cp,nu,r1,tx}})();
+return{GR,REF,DS,NC,tab,ali,meu,nor,plural,qn,nb,qt,val,soma,busca,meta,piso,dn,nd,sem,planoDe,novas,limpaOk,dia,guarda,abreH,totais,diasTx,limpa,lpAl,poda,usos,exemplo,compra,peso,off,bate,cp,nu,r1,tx}})();
 
 /* =====================================================================
    Aba Dieta (barra de baixo): refeições do dia, cardápio, produtos e leitor de código de barras.
@@ -11647,13 +11656,14 @@ const cal=()=>seguro(()=>pfCalc(pf()),null),metas=()=>DTC.meta(cal(),dd().mt),me
 /* um dia ou um cardápio: as mesmas refeições, o mesmo jeito de mexer */
 let DIA=hoje(),HJ=hoje();
 const cD=d=>({t:'d',k:d}),cP=k=>({t:'p',k});
-function refs(c){return c.t==='p'?(dd().pl[c.k]||{r:[]}).r:DTC.dia(dd(),c.k).r}
+const velho=d=>d<DTC.dn(DTC.nd(hoje())-21);
+function refs(c){return c.t==='p'?(dd().pl[c.k]||{r:[]}).r:DTC.dia(dd(),c.k,velho(c.k)).r}
 function muda(c,f){const o=dd(),r=DTC.cp(refs(c));f(r);if(c.t==='p'){if(!o.pl[c.k])return;o.pl[c.k].r=r;o.pl[c.k].t=Date.now()}
-  else if(!r.some(x=>x.i.length)&&!DTC.planoDe(o,c.k)&&r.length===4&&r.every((x,j)=>x.n===DTC.REF[j]))delete o.d[c.k];else o.d[c.k]={r};salva()}
+  else if(!r.some(x=>x.i.length)&&(velho(c.k)||!DTC.planoDe(o,c.k))&&r.length===4&&r.every((x,j)=>x.n===DTC.REF[j])){delete o.d[c.k];delete o.h[c.k]}else o.d[c.k]={r};salva()}
 
 /* ---------- textos de data ---------- */
-const dtx=d=>{const n=DTC.nd(d)-DTC.nd(hoje());return n===0?'Hoje':n===-1?'Ontem':n===1?'Amanhã':DTC.DS[DTC.sem(d)]},dt2=d=>+d.slice(8)+' de '+['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'][+d.slice(5,7)-1];
-const totD=d=>{const o=dd();return o.d[d]?DTC.soma(o.d[d].r,o.al,1):o.h[d]||null};
+const dtx=d=>{const n=DTC.nd(d)-DTC.nd(hoje());return n===0?'Hoje':n===-1?'Ontem':n===1?'Amanhã':DTC.DS[DTC.sem(d)]},MS=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],dt2=d=>+d.slice(8)+' de '+MS[+d.slice(5,7)-1]+(d.slice(0,4)===hoje().slice(0,4)?'':' de '+d.slice(0,4));
+const totD=d=>DTC.totais(dd(),d);
 
 /* ---------- topo: a semana e as metas ---------- */
 const MA=[['p','Proteína',1,'a'],['c','Carboidrato',2,'c'],['f','Gordura',3,'b']];
@@ -11661,7 +11671,7 @@ function topo(){
   const o=dd(),m=metas(),t=totD(DIA)||[0,0,0,0],ini=DTC.nd(DIA)-DTC.sem(DIA),hj=DTC.nd(hoje()),pl=DTC.soma(refs(cD(DIA)),o.al),fut=DIA>hoje();
   let h='<div class="dxdid" role="group" aria-label="Dia">';
   for(let i=0;i<7;i++){const d=DTC.dn(ini+i),x=totD(d),p=x&&m?Math.min(100,x[0]/m.k*100):x&&x[0]?100:0;h+='<button type="button" data-di="dia|'+d+'" aria-pressed="'+(d===DIA)+'"'+(d===hoje()?' class="hj" aria-current="date"':'')+' aria-label="'+DTC.DS[i][0]+' '+(+d.slice(8))+', '+DTC.DS[i]+', '+dt2(d)+(x&&x[0]?', '+n0(x[0])+' calorias':'')+'"><span>'+DTC.DS[i][0]+'</span> <b>'+(+d.slice(8))+'</b><i><u style="height:'+p.toFixed(0)+'%"></u></i></button>'}
-  h+='</div><div class="dxdik"><p>'+dtx(DIA)+'<small>'+dt2(DIA)+'</small></p>'+(DIA!==hoje()?'<button type="button" class="dilk" data-di="dia|'+hoje()+'">Ir para hoje</button>':'')+'<span><button type="button" class="dxdia" data-di="sem|-7" aria-label="Semana anterior"'+(ini<=hj-112?' disabled':'')+'>'+ik('l')+'</button><button type="button" class="dxdia" data-di="sem|7" aria-label="Próxima semana"'+(ini>hj?' disabled':'')+'>'+ik('r')+'</button></span></div>';
+  h+='</div><div class="dxdik"><p>'+dtx(DIA)+'<small>'+dt2(DIA)+'</small></p>'+(DIA!==hoje()?'<button type="button" class="dilk" data-di="dia|'+hoje()+'">Ir para hoje</button>':'')+'<span><button type="button" class="dxdia" data-di="hist" aria-label="Ver o histórico">'+ik('cal')+'</button><button type="button" class="dxdia" data-di="sem|-7" aria-label="Semana anterior">'+ik('l')+'</button><button type="button" class="dxdia" data-di="sem|7" aria-label="Próxima semana"'+(ini>hj?' disabled':'')+'>'+ik('r')+'</button></span></div>';
   const v=fut?pl:t;
   h+='<div class="dig"><p><b>'+n0(v[0])+'</b> '+(m?'de '+n0(m.k)+' kcal':'kcal')+'</p>'+(m?'<div class="dibr" role="img" aria-label="'+Math.round(v[0]/m.k*100)+'% da meta de calorias">'+(!fut&&pl[0]>v[0]+1?'<s style="width:'+Math.min(100,pl[0]/m.k*100).toFixed(1)+'%"></s>':'')+'<i style="width:'+Math.min(100,v[0]/m.k*100).toFixed(1)+'%"></i></div>':'')+'</div>'
    +'<div class="dimc">'+MA.map(x=>{const g=v[x[2]],q=m&&m[x[0]];return '<div><span>'+x[1]+'</span><p><b>'+Math.round(g)+'</b>'+(q?' de '+q+' g':' g')+'</p>'+(q?'<div class="dibr" aria-hidden="true"><i style="width:'+Math.min(100,g/q*100).toFixed(1)+'%;background:var(--'+x[3]+')"></i></div>':'')+'</div>'}).join('')+'</div>'
@@ -11685,18 +11695,19 @@ function ideia(f){const o=dd(),u=DTC.usos(o),L=Object.keys(ID).map(i=>DTC.ali(i)
   return T.length?'Por exemplo: '+T.join(' ou ')+'.':''}
 
 /* ---------- refeições ---------- */
-function linha(c,ri,ii,it){const a=DTC.ali(it[0],dd().al),v=DTC.val(it,dd().al),ch=c.t==='d'&&c.k<=hoje();if(!a)return '';
+function linha(c,ri,ii,it){const a=DTC.ali(it[0],dd().al),v=DTC.val(it,dd().al),ch=c.t==='d'&&c.k<=hoje()&&!velho(c.k);if(!a)return '';
   return '<li'+(ch&&it[3]?' class="on"':'')+'>'+(ch?'<button type="button" class="dick" role="checkbox" aria-checked="'+!!it[3]+'" data-di="ok|'+c.t+'|'+c.k+'|'+ri+'|'+ii+'" aria-label="Comi '+esc(a.n)+'"><i>'+ik('ok')+'</i></button>':'')
    +'<button type="button" class="diit" data-di="ed|'+c.t+'|'+c.k+'|'+ri+'|'+ii+'"><span class="lt"><b>'+esc(a.n)+'</b><small>'+esc(DTC.qt(it,a))+'</small></span><span class="dinu"><b>'+nq(v[1])+' g</b><small>'+n0(v[0])+' kcal</small></span></button></li>'}
 function refH(c,r,ri){const o=dd(),t=DTC.soma([r],o.al),ch=c.t==='d'&&c.k<=hoje(),fal=r.i.filter(x=>!x[3]).length;
   return '<div class="dirf"><div class="dirh"><button type="button" data-di="rf|'+c.t+'|'+c.k+'|'+ri+'" aria-label="Mudar a refeição '+esc(r.n)+'"><h3>'+esc(r.n)+'</h3>'+ik('pen')+'</button>'+(r.i.length?'<span>'+Math.round(t[1])+' g de proteína<br>'+n0(t[0])+' kcal</span>':'')+'</div>'
    +(r.i.length?'<ul class="dils">'+r.i.map((x,ii)=>linha(c,ri,ii,x)).join('')+'</ul>':'')
    +'<div class="diad"><button type="button" class="dilk" data-di="add|'+c.t+'|'+c.k+'|'+ri+'">'+ik('plus')+'Adicionar<span class="vo"> em '+esc(r.n)+'</span></button>'+(ch&&fal>1?'<button type="button" class="dilk" data-di="tudo|'+c.k+'|'+ri+'">'+ik('ok')+'Comi tudo</button>':'')+'</div></div>'}
-function refsH(){const o=dd(),x=DTC.dia(o,DIA),c=cD(DIA),vz=!x.r.some(r=>r.i.length),velho=DIA<DTC.dn(DTC.nd(hoje())-21);
-  let h='<div class="pxhd"><h2>Refeições</h2>'+(vz||velho?'':'<button type="button" class="pxbt" data-di="mais">'+ik('dots')+'Mais</button>')+'</div>';
-  if(velho)return h+'<p class="hint">'+(o.h[DIA]?'Dos dias com mais de 3 semanas, o app guarda só os totais.':'Nada anotado nesse dia.')+'</p>';
+function refsH(){const o=dd(),x=DTC.dia(o,DIA,velho(DIA)),c=cD(DIA),vz=!x.r.some(r=>r.i.length),vl=velho(DIA);
+  let h='<div class="pxhd"><h2>Refeições</h2>'+(vz||vl?'':'<button type="button" class="pxbt" data-di="mais">'+ik('dots')+'Mais</button>')+'</div>';
+  if(vl&&Array.isArray(o.h[DIA]))return h+'<p class="hint">Desse dia, ficaram só os totais.</p>';
+  if(vl&&vz)h+='<p class="hint dihn">Nada anotado nesse dia. Se quiser, dá para anotar agora.</p>';
   if(x.de==='plano')h+='<p class="hint dihn">Do seu cardápio “'+esc(o.pl[x.p].n)+'”. O que você mudar aqui vale só para esse dia.</p>';
-  if(vz&&!Object.keys(o.pl).length)h+='<div class="divz"><b>Planeje uma vez, só marque depois</b><p>Monte um cardápio e ele aparece pronto todos os dias. Ou vá anotando o que comer.</p><button type="button" class="dibt" data-di="exe">'+ik('wand')+'Ver um exemplo pronto</button></div>';
+  if(vz&&!vl&&!Object.keys(o.pl).length)h+='<div class="divz"><b>Planeje uma vez, só marque depois</b><p>Monte um cardápio e ele aparece pronto todos os dias. Ou vá anotando o que comer.</p><button type="button" class="dibt" data-di="exe">'+ik('wand')+'Ver um exemplo pronto</button></div>';
   h+=x.r.map((r,i)=>refH(c,r,i)).join('');
   return h+(x.r.length<10?'<button type="button" class="pfp" data-di="nrf|d|'+DIA+'">Nova refeição</button>':'')}
 
@@ -11776,6 +11787,10 @@ lista:{t:'Lista de compras',h:s=>{const L=DTC.compra(dd());return '<p class="hin
 /* --- metas --- */
 mt:{t:'Metas do dia',h:s=>{const c=cal(),a=DTC.meta(c),x=s.x;return '<div class="ls"><button type="button" class="li" role="radio" aria-checked="'+!s.meu+'" data-di="mm|0">'+ik('alvo')+'<span class="lt"><b>Calculadas pelo app</b><small>'+(a?n0(a.k)+' kcal, '+a.p+' g de proteína. Mudam com o seu peso e o seu objetivo.':'Preencha Meus dados para o app calcular.')+'</small></span>'+(s.meu?'':ik('ok'))+'</button><button type="button" class="li" role="radio" aria-checked="'+!!s.meu+'" data-di="mm|1">'+ik('pen')+'<span class="lt"><b>Minhas metas</b><small>Por exemplo, as que um nutricionista passou.</small></span>'+(s.meu?ik('ok'):'')+'</button></div>'
    +(s.meu?'<div class="dirt">'+[['k','Calorias','kcal'],['p','Proteína','g'],['c','Carboidrato','g'],['f','Gordura','g']].map(q=>'<div class="cpmr"><label for="dm_'+q[0]+'">'+q[1]+'</label><span class="cpin"><input id="dm_'+q[0]+'" data-dm="'+q[0]+'" inputmode="numeric" autocomplete="off" maxlength="4" value="'+(x[q[0]]||'')+'"><i>'+q[2]+'</i></span></div>').join('')+'</div><p class="hint" id="dimx">'+mtx(x)+'</p>':'')},f:()=>'<p class="aue" id="diper" role="alert" hidden></p>'+pe(bt('msal','Salvar','ok'))},
+/* --- histórico: um mês de cada vez, até o primeiro dia anotado --- */
+hist:{t:'Histórico',h:s=>{const o=dd(),T=[...new Set(Object.keys(o.d).concat(Object.keys(o.h)))].filter(d=>d<=hoje()).sort(),L=T.filter(d=>d.slice(0,7)===s.m).reverse().map(d=>[d,totD(d)]).filter(x=>x[1]&&x[1][0]>0),pri=(T[0]||hoje()).slice(0,7),at=hoje().slice(0,7),mv=n=>{const x=new Date(Date.UTC(+s.m.slice(0,4),+s.m.slice(5)-1+n,1));return x.toISOString().slice(0,7)},med=j=>L.reduce((a,x)=>a+x[1][j],0)/L.length,nm=MS[+s.m.slice(5)-1];
+  return '<div class="dihm"><button type="button" class="dxdia" data-di="hm|'+mv(-1)+'" aria-label="Mês anterior"'+(s.m<=pri?' disabled':'')+'>'+ik('l')+'</button><h3>'+nm[0].toUpperCase()+nm.slice(1)+' de '+s.m.slice(0,4)+'</h3><button type="button" class="dxdia" data-di="hm|'+mv(1)+'" aria-label="Próximo mês"'+(s.m>=at?' disabled':'')+'>'+ik('r')+'</button></div>'
+   +(L.length?'<p class="hint dihn">'+(L.length===1?'1 dia anotado':L.length+' dias anotados. Média: '+n0(Math.round(med(0)/10)*10)+' kcal e '+Math.round(med(1))+' g de proteína por dia')+'.</p><div class="ls">'+L.map(x=>'<button type="button" class="li" data-di="hd|'+x[0]+'"><span class="lt"><b>'+DTC.DS[DTC.sem(x[0])]+', '+(+x[0].slice(8))+'</b></span><span class="dinu"><b>'+n0(x[1][0])+' kcal</b><small>'+Math.round(x[1][1])+' g de proteína</small></span>'+ik('r')+'</button>').join('')+'</div>':'<p class="hint">Nada anotado neste mês.</p>')}},
 /* --- copiar de outro dia --- */
 cop:{t:'Copiar de outro dia',h:s=>{const o=dd(),L=Object.keys(o.d).filter(d=>d!==s.d&&o.d[d].r.some(r=>r.i.length)).sort().reverse();return L.length?'<div class="ls">'+L.map(d=>{const t=DTC.soma(o.d[d].r,o.al);return '<button type="button" class="li" data-di="cpd|'+d+'"><span class="lt"><b>'+dtx(d)+', '+dt2(d)+'</b><small>'+n0(t[0])+' kcal, '+Math.round(t[1])+' g de proteína</small></span>'+ik('copy')+'</button>'}).join('')+'</div>':'<p class="hint">Nenhum outro dia anotado ainda.</p>'}}
 };
@@ -11856,7 +11871,7 @@ async function procura(s){const eu=s,vivo=()=>D.open&&top_()===eu,er=(k,t,x)=>{i
 /* ---------- toques ---------- */
 const cx=(t,k)=>t==='p'?cP(k):cD(k);
 const AC={
- dia:d=>{DIA=d;aba()},sem:n=>{const h=DTC.nd(hoje()),x=Math.max(h-118,Math.min(h+13,DTC.nd(DIA)+ +n));DIA=DTC.dn(x);aba()},
+ dia:d=>{DIA=d;aba()},sem:n=>{const h=DTC.nd(hoje()),x=Math.max(DTC.nd('2020-01-01'),Math.min(h+13,DTC.nd(DIA)+ +n));DIA=DTC.dn(x);aba()},
  ok:(t,k,r,i)=>muda(cx(t,k),R=>{const x=R[r].i[i];if(x[3])x.length=3;else x[3]=1}),tudo:(k,r)=>muda(cD(k),R=>{R[r].i.forEach(x=>{x[3]=1})}),
  add:(t,k,r)=>abre('add',{c:cx(t,k),ri:+r,n:refs(cx(t,k))[r].n,q:'',g:''}),ed:(t,k,r,i)=>{const c=cx(t,k);abreQ(refs(c)[r].i[i][0],c,+r,+i)},
  gr:g=>{const s=top_();s.g=g;s.q='';$('#diq').value='';B.querySelectorAll('.dich button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.di==='gr|'+g)));$('#dire').innerHTML=res(s)},
@@ -11870,6 +11885,7 @@ const AC={
  nrf:async(t,k)=>{const x=await ask({t:'Nova refeição',inp:'Nome',ph:'Ex.: Ceia, Pré-treino',max:30,ok:'Criar'});if(x)muda(cx(t,k),R=>{R.push({n:DTC.tx(x,30),i:[]})})},
  mais:async()=>{const p=DTC.planoDe(dd(),DIA),x=await ask({t:'O que fazer com '+(DIA===hoje()?'hoje':'este dia')+'?',ok:'Salvar como cardápio',mid:'Copiar de outro dia',alt:p?'Voltar ao cardápio original':'Limpar este dia'});
   if(x===true)plNovo(DTC.limpaOk(DTC.cp(refs(cD(DIA)))));else if(x==='mid')abre('cop',{d:DIA});else if(x==='alt'){const o=dd(),a=o.d[DIA];delete o.d[DIA];salva();toast(p?'O dia voltou ao cardápio':'Dia limpo',()=>{if(a)dd().d[DIA]=a;salva()})}},
+ hist:()=>abre('hist',{m:(DIA>hoje()?hoje():DIA).slice(0,7)}),hm:m=>{const s=top_();s.m=m;tela(1);B.scrollTop=0;const b=B.querySelector('.dihm button:not([disabled])');if(b)b.focus({preventScroll:true})},hd:d=>{DIA=d;D.close();aba();scrollTo(0,0)},
  cpd:d=>{const s=top_(),o=dd(),a=o.d[s.d];o.d[s.d]={r:DTC.limpaOk(DTC.cp(o.d[d].r))};D.close();salva();toast('Refeições copiadas. Marque o que comer.',()=>{const q=dd();if(a)q.d[s.d]=a;else delete q.d[s.d];salva()})},
  pl:i=>abre('pl',{id:i}),npl:()=>plNovo(DTC.novas()),exe:()=>abre('exe',{r:exR(0),n:0}),exn:()=>{const s=top_();s.n++;s.r=exR(s.n);tela(1);B.scrollTop=0},exs:()=>{const r=DTC.cp(top_().r);PI.pop();plNovo(r)},
  nc:k=>{const o=dd(),L=(o.nc||[]).slice(),j=L.indexOf(k);j<0?L.push(k):L.splice(j,1);o.nc=L;const s=top_();s.r=exR(s.n);salva();tela(1);const b=B.querySelector('[data-di="nc|'+k+'"]');if(b)b.focus({preventScroll:true})},
