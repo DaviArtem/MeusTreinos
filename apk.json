@@ -1,8 +1,9 @@
 {
-  "v": 5,
-  "nome": "2.1",
+  "v": 6,
+  "nome": "2.2",
   "limpo": 5,
   "novo": [
+    "Leitor de código de barras com a câmera, na aba Dieta",
     "App mais seguro",
     "Próximas versões instalam por cima, sem desinstalar"
   ]
