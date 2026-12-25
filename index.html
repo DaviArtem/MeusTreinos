@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261224221655">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hNJVo/C5MVcUpq1PN/Y+EaswrzcKzJM+hDHmLtFZlRc=' 'sha256-lXl6LnNDLYMvaCTS0wcccsZPU3a5UBdRRkft/8AuIjw=' 'sha256-Qg8nBbNdj98Ma7IMsBpBt+K0BJaZUsOutw5gpi7ri/g=' 'sha256-N2b8r8BeIxggEwZYHfNTTMZJ/he6wKC5FibBhqTKv5s='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src blob: data:; connect-src 'self' blob: data: https://ldgljhfjhnvnutupmodm.supabase.co https://api.pwnedpasswords.com https://raw.githubusercontent.com https://world.openfoodfacts.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="build" content="20261224224804">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hNJVo/C5MVcUpq1PN/Y+EaswrzcKzJM+hDHmLtFZlRc=' 'sha256-lXl6LnNDLYMvaCTS0wcccsZPU3a5UBdRRkft/8AuIjw=' 'sha256-Qg8nBbNdj98Ma7IMsBpBt+K0BJaZUsOutw5gpi7ri/g=' 'sha256-dOWKLnHECNcttPYjjtgq3OvUSz0rKMcLaoHaiPdmMEw='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src blob: data:; connect-src 'self' blob: data: https://ldgljhfjhnvnutupmodm.supabase.co https://api.pwnedpasswords.com https://raw.githubusercontent.com https://world.openfoodfacts.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f1f4f8" id="thm">
 <script>
@@ -1899,20 +1899,24 @@ body[data-s=painel] header,body[data-s=perfil] header{top:0!important}
 #trv .svb{position:absolute;left:20px;right:20px;bottom:0;height:42px;border-radius:15px;border:1.5px solid var(--line);background:var(--card);display:flex;box-shadow:0 10px 20px -14px rgba(0,0,0,.5)}
 #trv .svb span{position:relative;z-index:1;flex:1;font:600 10.5px Barlow,sans-serif;color:var(--mut)}
 #trv .svb u{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
-#trv .svb u+u{color:var(--k);opacity:0;animation:tv-svt 3.9s infinite;animation-delay:inherit}
+#trv .svb u+u{color:var(--k);opacity:0;animation:tv-svt 5.2s infinite;animation-delay:inherit}
 #trv .svb svg{width:17px;height:17px}
-#trv .svb .v1{animation-delay:-2.6s}
-#trv .svb .v2{animation-delay:-1.3s}
+#trv .svb .v1{animation-delay:-3.9s}
+#trv .svb .v2{animation-delay:-2.6s}
+#trv .svb .v3{animation-delay:-1.3s}
 #trv .svb .v0 u+u{opacity:1}
-@keyframes tv-svt{0%,30%{opacity:1}35%,100%{opacity:0}}
-#trv .svh{position:absolute;left:3px;top:3px;bottom:3px;width:calc((100% - 6px)/3);border-radius:12px;background:color-mix(in srgb,var(--k) 20%,transparent);animation:tv-svh 3.9s cubic-bezier(.5,0,.2,1) infinite}
-@keyframes tv-svh{0%,30%{transform:translateX(0)}36%,63%{transform:translateX(100%)}69%,96%{transform:translateX(200%)}100%{transform:translateX(0)}}
+@keyframes tv-svt{0%,21%{opacity:1}26%,100%{opacity:0}}
+#trv .svh{position:absolute;left:3px;top:3px;bottom:3px;width:calc((100% - 6px)/4);border-radius:12px;background:color-mix(in srgb,var(--k) 20%,transparent);animation:tv-svh 5.2s cubic-bezier(.5,0,.2,1) infinite}
+@keyframes tv-svh{0%,22%{transform:translateX(0)}27%,47%{transform:translateX(100%)}52%,72%{transform:translateX(200%)}77%,97%{transform:translateX(300%)}100%{transform:translateX(0)}}
 #trv .svs{position:absolute;left:20px;right:20px;top:0;height:36px}
-#trv .svc{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;gap:5px;opacity:0;animation:tv-svc 3.9s infinite}
+#trv .svc{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;gap:5px;opacity:0;animation:tv-svc 5.2s infinite}
 #trv .svc.c0{opacity:1}
+#trv .svc.cd{animation-delay:-3.9s;align-items:center;gap:6px}
+#trv .svc.cd i{width:24px;height:24px;border-radius:50%;border:4px solid color-mix(in srgb,var(--k) 45%,var(--line));border-top-color:var(--k);border-right-color:var(--k)}
+#trv .svc.cd i:last-child{width:46px;height:8px;border:0;border-radius:4px;background:color-mix(in srgb,var(--k) 55%,var(--line))}
 #trv .svc.c1{animation-delay:-2.6s}
 #trv .svc.c2{animation-delay:-1.3s}
-@keyframes tv-svc{0%{opacity:0;transform:translateY(5px)}6%,30%{opacity:1;transform:none}35%,100%{opacity:0;transform:translateY(-3px)}}
+@keyframes tv-svc{0%{opacity:0;transform:translateY(5px)}4%,21%{opacity:1;transform:none}26%,100%{opacity:0;transform:translateY(-3px)}}
 #trv .svc.c0 i{width:44px;height:9px;border-radius:4px;background:color-mix(in srgb,var(--k) 55%,var(--line));margin-bottom:3px}
 #trv .svc.c0 i:nth-child(2){width:30px;opacity:.7}
 #trv .svc.c1 i{width:9px;border-radius:3px 3px 1px 1px;background:var(--k)}
@@ -3145,10 +3149,8 @@ body[data-t=_p] #toast,body[data-t=_p] #toast.ud{bottom:calc(var(--navh) + 14px)
    Perfil, aba Dieta
    ===================================================================== */
 #dis:empty{display:none}
-.pfgm button{padding:4px 5px}
-@media(max-width:310px){.pfgm{display:grid;grid-template-columns:1fr 1fr}}
-html[data-fz="2"] .pfgm,html[data-fz="1"] .pfgm.x{display:grid;grid-template-columns:1fr 1fr}
-@media(max-width:350px){html[data-fz="1"] .pfgm{display:grid;grid-template-columns:1fr 1fr}.pfgm button{padding:4px 3px}}
+.nav>div{grid-template-columns:repeat(4,1fr)}
+body[data-s=dieta] #tabs,body[data-s=dieta] header .row:nth-child(2),body[data-s=dieta] #data{display:none}body[data-s=dieta] header{top:0!important}
 .pf .dihe{padding:12px 13px 16px;background:linear-gradient(158deg,color-mix(in srgb,var(--acc) 25%,var(--card)),var(--card) 80%)}
 .dxdia{flex:none;display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:14px;background:none;color:var(--ink)}.dxdia:disabled{opacity:.25}.dxdia .ik{width:20px;height:20px}
 .dxdid{display:grid;margin:0 -6px;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
@@ -3227,6 +3229,7 @@ html[data-fz="2"] .dimc{grid-template-columns:1fr}
 <main id="main"></main>
 <nav class="nav" id="nav" aria-label="Navegação principal"><div>
 <button type="button" class="nvb" data-nv="treino"><span class="nvi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6.5v11M17 6.5v11M3.5 9.5v5M20.5 9.5v5M7 12h10"/></svg></span>Treino<i class="wkd" aria-label="Atividade em andamento" hidden></i></button>
+<button type="button" class="nvb" data-nv="dieta"><span class="nvi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v4.600a2.800 2.800 0 0 0 5.600 0V3M8.800 3v18M17.800 21v-6.800h-3c0-5.700.700-9.600 3-11.200z"/></svg></span>Dieta</button>
 <button type="button" class="nvb" data-nv="painel"><span class="nvi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Painel</button>
 <button type="button" class="nvb" data-nv="perfil"><span class="nvi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span>Perfil<i class="nvn" hidden></i></button>
 </div></nav>
@@ -5480,7 +5483,7 @@ $('#csv').onclick=async()=>{if(!SS)return toast('Entre na sua conta primeiro.');
 /* ===== tutorial v3: capítulos, cenas animadas e destaque dos elementos reais ===== */
 const TR=(()=>{
   const SV=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
-  const IC={
+  const IC={garfo:'<path d="M6 3v4.600a2.800 2.800 0 0 0 5.600 0V3M8.800 3v18M17.800 21v-6.800h-3c0-5.700.700-9.600 3-11.200z"/>',
     dumbbell:'<path d="M7 6.5v11M17 6.5v11M3.5 9.5v5M20.5 9.5v5M7 12h10"/>',
     chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
     trend:'<path d="M4 19l5-6 4 3 7-9"/><path d="M4 4v16h16"/>',
@@ -5538,8 +5541,8 @@ const TR=(()=>{
       +'<div class="sfn"><b>62,5</b><small>kg</small><em>×</em><b>10</b><small>reps</small></div><div class="sfx">Salvar série 2</div><span class="sfq">Recorde!</span></div></div>'}),
     done:()=>({d:5400,h:'<div class="tvsc"><div class="snl"><div class="snb"><i></i><i></i><i></i><i></i></div><div class="sng"><span class="g0">Registrar treino</span><span class="g1">'+SV(IC.check)+'Treino registrado</span></div></div>'
       +'<div class="snm"><span class="snd">'+conf(14,46)+'</span><span class="snk">PR</span></div></div>'}),
-    nav:()=>({d:0,h:'<div class="tvsc"><div class="svs"><div class="svc c0"><i></i><i></i></div><div class="svc c1">'+[14,22,17,30,25].map(h=>'<i style="height:'+h+'px"></i>').join('')+'</div><div class="svc c2"><span class="ava"></span><span class="tvln"></span></div></div>'
-      +'<div class="svb"><i class="svh"></i>'+[['dumbbell','Treino'],['chart','Painel'],['user','Perfil']].map((a,i)=>{const u='<u>'+SV(IC[a[0]])+a[1]+'</u>';return'<span class="v'+i+'">'+u+u+'</span>'}).join('')+'</div></div>'}),
+    nav:()=>({d:0,h:'<div class="tvsc"><div class="svs"><div class="svc c0"><i></i><i></i></div><div class="svc cd"><i></i><i></i></div><div class="svc c1">'+[14,22,17,30,25].map(h=>'<i style="height:'+h+'px"></i>').join('')+'</div><div class="svc c2"><span class="ava"></span><span class="tvln"></span></div></div>'
+      +'<div class="svb"><i class="svh"></i>'+[['dumbbell','Treino'],['garfo','Dieta'],['chart','Painel'],['user','Perfil']].map((a,i)=>{const u='<u>'+SV(IC[a[0]])+a[1]+'</u>';return'<span class="v'+i+'">'+u+u+'</span>'}).join('')+'</div></div>'}),
     panel:()=>({d:5000,h:'<div class="tvsc"><div class="spb">'+[16,24,20,34,30,44,54].map((h,i)=>'<i style="--h:'+h+'px;--i:'+i+'"></i>').join('')+'</div>'
       +'<svg class="tvspl" viewBox="0 0 280 84" aria-hidden="true"><path pathLength="100" d="M32 54L68 46L104 50L140 36L176 40L212 26L248 14"/><circle class="spd" cx="248" cy="14" r="5"/></svg><b class="spc">+12%</b></div>'}),
     profile:()=>({d:5000,h:'<div class="tvsc"><div class="sqr"><svg viewBox="0 0 74 74" aria-hidden="true"><circle class="sqt" cx="37" cy="37" r="31"/><circle class="sqp" cx="37" cy="37" r="31" transform="rotate(-90 37 37)"/></svg><b>7</b><small>nível</small></div>'
@@ -5574,7 +5577,7 @@ const TR=(()=>{
       return 'Toque neste botão para <b>iniciar o descanso</b> entre as séries. O aviso toca quando o tempo acabar.'},
       f:()=>[q('#rt')||q('#rtb')]},
     {ch:0,sn:'done',t:'Registre e comemore',x:()=>'Com a primeira série anotada, este botão vira <b>Registrar treino</b>. Ao tocar nele, tudo fica salvo '+(SS?'na sua conta, mesmo sem internet.':'neste celular.')+' Bateu um recorde? Vem <b>medalha</b>.',f:()=>[q('#bar .wp'),q('#go')||q('#gst')]},
-    {ch:1,sn:'nav',t:'Três áreas, uma barra',x:'Use a barra de baixo para ir de <b>Treino</b> ao <b>Painel</b> e ao <b>Perfil</b>.',f:()=>[q('#nav > div')]},
+    {ch:1,sn:'nav',t:'Quatro áreas, uma barra',x:'Na barra de baixo: <b>Treino</b>, <b>Dieta</b> para planejar o que comer, <b>Painel</b> com a sua evolução e <b>Perfil</b>.',f:()=>[q('#nav > div')]},
     {ch:1,sn:'panel',v:'p',t:'Painel: sua evolução',x:()=>document.querySelector('#main > .row')?'O <b>Resumo</b> mostra a sua semana, o último treino e os recordes. No <b>Calendário</b>, toque em um dia para rever ou corrigir o que você fez.':'Depois do primeiro treino, aqui aparecem o resumo da semana, os recordes, o calendário e a <b>Retrospectiva</b>.',
       f:()=>{const r=[...document.querySelectorAll('#main > .row')].slice(0,2).filter(vis);if(r.length)return r;if(loading())return[];const pv=[...document.querySelectorAll('#main > .pev > .ph,#main > .pev > .sub')].filter(vis);if(pv.length)return pv;return[...document.querySelectorAll('#main > :not(.ldfig)')].slice(0,2).filter(vis)}},
     {ch:1,sn:'profile',v:'pp',t:'Perfil: nível e conquistas',x:'Ganhe <b>nível</b>, cumpra <b>missões</b> e desbloqueie <b>conquistas</b>. Em <b>Corpo</b>, o app junta peso, medidas e força e diz o que está mudando. Em <b>Meus dados</b> ficam as <b>ferramentas</b>.',f:()=>[q('#pxh')||q('#main .pf')]},
@@ -7176,7 +7179,7 @@ var num=function(s){var v=parseFloat(String(s==null?'':s).replace(',','.'));retu
 var f1=function(n){return Number(n).toLocaleString('pt-BR',{maximumFractionDigits:1})};
 var k10=function(n){return Math.round(n/10)*10};
 var kc=function(n){return k10(n).toLocaleString('pt-BR')};
-window.PVIEW=function(){var v=J('pf_v','perfil');return v==='painel'||v==='caminhada'?v:'perfil'};
+window.PVIEW=function(){var v=J('pf_v','perfil');return v==='painel'||v==='caminhada'||v==='dieta'?v:'perfil'};
 function PF(){return (P&&P.pf)||{}}
 function pfPut(k,v){if(!P.pf)P.pf={};if(v===''||v==null||(typeof v==='number'&&!isFinite(v)))delete P.pf[k];else P.pf[k]=v;if(k==='gord')P.pf.gordn=1;savePlan()}
 var LIM={idade:[10,100],peso:[25,350],alt:[100,250],gord:[3,60],alvo:[25,350]};
@@ -7243,7 +7246,7 @@ function calHTML(){
    +'<details class="cpde"><summary>Como o app faz essa conta</summary><p>'+(c.jov?'Até os 17 anos, o gasto em repouso sai de uma fórmula feita para quem ainda está crescendo (Schofield, usada pela OMS), com sexo e peso.':'O gasto em repouso sai da fórmula de Mifflin-St Jeor, que usa sexo, idade, peso e altura.')+(c.kat?' Só pela sua gordura corporal, ele seria '+kc(c.kat)+' kcal.':'')+' O gasto do dia é esse número vezes '+String(c.at[3]).replace('.',',')+', pelo seu nível de atividade.</p>'
    +'<p>Proteína: '+f1(pfPk(o))+' g por quilo. Gorduras: 0,9 g por quilo. O resto vai para os carboidratos.'+(c.wr?' Aqui o app conta '+f1(CC.r1(c.wr))+' kg, e não o seu peso todo: o que passa disso é quase só gordura, que pede pouca proteína.':'')+'</p>'
    +'<p>Água: a referência europeia é de '+f1(c.agua)+' litros por dia, já contando a água da comida. No calor e nos treinos você precisa de mais, e a sede costuma avisar.</p>'
-   +'<p>É uma estimativa para começar. O cartão Peso, na aba Corpo, mostra se ela está certa para você: se o ritmo sair da faixa, mude de 100 a 200 kcal por dia.</p><p>Ela não vale na gravidez, na amamentação nem para quem tem uma doença que muda o gasto do corpo.</p></details>'
+   +'<p>É uma estimativa para começar. O cartão Peso, no Perfil, em Corpo, mostra se ela está certa para você: se o ritmo sair da faixa, mude de 100 a 200 kcal por dia.</p><p>Ela não vale na gravidez, na amamentação nem para quem tem uma doença que muda o gasto do corpo.</p></details>'
 }
 /* uma linha embaixo de cada escolha, para saber o que ela muda */
 function objK(){var v=PF().obj;return v==='ganho'||v==='perda'?v:'manter'}
@@ -7271,8 +7274,8 @@ function hdrHTML(){
 var APK=null;
 function apkChk(){var b=$('#pfapk');if(b)b.hidden=!(APD&&andr());apdVe()}
 window.PFPG0='p';window.PFPG=PFPG0;
-function pfTabs(){return '<div class="sgm pfgm" role="group" aria-label="Partes do Perfil">'+[['p','Progresso'],['b','Corpo'],['n','Dieta'],['d','Meus dados']].map(function(x){return '<button type="button" data-pgt="'+x[0]+'" aria-pressed="'+(PFPG===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>'}
-window.pfPg=function(p){PFPG=p;var r=document.querySelector('#main .pf');if(!r)return;r.setAttribute('data-pg',p);if(p==='d'&&window.ferUpd)ferUpd();if(p==='n'&&window.diUpd)diUpd();r.querySelectorAll('.pfgm [data-pgt]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.pgt===p))});
+function pfTabs(){return '<div class="sgm pfgm" role="group" aria-label="Partes do Perfil">'+[['p','Progresso'],['b','Corpo'],['d','Meus dados']].map(function(x){return '<button type="button" data-pgt="'+x[0]+'" aria-pressed="'+(PFPG===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>'}
+window.pfPg=function(p){PFPG=p;var r=document.querySelector('#main .pf');if(!r)return;r.setAttribute('data-pg',p);if(p==='d'&&window.ferUpd)ferUpd();r.querySelectorAll('.pfgm [data-pgt]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.pgt===p))});
   var g=r.querySelector('.pfgm'),h=document.querySelector('header'),y=g.getBoundingClientRect().top-(h?h.getBoundingClientRect().bottom:0)-8;if(y<0)scrollBy({top:y,behavior:'instant'})};
 window.pfDraw=function(){
   var o=PF(),m=$('#main'),X=window.pfX;if(X)X.start();
@@ -7283,11 +7286,9 @@ window.pfDraw=function(){
    +'<section class="pfk2 pgs pg-b" id="pxw">'+(X?X.pes():'')+'</section>'
    +'<section class="pfk2 pgs pg-b" id="pxm">'+(X?X.med():'')+'</section>'
    +'<section class="pfk2 pgs pg-p" id="pftr">'+trHTML()+'</section>'
-   +'<section class="pfk2 pgs pg-n dihe" id="dih"></section><section class="pfk2 pgs pg-n" id="dir"></section></div><div class="pfcol">'
-   +'<section class="pfk2 pgs pg-n" id="dip"></section><section class="pfk2 pgs pg-n" id="dim"></section><section class="pfk2 pgs pg-n" id="dis"></section>'
+   +'</div><div class="pfcol">'
    +'<section class="pfk2 pgs pg-p" id="pxc">'+(X?X.conq():'')+'</section>'
    +'<section class="pfk2 pgs pg-b" id="pxp">'+(X?X.fotos():'')+'</section>'
-   +'<section class="pfk2 pgs pg-n" id="pfcal">'+calHTML()+'</section>'
    +'<section class="pfk2 pgs pg-b" id="pxe">'+(X?X.est():'')+'</section>'
    +'<section class="pfk2 pgs pg-d" id="pfdd"><h2>Seus dados</h2>'+chips('sexo',SEX,o.sexo)
    +'<div class="pfg pfg3">'+fld('pfid','idade','Idade','anos','25',o.idade)+fld('pfal','alt','Altura','cm','175',o.alt)+fld('pfpe','peso','Peso','kg','80',o.peso)+'</div><div class="pfg">'+fld('pfta','alvo','Meta de peso (opcional)','kg','75',o.alvo)+fld('pfgo','gord','Gordura corporal (opcional)','%','15',o.gord)+'</div>'
@@ -7306,14 +7307,16 @@ function upd(full){campos();var dt=$('#pfcal details'),op=dt&&dt.open,q=function
 window.pfUpd=upd;
 function seg(){var s=$('#pfseg');if(!s)return;s.hidden=true;s.innerHTML='';return;s.setAttribute('role','navigation');s.setAttribute('aria-label','Seções do perfil');var on=T==='_p';s.hidden=!on;if(!on)return;var v=PVIEW();
   s.innerHTML=[['perfil','Perfil'],['painel','Painel'],['caminhada','Cardio']].map(function(x){return '<button type="button" data-pfv="'+x[0]+'" aria-pressed="'+(v===x[0])+'">'+x[1]+(x[0]==='caminhada'&&window.wkOn&&wkOn()?'<i class="wkd" aria-hidden="true"></i>':'')+'</button>'}).join('')}
-window.pfRender=function(){seg();var v=PVIEW();if(v==='painel')return painel();if(v==='caminhada')return window.wkDraw&&wkDraw();pfDraw()};
+window.pfRender=function(){seg();var v=PVIEW();if(v==='painel')return painel();if(v==='caminhada')return window.wkDraw&&wkDraw();if(v==='dieta')return dieDraw();pfDraw()};
+function dieDraw(){var X=window.pfX;if(X)X.start();$('#main').innerHTML='<div class="pf" data-pg="n"><div class="pfcol"><section class="pfk2 dihe" id="dih"></section><section class="pfk2" id="dir"></section></div><div class="pfcol"><section class="pfk2" id="dip"></section><section class="pfk2" id="dim"></section><section class="pfk2" id="dis"></section><section class="pfk2" id="pfcal">'+calHTML()+'</section></div></div>';if(window.diUpd)diUpd()}
 window.pfSeg=seg;
 /* ---- eventos ---- */
 $('#pfseg').addEventListener('click',function(e){var b=e.target.closest('[data-pfv]');if(!b||b.getAttribute('aria-pressed')==='true')return;S('pf_v',b.dataset.pfv);scrollTo({top:0,behavior:'instant'});pfRender()});
 var M=$('#main');
 M.addEventListener('click',function(e){
+  if(T==='_p'&&PVIEW()==='dieta'){var gd=e.target.closest('[data-pgt]');if(gd){navGo('perfil');pfPg(gd.dataset.pgt)}return}
   if(T!=='_p'||PVIEW()!=='perfil')return;
-  var g=e.target.closest('[data-pgt]');if(g){var mc=g.closest('#pfmini');pfPg(g.dataset.pgt);if(mc){var q=$('#pfcal'),hd=document.querySelector('header');scrollBy({top:q.getBoundingClientRect().top-hd.getBoundingClientRect().bottom-10,behavior:'instant'})}return}
+  var g=e.target.closest('[data-pgt]');if(g){var mc=g.closest('#pfmini');if(g.dataset.pgt==='n')navGo('dieta');else pfPg(g.dataset.pgt);if(mc){var q=$('#pfcal'),hd=document.querySelector('header');scrollBy({top:q.getBoundingClientRect().top-hd.getBoundingClientRect().bottom-10,behavior:'instant'})}return}
   var b=e.target.closest('[data-pf]');
   if(b){var k=b.dataset.pf,v=b.dataset.v;if(k==='dias'||k==='idade')v=+v;
     if(b.getAttribute('aria-pressed')==='true'&&k==='dias'){pfPut(k,'');b.setAttribute('aria-pressed','false')}
@@ -7327,7 +7330,7 @@ M.addEventListener('click',function(e){
 });
 M.addEventListener('input',function(e){var t=e.target;if(!t.dataset||!t.dataset.pfi)return;
   var k=t.dataset.pfi,v=num(t.value);if(!isFinite(v)){upd();return}
-  var o=PF(),tmp={};for(var x in o)tmp[x]=o[x];tmp[k]=v;var a=$('#pfcal');if(a){var c=pfCalc(tmp);if(c||!pfCalc(o)){var keep=P.pf;P.pf=tmp;a.innerHTML=calHTML();var mi=$('#pfmini');if(mi)mi.innerHTML=miniHTML();P.pf=keep}}});
+  var o=PF(),tmp={};for(var x in o)tmp[x]=o[x];tmp[k]=v;var mi=$('#pfmini');if(mi){var c=pfCalc(tmp);if(c||!pfCalc(o)){var keep=P.pf;P.pf=tmp;mi.innerHTML=miniHTML();P.pf=keep}}});
 M.addEventListener('change',function(e){var t=e.target;if(!t.dataset)return;
 
   if(!t.dataset.pfi)return;var k=t.dataset.pfi,raw=String(t.value).trim(),v=num(raw);
@@ -8382,7 +8385,7 @@ document.getElementById('main').addEventListener('click',function(e){
   M.addEventListener('submit',function(e){if(e.target.id!=='cpq')return;e.preventDefault();var i=document.getElementById('cpkg'),v=num(i.value);
     if(!isFinite(v)||v<25||v>350){i.setAttribute('aria-invalid','true');toast('Peso entre 25 e 350 kg.');i.focus();return}i.removeAttribute('aria-invalid');i.blur();pesar(Math.round(v*10)/10)})})();
 /* a correção da gordura vem antes de desenhar, para os campos de Meus dados já mostrarem o número certo */
-(function(){var o=window.pfDraw;if(typeof o==='function')window.pfDraw=function(){gordFix();var r=o.apply(this,arguments);if(window.diUpd)diUpd();return r}})();
+(function(){var o=window.pfDraw;if(typeof o==='function')window.pfDraw=function(){gordFix();return o.apply(this,arguments)}})();
 
 /* ===================== fotos (aparelho + conta) ===================== */
 var PALL=false,FT=[],FA=[],FT_OK=false,FT_ERR='',DB=null,TU={},FLP=null,FSTAT='',SBSY=0,FTMR=0,enc=encodeURIComponent;
@@ -8937,9 +8940,9 @@ function sec(){if(T!=='_p')return 'treino';var v=window.PVIEW?PVIEW():'perfil';r
 function lastW(){var t=localStorage.getItem('tw');return t&&t!=='_p'&&WK().some(function(w){return w.k===t})?t:WK()[0].k}
 window.navSync=function(){var s=sec(),b=document.body;b.dataset.s=s;
   if(T!=='_p')try{localStorage.setItem('tw',T)}catch(e){}
-  var on={treino:s==='treino'||s==='cardio',painel:s==='painel',perfil:s==='perfil'};
+  var on={treino:s==='treino'||s==='cardio',painel:s==='painel',dieta:s==='dieta',perfil:s==='perfil'};
   [].forEach.call(nav.querySelectorAll('[data-nv]'),function(x){if(on[x.dataset.nv])x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
-  var h=document.querySelector('header h1');if(h)h.textContent=s==='painel'?'Painel':s==='perfil'?'Perfil':'Treino';
+  var h=document.querySelector('header h1');if(h)h.textContent=s==='painel'?'Painel':s==='dieta'?'Dieta':s==='perfil'?'Perfil':'Treino';
   var pn=0;try{pn=window.pfNew?pfNew():0}catch(e){}var pb=nav.querySelector('[data-nv=perfil]');if(pb){var dt=pb.querySelector('.nvn');if(dt)dt.hidden=!(pn>0&&s!=='perfil');if(pn>0&&s!=='perfil'){var kk=window.pfNewK?pfNewK():[pn,0],tx=kk[1]===0?(kk[0]===1?'nova conquista':kk[0]+' novas conquistas'):kk[0]===0?(kk[1]===1?'missão concluída':kk[1]+' missões concluídas'):pn+' novidades';pb.setAttribute('aria-label','Perfil, '+tx)}else pb.removeAttribute('aria-label')}
   var d=nav.querySelector('[data-nv=treino] .wkd');if(d)d.hidden=!(window.wkOn&&wkOn()&&s!=='cardio')};
 window.navGo=function(s){
@@ -10376,13 +10379,13 @@ calorias:{t:'app',q:'As calorias que o app mostra são exatas?',r:'Não. São es
  x:'<ul><li><b>Gasto do dia:</b> usa sexo, idade, peso, altura e o seu nível de atividade.</li><li><b>Caminhada e corrida:</b> usam o seu peso, a velocidade, a altura e a subida.</li><li><b>Bike, aparelhos e lutas:</b> usam a média medida em laboratório para cada atividade.</li><li><b>Musculação:</b> gasta menos do que parece, porque boa parte do tempo é descanso.</li></ul><p>A conta do repouso costuma errar até 10%. Nas atividades, o erro pode ser maior. Por isso, não precisa comer de volta tudo o que o cardio mostra.</p><p>Quem dá a resposta final é a balança: acompanhe por 2 ou 3 semanas e ajuste.</p><p>As contas foram revistas em dezembro de 2026. Atividades mais antigas ficaram com o número da época.</p>',
  e:3,a:[['kcal','Ver minhas calorias']],f:['frank05|a fórmula de Mifflin ficou a até 10% do valor medido em mais gente do que as outras.','herr24|o Compêndio de Atividades Físicas, com o gasto médio de cada atividade.','ludlow16|a fórmula da caminhada, com velocidade e altura.'],
  s:'calorias kcal gasto calorico exato certo errado relogio smartwatch conta formula mifflin met',j:['emagrecer','ritmo','cardioapp']},
-dieta:{t:'app',q:'Como planejo o que vou comer?',r:'No Perfil, abra a aba Dieta e monte um cardápio.',
+dieta:{t:'app',q:'Como planejo o que vou comer?',r:'Na barra de baixo, abra Dieta e monte um cardápio.',
  x:'<p>Escolha os alimentos de cada refeição e os dias da semana. O cardápio aparece pronto em cada dia, e você só marca o que comeu.</p><p>Quer um ponto de partida? <b>Ver um exemplo</b> monta um dia com as porções ajustadas para as suas metas. Troque o que quiser. O que você muda em um dia vale só para ele.</p><p>A lista de compras soma tudo para a semana.</p>',
  a:[['cardapio','Abrir o cardápio']],s:'dieta cardapio planejar refeicao comida calorias macros proteina lista compras marmita alimento',j:['produto','proteina','calorias']},
 produto:{t:'app',q:'Como cadastro um produto pelo código de barras?',r:'Na aba Dieta, em Meus produtos, toque em Ler código.',
  x:'<p>Aponte a câmera para as listras. O app busca o produto e preenche calorias, proteína, carboidrato e gordura. Confira com o rótulo e salve.</p><p>A busca usa o Open Food Facts, um banco aberto feito por voluntários. Muitos produtos brasileiros ainda não estão lá, e algum número pode estar errado. Se não achar, copie o rótulo uma vez: na próxima leitura, o app já conhece.</p><p>A câmera não abriu? Libere o acesso nas configurações do navegador, tire uma foto do código ou digite os números.</p>',
  a:[['produto','Abrir Meus produtos']],s:'codigo barras camera escanear scanner ler rotulo tabela nutricional cadastrar alimento novo marca whey ean',j:['dieta','calorias','privacidade']},
-ferramentas:{t:'app',q:'Que ferramentas o app tem?',r:'Duas calculadoras em Meus dados, e a aba Dieta.',
+ferramentas:{t:'app',q:'Que ferramentas o app tem?',r:'Duas calculadoras no Perfil, em Meus dados, e a aba Dieta.',
  x:'<ul><li><b>Carga certa:</b> o peso para qualquer número de repetições, pelos seus treinos.</li><li><b>Batimentos no cardio:</b> suas faixas de esforço pela idade. Dá para medir o pulso tocando na tela.</li><li><b>Dieta:</b> metas do dia, refeições, cardápio da semana e produtos.</li></ul>',
  a:[['carga','Carga certa'],['bat','Batimentos no cardio'],['dieta','Abrir a Dieta']],s:'ferramenta calculadora 1rm maximo batimento pulso frequencia cardiaca zona proteina conta',j:['peso','calorias','cardioq']},
 salvos:{t:'app',q:'Onde ficam meus treinos? Posso perder?',r:'Com conta, ficam salvos na internet e aparecem em qualquer celular.',
@@ -10535,14 +10538,14 @@ const solto=()=>!document.querySelector('dialog[open]:not(#faq):not(#dlg)');
 function fora(){if(D.open)D.close();const a=$('#dlg');if(a.open)a.close();try{rpClose()}catch(e){}}
 const ate=s=>requestAnimationFrame(()=>{const e=document.querySelector(s),h=document.querySelector('header');if(e)scrollBy({top:e.getBoundingClientRect().top-(h?h.getBoundingClientRect().bottom:0)-12,behavior:'instant'})});
 const aj=p=>{const a=$('#dlg');if(a.open){D.close();AJ.go(p)}else AJ.open(p)};
-const painelEm=t=>{fora();PTAB=t;navGo('painel')},perfilEm=(p,s)=>{fora();navGo('perfil');pfPg(p);if(s)ate(s)};
+const dietaEm=s=>{fora();navGo('dieta');if(s)ate(s)},painelEm=t=>{fora();PTAB=t;navGo('painel')},perfilEm=(p,s)=>{fora();navGo('perfil');pfPg(p);if(s)ate(s)};
 /* [precisa de um treino montado?, o que faz] */
 const AC={
   wz:[0,()=>{fora();wzOpen()}],wzm:[1,()=>{fora();wzOpen('melhora:'+DV().id)}],
   leve:[1,()=>{fora();LV.abre('d')}],volta:[1,()=>{fora();LV.abre('r')}],  editar:[1,()=>{fora();if(T==='_p')navGo('treino');openEd()}],divs:[1,()=>{fora();$('#dvm').click()}],
   treino:[1,()=>{fora();navGo('treino')}],cardio:[1,()=>{fora();navGo('cardio')}],imagens:[1,()=>{fora();galOpen()}],
   evolucao:[1,()=>painelEm('e')],musculos:[1,()=>painelEm('g')],calendario:[1,()=>painelEm('c')],
-  perfil:[1,()=>perfilEm('p')],corpo:[1,()=>perfilEm('b','#pxp')],kcal:[1,()=>perfilEm('n','#pfcal')],dieta:[1,()=>perfilEm('n')],produto:[1,()=>perfilEm('n','#dim')],cardapio:[1,()=>perfilEm('n','#dip')],leitura:[1,()=>perfilEm('b')],carga:[0,()=>ferAbre('carga')],bat:[0,()=>ferAbre('bat')],prot:[1,()=>perfilEm('n')],meta:[1,()=>perfilEm('d','[data-pf=dias]')],
+  perfil:[1,()=>perfilEm('p')],corpo:[1,()=>perfilEm('b','#pxp')],kcal:[1,()=>dietaEm('#pfcal')],dieta:[1,()=>dietaEm()],produto:[1,()=>dietaEm('#dim')],cardapio:[1,()=>dietaEm('#dip')],leitura:[1,()=>perfilEm('b')],carga:[0,()=>ferAbre('carga')],bat:[0,()=>ferAbre('bat')],prot:[1,()=>dietaEm()],meta:[1,()=>perfilEm('d','[data-pf=dias]')],
   desc:[0,()=>aj(RC.m()==='n'?'crono':'desc')],aviso:[0,()=>aj(RC.m()==='n'?'crono':'aviso')],ajustes:[0,()=>aj('root')],
   backup:[0,()=>{aj('root');const b=$('#bko');b.scrollIntoView({block:'center'});b.focus({preventScroll:true})}],
   conta:[0,()=>{fora();openAuth('up')}],entrar:[0,()=>{fora();openAuth('in')}],tut:[0,()=>{fora();$('#tutb').click()}],apk:[0,()=>{fora();apdBaixa()}],lg:[0,()=>lgAbre('privacidade')]};
@@ -11623,7 +11626,7 @@ const bate=v=>{const e=4*v[1]+4*v[2]+9*v[3];return Math.abs(e-v[0])<=Math.max(25
 return{GR,REF,DS,NC,tab,ali,meu,nor,plural,qn,nb,qt,val,soma,busca,meta,piso,dn,nd,sem,planoDe,novas,limpaOk,dia,diasTx,limpa,lpAl,poda,usos,exemplo,compra,peso,off,bate,cp,nu,r1,tx}})();
 
 /* =====================================================================
-   Aba Dieta: refeições do dia, cardápio, produtos e leitor de código de barras.
+   Aba Dieta (barra de baixo): refeições do dia, cardápio, produtos e leitor de código de barras.
    As contas estão em dietc.js, a tabela em alim_dados.js e o leitor em ean.js.
    ===================================================================== */
 Object.assign(IK,{barra:'<path d="M3.500 8V5.500A1.500 1.500 0 0 1 5 4h2.500M16.500 4H19a1.500 1.500 0 0 1 1.500 1.500V8M20.500 16v2.500A1.500 1.500 0 0 1 19 20h-2.500M7.500 20H5a1.500 1.500 0 0 1-1.500-1.500V16M7.500 8v8M10.500 8v8M13.300 8v8M16.500 8v8"/>',
@@ -11711,8 +11714,8 @@ function mediaH(){const m=metas(),L=[];for(let i=1;i<=7;i++){const t=totD(DTC.dn
   return '<h2>Média dos últimos 7 dias</h2><div class="pfr2"><div><span>Calorias</span><b>'+n0(Math.round(a[0]/10)*10)+'</b><small>'+(m?'meta: '+n0(m.k)+' kcal':'kcal por dia')+'</small></div><div><span>Proteína</span><b>'+Math.round(a[1])+' g</b><small>'+(m?'meta: '+m.p+' g':'por dia')+'</small></div></div><p class="hint">Conta os '+L.length+' dias que você anotou, sem contar hoje.</p>'}
 
 /* ---------- desenho da aba ---------- */
-const SEC={dih:topo,dir:refsH,dip:planosH,dim:prodsH,dis:mediaH},UL={};
-function sec(k,forca){const e=document.getElementById(k);if(!e)return;const h=PFPG==='n'?SEC[k]():'';if(!forca&&UL[k]===h&&e.innerHTML)return;UL[k]=h;e.innerHTML=h}
+const VIS=()=>T==='_p'&&PVIEW()==='dieta',SEC={dih:topo,dir:refsH,dip:planosH,dim:prodsH,dis:mediaH},UL={};
+function sec(k,forca){const e=document.getElementById(k);if(!e)return;const h=VIS()?SEC[k]():'';if(!forca&&UL[k]===h&&e.innerHTML)return;UL[k]=h;e.innerHTML=h}
 function aba(){if(HJ!==hoje()){if(DIA===HJ)DIA=hoje();HJ=hoje()}const a=document.activeElement,f=a&&a.dataset&&a.dataset.di&&a.closest('.pf')?a.dataset.di:'';Object.keys(SEC).forEach(k=>{try{sec(k)}catch(e){console.error(e)}});
   if(f&&!document.activeElement.dataset.di){const n=[...document.querySelectorAll('.pf [data-di]')].find(x=>x.dataset.di===f);if(n)n.focus({preventScroll:true})}}
 function pinta(){aba();if(D.open&&PI.length&&TELA[top_().k].vivo)tela(1)}
@@ -11894,9 +11897,9 @@ B.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.target;if(t
 B.addEventListener('submit',e=>{if(e.target.id!=='dicf')return;e.preventDefault();const i=$('#dicn'),c=EAN.norm(i.value);if(!c){i.setAttribute('aria-invalid','true');toast(i.value.replace(/\D/g,'').length<8?'Digite todos os números do código, são 8 ou 13.':'Esse código não confere. Veja se algum número está trocado.');i.focus();return}cam.para();achou(c)});
 
 try{localStorage.removeItem('fer_prot')}catch(e){}
-window.diUpd=aba;window.diMt=()=>dd().mt;aba();
+window.diUpd=aba;window.diMt=()=>dd().mt;if(VIS()&&!document.getElementById('dih'))pfRender();else aba();
 return{abre,volta,dd,muda,cD,cP,metas,cam,achou,pi:()=>PI,ir:()=>{perfilN()}}})();
-function perfilN(){document.querySelectorAll('dialog[open]').forEach(d=>d.close());navGo('perfil');pfPg('n');scrollTo(0,0)}
+function perfilN(){document.querySelectorAll('dialog[open]').forEach(d=>d.close());navGo('dieta')}
 
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 proxAuto();render();pend();puxar().then(render).catch(()=>{});reenviar();if(SS)carregarHist(8000).catch(()=>{});
