@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261225172238">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hNJVo/C5MVcUpq1PN/Y+EaswrzcKzJM+hDHmLtFZlRc=' 'sha256-lXl6LnNDLYMvaCTS0wcccsZPU3a5UBdRRkft/8AuIjw=' 'sha256-Qg8nBbNdj98Ma7IMsBpBt+K0BJaZUsOutw5gpi7ri/g=' 'sha256-uRLxQWu1rAqY2rosJzzsB1GwHxE+KeUM97XATxqpd5I='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src 'self' blob: data:; connect-src 'self' blob: data: https://ldgljhfjhnvnutupmodm.supabase.co https://api.pwnedpasswords.com https://raw.githubusercontent.com https://world.openfoodfacts.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="build" content="20261225173843">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hNJVo/C5MVcUpq1PN/Y+EaswrzcKzJM+hDHmLtFZlRc=' 'sha256-lXl6LnNDLYMvaCTS0wcccsZPU3a5UBdRRkft/8AuIjw=' 'sha256-Qg8nBbNdj98Ma7IMsBpBt+K0BJaZUsOutw5gpi7ri/g=' 'sha256-5oESWN7uu/e9P4TkC28kM036wC0Wq6GWKFoz74TWBw8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src 'self' blob: data:; connect-src 'self' blob: data: https://ldgljhfjhnvnutupmodm.supabase.co https://api.pwnedpasswords.com https://raw.githubusercontent.com https://world.openfoodfacts.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f1f4f8" id="thm">
 <script>
@@ -4077,12 +4077,38 @@ function obsFix(){
 async function reenviar(){if(localStorage.getItem('planoPend'))sendPlano();const p=J('pend',[]);if(!p.length||!SS)return;
   p.forEach(g=>g.forEach(r=>{if(!r.id)r.id=uuid()}));S('pend',p);
   try{await post(p.flat());S('pend',[]);pend();toast('Treinos pendentes enviados.');puxar().then(render).catch(()=>{})}catch(e){}}
-async function histSrv(sig){const out=[];
+/* o histórico inteiro, ou só um pedaço dele (fil) */
+async function histTudo(sig,fil){const out=[];
   for(let o=0;;o+=1000){let a,dp=DPOK;
-    for(;;){try{const r=await sbq('sets?select=data,treino,exercicio,serie,meta,peso,reps,obs,rir'+(dp?',drops':'')+'&order=data.asc,created_at.asc,id.asc&limit=1000&offset='+o,{signal:sig});a=await r.json();break}
+    for(;;){try{const r=await sbq('sets?select=data,treino,exercicio,serie,meta,peso,reps,obs,rir'+(dp?',drops':'')+(fil||'')+'&order=data.asc,created_at.asc,id.asc&limit=1000&offset='+o,{signal:sig});a=await r.json();break}
       catch(e){if(dp&&e&&e.status===400&&/drops/i.test(e.message||'')){dp=false;DPOK=false;continue}throw e}}
     for(const x of a)out.push([x.data,x.treino,x.exercicio,x.serie,x.meta||'',x.peso,x.reps,x.obs||'',x.rir==null?'':x.rir,Array.isArray(x.drops)&&x.drops.length?x.drops:'']);if(a.length<1000)break}
   return out}
+/* ---- só o que mudou ----
+   O servidor resume cada pedaço de 10 dias em [quantas séries, número do conteúdo]. O aparelho guarda, em histD, o resumo do
+   pedaço que baixou e uma marca do que ficou salvo aqui. Só aproveita o que está salvo se as DUAS coisas baterem:
+   assim uma mudança feita em outro aparelho, ou uma cópia local alterada, faz o pedaço ser baixado de novo.
+   Sem a função no servidor, com resposta estranha ou a cada 30 dias, baixa tudo, como sempre foi. */
+const hPed=d=>{const x=+d.slice(8,10);return d.slice(0,8)+(x<11?0:x<21?1:2)},
+  hMar=L=>{const t=JSON.stringify(L);let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}return L.length+'.'+(a>>>0).toString(36)+'.'+(b>>>0).toString(36)},
+  hSep=H=>{const m={};for(const v of H){const d=String(v&&v[0]);if(!/^\d{4}-\d\d-\d\d$/.test(d))return null;(m[hPed(d)]=m[hPed(d)]||[]).push(v)}return m},
+  hFil=k=>{const y=+k.slice(0,4),m=+k.slice(5,7),q=+k.slice(8),a=k.slice(0,8);return'&data=gte.'+a+['01','11','21'][q]+'&data=lt.'+(q<2?a+['11','21'][q]:(m<12?y+'-'+String(m+1).padStart(2,'0'):y+1+'-01')+'-01')};
+let HOK=true;
+async function histSrv(sig){if(!SS)throw sbErr('login',{login:1});const uid=SS.uid,meu=()=>{if(!SS||SS.uid!==uid)throw sbErr('outra conta',{login:1})};let R=null;
+  if(HOK)try{R=await (await sbq('rpc/hist_resumo',{method:'POST',body:{},signal:sig})).json();
+      if(!R||typeof R!=='object'||Array.isArray(R)||!Object.keys(R).every(k=>/^\d{4}-\d\d-[012]$/.test(k)&&Array.isArray(R[k])&&R[k][0]>0&&typeof R[k][1]==='string'))R=null}
+    catch(e){if(e&&(e.name==='AbortError'||e.login||e instanceof TypeError&&!e.status))throw e;if(e&&e.status===404)HOK=false;R=null}
+  if(!R){const h=await histTudo(sig);meu();return h}
+  const ks=Object.keys(R).sort(),D=J('histD',null),B=D&&D.u===uid&&D.v===1&&Date.now()-D.t<2592e6&&Date.now()>=D.t?hSep(J('hist',[])):null,
+    ok=k=>{const x=B&&D.m&&D.m[k];return!!x&&!!B[k]&&x[0]===R[k][1]&&B[k].length===R[k][0]&&x[1]===hMar(B[k])},falta=ks.filter(k=>!ok(k));
+  let N={},t=D&&D.t;
+  if(!B||falta.length>8||falta.length>3&&falta.length>ks.length/2){N=hSep(await histTudo(sig))||{};t=Date.now();const out=[];meu();
+    Object.keys(N).sort().forEach(k=>{for(const v of N[k])out.push(v)});hGua(uid,t,N,R);return out}
+  for(const k of falta)N[k]=await histTudo(sig,hFil(k));
+  meu();const F={},out=[];ks.forEach(k=>{const L=N[k]||B[k];if(L.length)F[k]=L;for(const v of L)out.push(v)});
+  hGua(uid,t,F,R);return out}
+/* guarda o resumo só dos pedaços que chegaram com o número certo de séries: os outros são baixados de novo na próxima */
+function hGua(u,t,F,R){const m={};Object.keys(F).forEach(k=>{if(R[k]&&F[k].length===R[k][0])m[k]=[R[k][1],hMar(F[k])]});try{S('histD',{v:1,u,t,m})}catch(e){try{localStorage.removeItem('histD')}catch(x){}}}
 
 $('#go').onclick=async()=>{
   const d=dr(),rows=[];let bad=null;
@@ -9692,7 +9718,7 @@ async function bkOut(){
   var fotos=[],n=0,inc=false;try{n=window.fBk?await fBk.n():0}catch(e){}
   if(n){var s=await ask({t:'Incluir as fotos de evolução?',x:'Você tem '+qt_(n,'foto','fotos')+'. Com '+(n===1?'ela':'elas')+', o arquivo fica maior e mostra o seu corpo para quem o abrir: guarde em um lugar seguro.',ok:'Incluir fotos',mid:'Só os dados',ic:'img'});if(s===false)return;inc=s===true}
   showLd('Preparando seu backup…','Só um instante');
-  try{var H;if(SS){try{H=await histSrv()}catch(e){hideLd();return toast('Sem conexão com a conta. Tente de novo quando a internet voltar.')}}else H=J('hist',[]);
+  try{var H;if(SS){try{H=await histTudo()}catch(e){hideLd();return toast('Sem conexão com a conta. Tente de novo quando a internet voltar.')}}else H=J('hist',[]);
     H=H.concat(J('pend',[]).flat().map(function(r){return[r.data,r.treino,r.exercicio,r.serie,r.meta||'',r.peso,r.reps,r.obs||'',r.rir==null?'':r.rir,r.drops||'']}));
     if(inc)fotos=await fBk.out();
     var pl=JSON.parse(JSON.stringify(P)),o={app:'treino',versao:1,em:new Date().toISOString(),nome:J('nome',''),ativa:localStorage.getItem('ativa')||'',series:H,plano:pl,cardio:J('walks',[]),fotos:fotos};
