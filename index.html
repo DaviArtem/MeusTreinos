@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261225021113">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hNJVo/C5MVcUpq1PN/Y+EaswrzcKzJM+hDHmLtFZlRc=' 'sha256-lXl6LnNDLYMvaCTS0wcccsZPU3a5UBdRRkft/8AuIjw=' 'sha256-Qg8nBbNdj98Ma7IMsBpBt+K0BJaZUsOutw5gpi7ri/g=' 'sha256-BBk8QYzE5csECumi0YeAIww7NYPdXXZjuIzLTzZ9yj4='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src blob: data:; connect-src 'self' blob: data: https://ldgljhfjhnvnutupmodm.supabase.co https://api.pwnedpasswords.com https://raw.githubusercontent.com https://world.openfoodfacts.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="build" content="20261225024016">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hNJVo/C5MVcUpq1PN/Y+EaswrzcKzJM+hDHmLtFZlRc=' 'sha256-lXl6LnNDLYMvaCTS0wcccsZPU3a5UBdRRkft/8AuIjw=' 'sha256-Qg8nBbNdj98Ma7IMsBpBt+K0BJaZUsOutw5gpi7ri/g=' 'sha256-Fl4xj1h1Dnt1fDcVOb7UnTucvBT+TuVSZhO3uMgfJW0='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src blob: data:; connect-src 'self' blob: data: https://ldgljhfjhnvnutupmodm.supabase.co https://api.pwnedpasswords.com https://raw.githubusercontent.com https://world.openfoodfacts.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f1f4f8" id="thm">
 <script>
@@ -670,7 +670,7 @@ dialog{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--mut) 40%,tra
 .thp .l{position:absolute;left:8px;top:8px;width:44%;height:5px;border-radius:3px;background:var(--ink);opacity:.85}
 .thp .c{position:absolute;left:6px;right:6px;bottom:6px;height:23px;border-radius:7px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;gap:4px;padding:0 7px}
 .thp .c i{display:block;width:9px;height:9px;border-radius:50%;flex:none}
-html.thx,html.thx *,html.thx *::before,html.thx *::after{transition:background-color .35s,color .35s,border-color .35s,fill .35s,stroke .35s!important}
+html.thx *,html.thx *::before,html.thx *::after{transition:none!important}
 /* superset e dropset */
 .ssh{margin:18px 4px 6px;font:700 calc(14px*var(--fz)) Barlow,sans-serif;color:var(--acct,var(--acc))}
 .ssh+.card{margin-top:0}
@@ -5382,7 +5382,7 @@ const TR=(()=>{
       +'<p class="fore">Última vez <b>20 kg × 10</b></p>'
       +'<section class="fosc2" data-a="peso"><div class="fosc"><span>Peso</span></div><div class="fosr"><span class="fosb">−</span><b class="s-num" data-a="kg">'+kg+'<small>kg</small></b><span class="fosb" data-a="mais">+</span></div></section>'
       +'<section class="fosc2"><div class="fosc"><span>Repetições</span></div><div class="fosr"><span class="fosb">−</span><b class="s-num">10</b><span class="fosb">+</span></div></section>'
-      +'<div class="forw"><div class="fosc"><span>Quantas repetições ainda dava para fazer?</span><em>RIR</em></div><div class="forir">'+[0,1,2,3,4,5].map(v=>'<span class="forc">'+v+'</span>').join('')+'</div><p class="forh"><span>0: nenhuma, foi até o limite</span><span>5: muitas</span></p></div>')
+      +'<div class="forw" data-a="rir"><div class="fosc"><span>Quantas repetições ainda dava para fazer?</span><em>RIR</em></div><div class="forir">'+[0,1,2,3,4,5].map(v=>'<span class="forc" data-v="'+v+'" data-a="r'+v+'"'+(o.i===v?' aria-pressed="true"':'')+'>'+v+'</span>').join('')+'</div><p class="forh"><span>0: nenhuma, foi até o limite</span><span>5: muitas</span></p></div>')
      +'<div class="fof"><div class="fotm" data-a="rel"'+(o.r?'':' hidden')+'>'+relogio(o.r===2)+'</div><span class="fogo" data-a="salva"><span class="l">Salvar série '+s+'</span><small class="s" data-a="res">'+kg+' kg × 10</small></span></div><div class="fopp" data-a="pop" hidden></div>'}},
    fim:()=>({c:0,h:'<div class="foh"><span class="fox">'+ik('x')+'<span>Sair</span></span><div><b>Treino de teste</b><small>2 de 2 séries</small></div><span class="fol">'+SV(IC.lis,2.4)+'<span>Lista</span></span></div><div class="fop"><i class="d"></i><i class="d"></i></div>'
      +corpo('<div class="fodn"><div class="fock">'+ik('ok')+'</div><h2>Treino completo</h2><p class="fodp">Supino reto</p><dl class="fodl" style="--n:3"><div><dt>Séries</dt><dd>2</dd></div><div><dt>Peso levantado</dt><dd>450 kg</dd></div><div><dt>Tempo</dt><dd>1 min</dd></div></dl><div class="fodr2"><h3>'+SV(IC.est)+' Novo recorde</h3><ul><li><b>Supino reto</b><span>22,5 kg × 10</span><small>antes 20 kg × 10</small></li></ul></div></div>')
@@ -5448,9 +5448,10 @@ const TR=(()=>{
    treino:{n:'Fazer um treino',d:'Começar, salvar e registrar',c:0,i:()=>SV(IC.hal),p:[
     {s:'casa',h:'go',g:'go',r:'Começar treino',t:'Hora de treinar',x:'Este é o treino de hoje. Toque em <b>Começar treino</b>.',a:()=>240},
     {s:'foco',h:'peso',g:'mais',r:'Mais 2,5 quilos',t:'Coloque o peso',x:'O app já traz o da última vez: <b>20 kg</b>. Ficou fácil? Toque no <b>+</b> para subir.',a:P=>{num(P('kg'),'22,5');P('res').textContent='22,5 kg × 10';return 1000}},
-    {s:'foco',k:{p:'22,5'},h:'salva',g:'salva',r:'Salvar série 1',t:'Fez a série? Salve',x:'Foram 10 repetições com 22,5 kg. Toque em <b>Salvar série 1</b>.',a:P=>{const o=P('pop');o.innerHTML='<div class="fopc"><div class="fosp">'+[0,1,2,3,4,5,6,7,8,9].map(i=>'<i style="--a:'+i*36+'deg;--d:'+(86+i%3*18)+'px;--t:'+(i%2?'0':'.06')+'s"></i>').join('')+'</div><div class="fost2">'+SV(IC.est)+'</div><b>Novo recorde</b><span>Supino reto</span><strong>22,5 kg × 10</strong><small>Antes: 20 kg × 10</small></div>';o.hidden=false;apaga();vib([40,50,40,50,120]);return 2100}},
+    {s:'foco',k:{p:'22,5'},h:'rir',g:'r2',F:[.86,.92],r:'RIR 2: dava para fazer mais duas',t:'Anote o RIR: é importante',x:'São as repetições que ainda dava para fazer. Com ele, o app sabe a hora de <b>subir o peso</b>. Faria mais duas? Toque no <b>2</b>.',a:P=>{P('r2').setAttribute('aria-pressed','true');vib(10);return 800}},
+    {s:'foco',k:{p:'22,5',i:2},h:'salva',g:'salva',r:'Salvar série 1',t:'Fez a série? Salve',x:'Foram 10 repetições com 22,5 kg e RIR 2. Toque em <b>Salvar série 1</b>.',a:P=>{const o=P('pop');o.innerHTML='<div class="fopc"><div class="fosp">'+[0,1,2,3,4,5,6,7,8,9].map(i=>'<i style="--a:'+i*36+'deg;--d:'+(86+i%3*18)+'px;--t:'+(i%2?'0':'.06')+'s"></i>').join('')+'</div><div class="fost2">'+SV(IC.est)+'</div><b>Novo recorde</b><span>Supino reto</span><strong>22,5 kg × 10</strong><small>Antes: 20 kg × 10</small></div>';o.hidden=false;apaga();vib([40,50,40,50,120]);return 2100}},
     {s:'foco',k:{p:'22,5',s:2,r:1},R:1,h:'rel',t:'O descanso começa sozinho',x:'No fim do tempo, o celular avisa você. Aqui o relógio está <b>acelerado</b>.',e:P=>{const n=P('tm'),c=P('arc');corre(calm()?0:5200,x=>{const s=Math.ceil(180*(1-x));n.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');c.style.strokeDashoffset=(150.8*(1-x)).toFixed(1)},()=>{pronto_(P);vib([120,60,120])},700)}},
-    {s:'foco',k:{p:'22,5',s:2,r:2},h:'salva',g:'salva',r:'Salvar série 2',t:'Agora a última',x:'Descansou e fez mais 10 repetições? Toque em <b>Salvar série 2</b>.',e:pronto_,a:()=>240},
+    {s:'foco',k:{p:'22,5',s:2,r:2,i:1},h:'salva',g:'salva',r:'Salvar série 2',t:'Agora a última',x:'Mais 10 repetições, e agora só sobrava 1: <b>RIR 1</b>. Toque em <b>Salvar série 2</b>.',e:P=>{pronto_(P);P('r1').setAttribute('aria-pressed','true')},a:()=>240},
     {s:'fim',h:'reg',g:'reg',r:'Registrar treino',t:'Guarde o treino',x:'Toque em <b>Registrar treino</b>. É ele que leva tudo para o seu histórico.',a:P=>{P('reg').innerHTML='<span class="l s-reg">'+ik('ok')+'Treino registrado</span>';vib([30,40,60]);return 1000}}]},
    ficha:{n:'A sua ficha',d:'Assistente, ordem e trocas',c:4,i:()=>ik('wand'),p:[
     {s:'casa',h:'dv',g:'dv',F:[.9,.84],r:'Trocar a divisão',t:'A ficha fica aqui',x:'<b>Divisão</b> é a sua ficha, com os treinos A, B e C. Para montar outra, toque em <b>Trocar</b>.',a:()=>240},
@@ -5531,7 +5532,7 @@ const TR=(()=>{
       /* pouco espaço: não coube o quadro todo, então garante que o ponto de toque apareça */
       const o=acha(st.g||st.f,P);if(B&&o&&B.contains(o)&&!HF){const a=ret(o);if(a.b-dy>br.b-6)dy=pren(a.b-br.b+10);else if(a.t-dy<br.t+4)dy=pren(a.t-br.t-10)}
       lugar=(r.t+r.b)/2-dy>vh*.62?'t':'b'}
-    if(dy){B.scrollTop+=dy;r=ret(H);const n=B.firstElementChild;if(!calm()&&n.animate&&!g('tr').classList.contains('trz'))n.animate([{transform:'translateY('+dy+'px)'},{transform:'none'}],{duration:480,easing:'cubic-bezier(.22,1,.36,1)'})}
+    if(dy){B.scrollTop+=dy;r=ret(H)}
     let x,hT=Math.max(r.t-pd,br?br.t:0),hB=Math.min(r.b+pd,br?br.b:vh);
     if(lado){x=pr.r+22;y=Math.max(ti+12,Math.min(vh-bi-ch-12,(hT+hB)/2-ch/2));ar.className='tra e';ar.style.setProperty('--ax',Math.max(26,Math.min(ch-26,(hT+hB)/2-y))+'px')}
     else{x=(vw-cw)/2;y=lugar==='b'?Math.min(hB+F,vh-bi-ch-10):Math.max(hT-F-ch,ti+10);
@@ -5542,7 +5543,9 @@ const TR=(()=>{
     c.style.transform='translate3d('+Math.round(x)+'px,'+Math.round(y)+'px,0)';
     /* onde tocar */
     const al=acha(st.g,P),bt=g('trg');if(al&&!HF){const a=ret(al),m=Math.max(0,(46-Math.min(a.w,a.h))/2);bt.style.cssText='left:'+(a.l-m)+'px;top:'+(a.t-m)+'px;width:'+(a.w+2*m)+'px;height:'+(a.h+2*m)+'px'}
-    const de=HF?null:acha(st.f||st.g,P),fi=g('trf');if(de){const q=st.f&&de.querySelector('.exg')||de,a=ret(q),larg=a.w>150;F2=st.F||[larg?.88:a.w>76?.8:.7,a.b+34>vh?.34:larg?.56:.8];fi.style.transform='translate3d('+Math.round(a.l+a.w*F2[0])+'px,'+Math.round(a.t+a.h*F2[1])+'px,0)';fi.className=st.m||''}}
+    const de=HF?null:acha(st.f||st.g,P),fi=g('trf');if(de){const q=st.f&&de.querySelector('.exg')||de,a=ret(q),larg=a.w>150;F2=st.F||[larg?.88:a.w>76?.8:.7,a.b+34>vh?.34:larg?.56:.8];fi.style.transform='translate3d('+Math.round(a.l+a.w*F2[0])+'px,'+Math.round(a.t+a.h*F2[1])+'px,0)';fi.className=st.m||''}
+    /* a rolagem anima só depois de medir tudo: durante a animação as posições ainda não são as finais */
+    if(dy){const n=B.firstElementChild;if(!calm()&&n.animate&&!g('tr').classList.contains('trz'))n.animate([{transform:'translateY('+dy+'px)'},{transform:'none'}],{duration:480,easing:'cubic-bezier(.22,1,.36,1)'})}}
   /* muda só o destaque, com o cartão no lugar (para mostrar o efeito do toque) */
   function foca(a){HF=a;lay()}
 
@@ -5630,7 +5633,7 @@ const TR=(()=>{
     if(!on)return;on=false;vez++;limpa();L='';
     g('tr').hidden=true;g('trst').innerHTML='';g('trm').innerHTML='';document.documentElement.classList.remove('trx');inr.forEach(e=>{e.inert=false});inr=[];
     document.removeEventListener('keydown',tecla,true);
-    const first=!J('tut',false);S('tut',1);const td=TD;if(td){TD=false;render()}if(td||first)auth=true;
+    const first=!J('tut',false);S('tut',1);const td=TD;if(td){TD=false;THP=0;render()}else thTela();if(td||first)auth=true;
     scrollTo({top:sy,behavior:'instant'});
     if((auth||TRJ)&&!SS){const j=TRJ;TRJ=false;openAuth(FRESH0()&&!j?'up':'in')}
     else{TRJ=false;try{if(fo&&fo.focus&&document.contains(fo))fo.focus({preventScroll:true})}catch(e){}}}
@@ -5669,13 +5672,19 @@ const ORIGC=TH[1].cols;
 function thBuild(){const g=$('#thg');if(!g)return;const sv=thSave();
   const tile=t=>`<button type="button" class="thb" role="radio" aria-checked="${t.id===sv}" data-th="${t.id}"><span class="thp t-${t.id}" aria-hidden="true"><span class="l"></span><span class="c">${thDots(t)}</span></span><b>${esc(t.n)}</b><small>${esc(t.g)}</small></button>`;
   g.innerHTML='<p class="thh">Padrão</p>'+TH.slice(0,3).map(tile).join('')+'<p class="thh">Inspirados em jogos</p>'+TH.slice(3).map(tile).join('')}
+let THP=0;
+/* redesenha o app com as cores novas, só quando ele volta a aparecer */
+function thTela(){if(!THP)return;THP=0;clearTimeout(thSet.t);render()}
 function thSet(id){
-  const h=document.documentElement,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!calm){h.classList.add('thx');clearTimeout(thSet.t);thSet.t=setTimeout(()=>h.classList.remove('thx'),420)}
+  /* sem isto, cada elemento da página anima a própria cor ao mesmo tempo, e o celular trava */
+  const H=document.documentElement;H.classList.add('thx');clearTimeout(thSet.x);thSet.x=setTimeout(()=>H.classList.remove('thx'),250);
   thApply(id);try{S('th',id)}catch(e){}
   COLS.splice(0,COLS.length,...THR.cols);
+  accSet(document.body.classList.contains('fresh')?COLS[0]:T==='_p'?THR.pn||COLS[0]:COLS[Math.max(0,WK().findIndex(w=>w.k===T))%COLS.length]);
   document.querySelectorAll('#thg .thb').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.th===id)));
-  render()}
+  THP=1;clearTimeout(thSet.t);
+  if(!$('#dlg').open&&!TR.on)thTela();else if(innerWidth>700)thSet.t=setTimeout(thTela,400)}
+$('#dlg').addEventListener('close',thTela);
 $('#thg').addEventListener('click',e=>{const b=e.target.closest('.thb');if(b)thSet(b.dataset.th)});
 try{const mq=matchMedia('(prefers-color-scheme: dark)'),f=()=>{if(thSave()==='auto'){thApply('auto');COLS.splice(0,COLS.length,...THR.cols);render()}};mq.addEventListener?mq.addEventListener('change',f):mq.addListener(f)}catch(e){}
 thBuild();
@@ -10072,7 +10081,7 @@ falha:{t:'tre',q:'Preciso ir até o limite em toda série?',r:'Não. Parar com 1
  x:'<p>O limite, que muita gente chama de falha, é quando você não consegue fazer mais nenhuma. Para o músculo crescer, vale chegar perto dele. Para ganhar força, a distância parece importar pouco.</p><p>Quer ir até o fim? Deixe para a última série, em máquinas ou polias. No supino e no agachamento com barra, sem ninguém por perto, pare antes.</p>',
  n:'esforco',e:3,f:['refalo23|15 estudos: a vantagem de ir até a falha foi muito pequena.','robin24|55 estudos: para músculo, terminar mais perto da falha ajuda. Para força, quase não muda.'],
  s:'falha maximo ate o fim esforco intensidade cansar no pain',j:['rir','peso','descanso']},
-rir:{t:'tre',q:'O que é RIR? Preciso preencher?',r:'É quantas repetições ainda dava para fazer. Preencher é opcional.',v:'rir',
+rir:{t:'tre',q:'O que é RIR? Preciso preencher?',r:'É quantas repetições ainda dava para fazer. Vale a pena anotar: é importante para acertar o peso. Mas dá para salvar a série sem ele.',v:'rir',
  x:'<p>Terminou a série sentindo que faria mais duas? RIR 2. Foi até o limite? RIR 0.</p><p>Ele ajuda a acertar o peso: se quase sempre sobram 4 ou mais, está na hora de subir.</p><p>É comum errar por 1 repetição: em geral, sobram mais do que a pessoa imagina. Perto do limite e nas últimas séries, fica mais fácil acertar.</p><p>A sigla vem do inglês e quer dizer “repetições em reserva”.</p>',
  n:'esforco',e:3,f:['halper22|12 estudos: em média, sobrava 1 repetição a mais do que as pessoas achavam.'],
  s:'reserva sobrando esforco numero cor sigla',j:['peso','falha','subir']},
