@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261224231024">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hNJVo/C5MVcUpq1PN/Y+EaswrzcKzJM+hDHmLtFZlRc=' 'sha256-lXl6LnNDLYMvaCTS0wcccsZPU3a5UBdRRkft/8AuIjw=' 'sha256-Qg8nBbNdj98Ma7IMsBpBt+K0BJaZUsOutw5gpi7ri/g=' 'sha256-Fu6OZ+HuUXfvkxjFO25j9DlSHpT+rikMQa4rbGtekVs='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src blob: data:; connect-src 'self' blob: data: https://ldgljhfjhnvnutupmodm.supabase.co https://api.pwnedpasswords.com https://raw.githubusercontent.com https://world.openfoodfacts.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="build" content="20261224232050">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hNJVo/C5MVcUpq1PN/Y+EaswrzcKzJM+hDHmLtFZlRc=' 'sha256-lXl6LnNDLYMvaCTS0wcccsZPU3a5UBdRRkft/8AuIjw=' 'sha256-Qg8nBbNdj98Ma7IMsBpBt+K0BJaZUsOutw5gpi7ri/g=' 'sha256-Pr0/ESK1IiegTC+X4EefNxy4dTPjcSTGgKoGoLlZkIo='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src blob: data:; connect-src 'self' blob: data: https://ldgljhfjhnvnutupmodm.supabase.co https://api.pwnedpasswords.com https://raw.githubusercontent.com https://world.openfoodfacts.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f1f4f8" id="thm">
 <script>
@@ -4099,7 +4099,7 @@ const SBU='https://ldgljhfjhnvnutupmodm.supabase.co',SBK='sb_publishable_KuqBpAO
 let SS=J('sbs',null);
 const uuid=()=>crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:r&3|8).toString(16)});
 const sbErr=(m,x={})=>Object.assign(new Error(m),x);
-const srvFora=(st,j)=>Object.assign(new TypeError('servidor '+st),{status:st,pq:/^(banco|dia|conta)$/.test(j&&j.hint||'')?j.hint:'',aviso:/^(banco|dia|conta)$/.test(j&&j.hint||'')?String(j.message||'').slice(0,160):''}),
+const srvFora=(st,j)=>Object.assign(new TypeError('servidor '+st),{status:st,pq:/^(banco|dia|conta|fotos)$/.test(j&&j.hint||'')?j.hint:'',aviso:/^(banco|dia|conta|fotos)$/.test(j&&j.hint||'')?String(j.message||'').slice(0,160):''}),
   semSrv=e=>e&&e.status?'O servidor está ocupado agora. Tente de novo em alguns minutos.':'Sem conexão. Tente de novo quando a internet voltar.';
 function sbSet(j){SS={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,uid:(j.user&&j.user.id)||(SS&&SS.uid),u:String((j.user&&j.user.email)||(SS&&SS.u)||'').replace(/@treino\.app$/,'')};S('sbs',SS)}
 function sbOut(aviso){SS=null;localStorage.removeItem('sbs');if(aviso){toast('Sua sessão expirou. Entre de novo em Ajustes.');try{render()}catch(e){}}}
@@ -8422,8 +8422,12 @@ function fAdd(file,d0){
 function fPut(o){return dbq('f','readwrite',function(t){return t.objectStore('f').put(o)})}
 function fDel(id){return idb().then(function(db){return new Promise(function(ok,no){var t=db.transaction(['f','b'],'readwrite');t.objectStore('f').delete(id);t.objectStore('b').delete(id);t.oncomplete=ok;t.onerror=t.onabort=function(){no(t.error)}})})}
 /* ---- sincronização com a conta (tabela fotos; veja 7_fotos.sql) ---- */
-var MAXF=80;
-function fErr(e){FSTAT=e&&e.pq?(e.pq==='conta'?'cheia':'espera'):(e&&(e.status===404||/schema cache|Could not find the table|does not exist/i.test(String(e.message||''))))?'nocol':'err'}
+var MAXF=80,FN=0,FMk='',FMn=0;
+/* meses com pelo menos 4 dias de treino */
+function fMeses(){var k=[hoje(),window.__dv||0,(localStorage.getItem('hist')||'').length,(localStorage.getItem('pend')||'').length].join('|');if(k===FMk)return FMn;var m={},n=0,ad=function(d){d=ndG(d);if(!d||d>hoje())return;var q=d.slice(0,7);(m[q]=m[q]||{})[d]=1};
+  J('hist',[]).forEach(function(v){ad(v[0])});J('pend',[]).flat().forEach(function(r){ad(r.data)});Object.keys(m).forEach(function(q){if(Object.keys(m[q]).length>=4)n++});FMk=k;return FMn=n}
+function fPode(){return Math.min(MAXF,5+2*fMeses())}
+function fErr(e){FSTAT=e&&e.pq?(e.pq==='conta'?'cheia':e.pq==='fotos'?'max':'espera'):(e&&(e.status===404||/schema cache|Could not find the table|does not exist/i.test(String(e.message||''))))?'nocol':'err'}
 function paintStat(){var e=document.getElementById('pxfs');if(e&&T==='_p'&&PVIEW()==='perfil')e.innerHTML=statHTML()}
 window.fBk={
   n:function(){return fEnsure().then(function(){return FT.length})},
@@ -8439,10 +8443,11 @@ function statHTML(){
   if(!CLOUD())t='Guardar na conta está desligado: as fotos ficam só neste aparelho.';
   else if(FSTAT==='nocol')t='A conta ainda não guarda fotos. Por enquanto elas ficam neste aparelho.';
   else if(FSTAT==='sync')t='Sincronizando com a conta…';
+  else if(FSTAT==='max'&&pend)t='Sua conta já guarda '+(FN===1?'1 foto':FN+' fotos')+', o limite de agora. '+pend+(pend===1?' foto fica':' fotos ficam')+' só neste aparelho. '+(fPode()<MAXF?'Cada mês com 4 dias de treino ou mais libera 2 fotos.':'')+' Excluir uma foto também abre lugar.';
   else if(FSTAT==='cheia'&&pend)t='Sua conta chegou ao limite de espaço. '+pend+(pend===1?' foto fica':' fotos ficam')+' só neste aparelho. Exclua fotos antigas para liberar.';
   else if(FSTAT==='espera'&&pend)t='A conta não está aceitando fotos agora. '+pend+(pend===1?' foto sobe':' fotos sobem')+' sozinha'+(pend===1?'':'s')+' depois.';
   else if(FSTAT==='err')t=pend?'Sem conexão com a conta. '+pend+(pend===1?' foto sobe':' fotos sobem')+' quando a rede voltar.':'Sem conexão com a conta agora.';
-  else t=pend?pend+(pend===1?' foto aguardando envio.':' fotos aguardando envio.'):'Fotos guardadas na sua conta. Só você as vê no app.';
+  else t=pend?pend+(pend===1?' foto aguardando envio.':' fotos aguardando envio.'):'Fotos guardadas na sua conta: '+FN+' de '+Math.max(FN,fPode())+'. Só você as vê no app.'+(fPode()<MAXF?' Cada mês com 4 dias de treino ou mais libera 2.':'');
   return '<p class="hint pxhn" role="status">'+ic(IC.lock,13)+'<span>'+esc(t)+'</span></p><button type="button" class="pxsw" id="pxcl" role="switch" aria-checked="'+CLOUD()+'"><i aria-hidden="true"></i>Guardar fotos na conta</button>'}
 async function fSync(){
   if(!SS||SBSY||!window.sbq)return;
@@ -8460,14 +8465,15 @@ async function fSync(){
       try{await sbq('fotos?id=eq.'+enc(dl[i].id),{method:'DELETE',h:{Prefer:'return=minimal'}})}catch(e){rest=rest.concat(dl.slice(i));throw e}}
     if(dl.length)S('pf_fdel',rest);
     var r=await sbq('fotos?select=id,dia,pose,kg,u,w,h&order=dia.asc&limit=200'),rows=await r.json();if(!Array.isArray(rows))throw new Error('fotos');
-    var rm={};rows.forEach(function(x){rm[x.id]=x});
+    var rm={},pode=fPode(),max=false;rows.forEach(function(x){rm[x.id]=x});
     var mine=FA.filter(function(x){return x.uid===uid});
     /* o que existe só aqui: sobe. Se já subiu antes e sumiu da conta, foi excluído em outro aparelho */
     for(i=0;i<mine.length;i++){f=mine[i];if(rm[f.id]||f.bad)continue;
       if(f.sy&&rows.length){await fDel(f.id);FA=FA.filter(function(x){return x.id!==f.id});if(TU[f.id]){URL.revokeObjectURL(TU[f.id]);delete TU[f.id]}continue}
+      if(max||Object.keys(rm).length>=pode){max=true;continue}
       var bl=await fBlobL(f.id);if(!bl)continue;
       try{await sbq('fotos?on_conflict=user_id,id',{method:'POST',body:{user_id:uid,id:f.id,dia:f.d,pose:f.pose||null,kg:f.kg,u:f.u||f.t,w:f.w,h:f.h,mini:await b64(f.th),img:await b64(bl)},h:{Prefer:'resolution=ignore-duplicates,return=minimal'}})}
-      catch(e){if(e&&e.status>=400&&e.status<500&&e.status!==401&&e.status!==404){f.bad=1;await fPut(f);continue}throw e}
+      catch(e){if(e&&e.pq==='fotos'){max=true;continue}if(e&&e.status>=400&&e.status<500&&e.status!==401&&e.status!==404){f.bad=1;await fPut(f);continue}throw e}
       f.sy=true;await fPut(f);rm[f.id]={id:f.id,u:f.u||f.t,dia:f.d}}
     mine=FA.filter(function(x){return x.uid===uid});
     /* quem foi editado por último vale: dia, pose e peso */
@@ -8481,7 +8487,7 @@ async function fSync(){
       for(var k=0;k<mm.length;k++){var y=rm[mm[k].id];if(!y||!mm[k].mini)continue;
         var o={id:y.id,d:y.dia,pose:y.pose||'',kg:y.kg==null?null:+y.kg,t:Date.now(),u:+y.u||0,w:y.w,h:y.h,th:unb64(mm[k].mini),uid:uid,sy:true,rem:true};
         await fPut(o);FA.push(o)}}
-    fVis();FSTAT='ok'
+    FN=Object.keys(rm).length;fVis();FSTAT=max?'max':'ok'
   }catch(e){fErr(e)}
   finally{SBSY=0;fVis();paintStat();if(T==='_p'&&PVIEW()==='perfil'){put('pxp',fotosHTML());upd(false)}}}
 var POSE=[['frente','Frente'],['lado','Lado'],['costas','Costas']];
@@ -8492,7 +8498,7 @@ function fotosHTML(){
   if(!FT_OK)return h+'<p class="hint">Carregando…</p>';
   if(!FT.length)h+='<div class="pxem"><span class="pxei">'+ic(IC.camera,30)+'</span><b>Compare o antes e o depois</b><p>Tire uma foto hoje e outra daqui a algumas semanas: o app coloca as duas lado a lado. Use a mesma luz, a mesma distância e a mesma pose.</p></div>';
   else{var lst=FT.slice().reverse(),shown=PALL?lst:lst.slice(0,6),pr=parFotos(),pu=function(f){return TU[f.id]||(TU[f.id]=URL.createObjectURL(f.th))};if(pr)h+='<button type="button" class="cppr" data-cppr="'+pr[0].id+'|'+pr[1].id+'" aria-label="Comparar a foto de '+fdt(pr[0].d)+' com a de '+fdt(pr[1].d)+'"><span><img src="'+pu(pr[0])+'" alt=""><em>'+fdt(pr[0].d)+'</em></span><span><img src="'+pu(pr[1])+'" alt=""><em>'+fdt(pr[1].d)+'</em></span></button><p class="pxcd">'+esc(cmTx(pr[0],pr[1]))+'</p>';h+='<div class="pxgr">'+shown.map(function(f){var u=TU[f.id]||(TU[f.id]=URL.createObjectURL(f.th));
-     return '<button type="button" class="pxph" data-fid="'+f.id+'" aria-label="Foto de '+fdt(f.d)+(f.pose?', '+poseN(f.pose).toLowerCase():'')+'"><img src="'+u+'" alt="" loading="lazy"><span>'+fdt(f.d)+(f.pose?' · '+poseN(f.pose):'')+'</span></button>'}).join('')+'</div>'+(lst.length>6?'<button type="button" class="pxlk" id="pxmore" aria-expanded="'+PALL+'">'+(PALL?'Mostrar menos':'Ver todas as '+lst.length+' fotos')+'</button>':'')}
+     return '<button type="button" class="pxph" data-fid="'+f.id+'" aria-label="Foto de '+fdt(f.d)+(f.pose?', '+poseN(f.pose).toLowerCase():'')+'"><img src="'+u+'" alt="" loading="lazy"><span>'+fdt(f.d)+(f.pose?' · '+poseN(f.pose):'')+(FSTAT==='max'&&!f.sy&&SS?'<br>só neste aparelho':'')+'</span></button>'}).join('')+'</div>'+(lst.length>6?'<button type="button" class="pxlk" id="pxmore" aria-expanded="'+PALL+'">'+(PALL?'Mostrar menos':'Ver todas as '+lst.length+' fotos')+'</button>':'')}
   h+='<div class="pxac"><button type="button" class="pxbt" id="pxadd">'+ic(IC.camera,18)+'Adicionar foto</button>'+(FT.length>=2?'<button type="button" class="pxbt" id="pxcmp">Comparar</button>':'')+'</div>'
    +'<input type="file" id="pxfi" accept="image/*" multiple hidden><div id="pxfs">'+statHTML()+'</div>';
   return h}
