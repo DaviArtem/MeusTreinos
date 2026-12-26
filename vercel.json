@@ -10,6 +10,7 @@
     { "source": "/sobre", "destination": "/sobre.html" },
     { "source": "/baixar", "destination": "/baixar.html" },
     { "source": "/duvidas", "destination": "/duvidas.html" },
+    { "source": "/privacidade", "destination": "/privacidade.html" },
     { "source": "/d/:c(ok|TR-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4})", "destination": "/api/d?c=:c" },
     { "source": "/d/:c(TR-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}\\.png)", "destination": "/api/i?c=:c" }
   ],
