@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261226051711">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hNJVo/C5MVcUpq1PN/Y+EaswrzcKzJM+hDHmLtFZlRc=' 'sha256-lXl6LnNDLYMvaCTS0wcccsZPU3a5UBdRRkft/8AuIjw=' 'sha256-Qg8nBbNdj98Ma7IMsBpBt+K0BJaZUsOutw5gpi7ri/g=' 'sha256-mSLVBfZKdkC6p3udceR8vPI5So25NNTdafN46qRD1CU='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src 'self' blob: data:; connect-src 'self' blob: data: https://ldgljhfjhnvnutupmodm.supabase.co https://api.pwnedpasswords.com https://raw.githubusercontent.com https://world.openfoodfacts.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="build" content="20261226052455">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hNJVo/C5MVcUpq1PN/Y+EaswrzcKzJM+hDHmLtFZlRc=' 'sha256-lXl6LnNDLYMvaCTS0wcccsZPU3a5UBdRRkft/8AuIjw=' 'sha256-Qg8nBbNdj98Ma7IMsBpBt+K0BJaZUsOutw5gpi7ri/g=' 'sha256-ORwtlwf1FxdImjRR960iEwL/0qXYQpn16RZVM0NTHnA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src 'self' blob: data:; connect-src 'self' blob: data: https://ldgljhfjhnvnutupmodm.supabase.co https://api.pwnedpasswords.com https://raw.githubusercontent.com https://world.openfoodfacts.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f1f4f8" id="thm">
 <script>
@@ -9890,7 +9890,7 @@ function hjReg(data,treino){var k=dk(),m=hjM(k,true);if(!m)return;P.hj=P.hj||{};
 /* =====================================================================
    Privacidade, termos e exclusão da conta
    ===================================================================== */
-var LEGV='2026-12-25';function lgFalta(){return !!SS&&J('leg','')!==LEGV}   /* mude a data aqui e na página quando os termos mudarem */
+var LEGV='2026-12-26';function lgFalta(){return !!SS&&J('leg','')!==LEGV}   /* mude a data aqui e na página quando os termos mudarem */
 function lgAbre(h){var d=$('#lg'),f=document.createElement('iframe'),x=$('#dlg');f.title='Privacidade e termos de uso';f.src='privacidade.html?m='+(THR.m==='d'?'d':'l')+(h?'#'+h:'');$('#lgb').innerHTML='';$('#lgb').appendChild(f);
   $('#lgf').hidden=!lgFalta();d.showModal();$('#lgt').focus({preventScroll:true})}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-lg]');if(b){e.preventDefault();lgAbre(b.dataset.lg)}});
@@ -10793,7 +10793,7 @@ senha:{t:'app',q:'Esqueci minha senha. E agora?',r:'Na tela de entrar, toque em 
  x:'<p>Não chegou em alguns minutos? Olhe na caixa de spam e confira se o e-mail é o mesmo da conta. O link vale por 1 hora.</p>'+(GCID?'<p>Criou a conta com o Google? Ela não tem senha: no navegador, use o botão <b>Continuar com o Google</b>. No app para Android, toque em <b>Esqueci a senha</b> e crie uma.</p>':''),
  a:()=>SS?[]:[['entrar','Ir para Entrar']],s:'login entrar recuperar email acesso conta google gmail',j:['salvos','privacidade','offline']},
 privacidade:{t:'app',q:'Quem vê meus treinos, fotos e medidas?',r:'No app, só você. Com Amigos ativado, eles veem um resumo que você escolhe.',
- x:'<p>Cada conta só enxerga os próprios dados. Davi, que mantém o app, tem acesso técnico ao banco de dados, usado apenas para manter tudo funcionando ou atender a um pedido seu.</p><p>Só sai do app o que você compartilhar, como uma imagem ou um código. Se você ativar <b>Amigos</b>, quem você aceitar vê as suas semanas seguidas e o que mais você deixar marcado. Peso, medidas, fotos do corpo, dieta e percursos nunca entram.</p><p>Para apagar tudo, vá em Ajustes, Sua conta, <b>Excluir minha conta</b>.</p>',
+ x:'<p>Cada conta só enxerga os próprios dados. O acesso da administração é restrito e só acontece quando for necessário para manter o app funcionando, garantir a segurança, cumprir a lei ou atender a um pedido seu.</p><p>Só sai do app o que você compartilhar, como uma imagem ou um código. Se você ativar <b>Amigos</b>, quem você aceitar vê as suas semanas seguidas e o que mais você deixar marcado. Peso, medidas, fotos do corpo, dieta e percursos nunca entram.</p><p>Para apagar tudo, vá em Ajustes, Sua conta, <b>Excluir minha conta</b>.</p>',
  a:[['lg','Ler a política completa']],s:'seguranca dados privado excluir apagar conta lgpd fotos corpo',j:['salvos','amigos','senha']}
 };
 
