@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261226152054">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hNJVo/C5MVcUpq1PN/Y+EaswrzcKzJM+hDHmLtFZlRc=' 'sha256-lXl6LnNDLYMvaCTS0wcccsZPU3a5UBdRRkft/8AuIjw=' 'sha256-Qg8nBbNdj98Ma7IMsBpBt+K0BJaZUsOutw5gpi7ri/g=' 'sha256-Rog8Crn94+TCmHNc5Jk+w8kAoPUO+AXGUeWwIImd+NE='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src 'self' blob: data:; connect-src 'self' blob: data: https://ldgljhfjhnvnutupmodm.supabase.co https://api.pwnedpasswords.com https://raw.githubusercontent.com https://world.openfoodfacts.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="build" content="20261226180730">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hNJVo/C5MVcUpq1PN/Y+EaswrzcKzJM+hDHmLtFZlRc=' 'sha256-lXl6LnNDLYMvaCTS0wcccsZPU3a5UBdRRkft/8AuIjw=' 'sha256-Qg8nBbNdj98Ma7IMsBpBt+K0BJaZUsOutw5gpi7ri/g=' 'sha256-TC4QpIZjBMiYvuQAFQfpnbXqOsXmy7g1HLTjEB69B1E='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src 'self' blob: data:; connect-src 'self' blob: data: https://ldgljhfjhnvnutupmodm.supabase.co https://api.pwnedpasswords.com https://raw.githubusercontent.com https://world.openfoodfacts.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f1f4f8" id="thm">
 <script>
@@ -3182,6 +3182,7 @@ html[data-fz="1"] .pfgm,html[data-fz="2"] .pfgm{display:grid;grid-template-colum
 #au #aup{padding-right:calc(84px*var(--fz));text-overflow:ellipsis}
 .bs path.hr,.wzmi .bs path.hr{fill:var(--hr);stroke:var(--hr)}.bs{--hr:color-mix(in srgb,var(--ink) 34%,var(--bf))}.cpf .b path.hr,.cpmf .b path.hr{fill:color-mix(in srgb,var(--ink) 40%,var(--card))}
 .banner.inst span{flex:1 1 100%!important}.banner.inst button{flex:1 1 0;min-height:46px}
+.rodp{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px;max-width:760px;margin:0 auto;padding:4px 16px 8px}.rodp[hidden]{display:none}.rodp a{display:inline-flex;align-items:center;min-height:46px;color:var(--mut);font-size:15px;font-weight:600;text-underline-offset:4px}
 </style>
 </head>
 <body data-t="A">
@@ -3196,6 +3197,7 @@ html[data-fz="1"] .pfgm,html[data-fz="2"] .pfgm{display:grid;grid-template-colum
 <div id="dtw" role="status" hidden></div>
 <div id="pfseg" role="group" aria-label="Ver Perfil ou Painel" hidden></div>
 <main id="main"></main>
+<nav class="rodp" id="rodp" aria-label="Conheça o Tripé" hidden><a href="/sobre.html">Conheça o Tripé</a><a href="/baixar.html">Baixar o app</a><a href="/duvidas.html">Dúvidas</a><a href="/privacidade.html">Privacidade</a></nav>
 <nav class="nav" id="nav" aria-label="Navegação principal"><div>
 <button type="button" class="nvb" data-nv="treino"><span class="nvi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6.5v11M17 6.5v11M3.5 9.5v5M20.5 9.5v5M7 12h10"/></svg></span>Treino<i class="wkd" aria-label="Atividade em andamento" hidden></i></button>
 <button type="button" class="nvb" data-nv="dieta"><span class="nvi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v4.600a2.800 2.800 0 0 0 5.600 0V3M8.800 3v18M17.800 21v-6.800h-3c0-5.700.700-9.600 3-11.200z"/></svg></span>Dieta</button>
@@ -3798,7 +3800,7 @@ $('#main').addEventListener('click',e=>{const b=e.target.closest('.dpa,.dpx');if
   else{arr.splice(+b.dataset.di,1);if(arr.length)d[key]=arr;else delete d[key];S(dk(),d);dpDraw(el,k);const n=el.querySelector('.dpa');if(n)n.focus({preventScroll:true})}
   count()});
 addEventListener('resize',()=>{try{dpSpAll()}catch(e){}});
-function render(){try{xPlan(P)}catch(e){}
+function render(){try{$("#rodp").hidden=!!SS||nat()||standalone()}catch(e){}try{xPlan(P)}catch(e){}
   if(FRESH())return fuScreen();fuLeave();
   document.body.dataset.t=T; {const ac=T==='_p'?THR.pn:COLS[Math.max(0,WK().findIndex(w=>w.k===T))%COLS.length];accSet(ac)} tabs(); renderDivBar(); if(window.pfSeg)pfSeg();if(window.navSync)navSync();if(T==='_p')return window.pfRender?pfRender():painel(); try{ulCalc()}catch(e){} const d=dr(); let h='';
   if(!SS) h+='<div class="banner sm"><span>'+(J('histT',0)>0||J('hist',[]).length?'Você está fora da sua conta. Entre para salvar nela os próximos treinos.':'Sem conta: treinos só neste celular.')+'</span><button id="lig">Entrar</button></div>';
