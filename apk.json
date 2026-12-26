@@ -1,10 +1,9 @@
 {
-  "v": 7,
-  "nome": "2.3",
+  "v": 8,
+  "nome": "2.4",
   "limpo": 5,
   "novo": [
-    "O Treino agora se chama Tripé",
-    "Ícone e abertura novos",
+    "Agora dá para entrar com a sua conta do Google",
     "Suas contas e seus treinos continuam iguais"
   ]
 }
