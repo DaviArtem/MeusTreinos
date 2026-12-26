@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261226124713">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hNJVo/C5MVcUpq1PN/Y+EaswrzcKzJM+hDHmLtFZlRc=' 'sha256-lXl6LnNDLYMvaCTS0wcccsZPU3a5UBdRRkft/8AuIjw=' 'sha256-Qg8nBbNdj98Ma7IMsBpBt+K0BJaZUsOutw5gpi7ri/g=' 'sha256-X7yPL96masOSdddH1zR+IVuWqJ2GlHEnXe2l7OdoW/4='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src 'self' blob: data:; connect-src 'self' blob: data: https://ldgljhfjhnvnutupmodm.supabase.co https://api.pwnedpasswords.com https://raw.githubusercontent.com https://world.openfoodfacts.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="build" content="20261226143203">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hNJVo/C5MVcUpq1PN/Y+EaswrzcKzJM+hDHmLtFZlRc=' 'sha256-lXl6LnNDLYMvaCTS0wcccsZPU3a5UBdRRkft/8AuIjw=' 'sha256-Qg8nBbNdj98Ma7IMsBpBt+K0BJaZUsOutw5gpi7ri/g=' 'sha256-B1593k9++3duiOJCYUuCyH/Gbeo3Lr+1mu03FYdVYL8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src 'self' blob: data:; connect-src 'self' blob: data: https://ldgljhfjhnvnutupmodm.supabase.co https://api.pwnedpasswords.com https://raw.githubusercontent.com https://world.openfoodfacts.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f1f4f8" id="thm">
 <script>
@@ -3179,6 +3179,7 @@ html[data-fz="1"] .pfgm,html[data-fz="2"] .pfgm{display:grid;grid-template-colum
 #gob .goo{display:flex;align-items:center;gap:10px;margin:14px 0 0;font-size:calc(14px*var(--fz));color:var(--mut)}#gob .goo::before,#gob .goo::after{content:'';flex:1;height:1px;background:var(--line)}
 #au #gon{margin:10px 0 0}#gon[hidden]{display:none}#dlg #adelf>input#adelp{width:100%}
 #au #aup{padding-right:calc(84px*var(--fz));text-overflow:ellipsis}
+.bs path.hr,.wzmi .bs path.hr{fill:var(--hr);stroke:var(--hr)}.bs{--hr:color-mix(in srgb,var(--ink) 34%,var(--bf))}.cpf .b path.hr,.cpmf .b path.hr{fill:color-mix(in srgb,var(--ink) 40%,var(--card))}
 </style>
 </head>
 <body data-t="A">
@@ -4464,10 +4465,10 @@ async function painel(force){
   const y=scrollY;
   if(err){AV=err;drawPainel();scrollTo(0,y);return}
   if(!cached||ch){drawPainel();if(cached)scrollTo(0,y)}else pnlBusy(false)}
-const BODY=(()=>{
+const corpoFaz=fem=>{
   const f=n=>Math.round(n*10)/10;
   // spline suave por pontos [x,y,corner?]; alças proporcionais ao comprimento do segmento
-  const sp=(pts,closed=true,k=.36)=>{
+  const sp=(pts,closed=true,k=.36)=>{if(fem)pts=pts.map(W);
     const n=pts.length,g=i=>pts[closed?(i+n)%n:Math.max(0,Math.min(n-1,i))];
     const dir=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return[dx/l,dy/l]};
     const T=i=>{if(g(i)[2]||(!closed&&(i===0||i===n-1)))return null;return dir(g(i-1),g(i+1))};
@@ -4481,6 +4482,14 @@ const BODY=(()=>{
   // ---- braço: eixo e meia-largura por altura ----
   const AC=cr([[96,64],[112,66],[126,67.4],[140,68.8],[156,70.6],[172,72.6],[186,74.2],[202,76.2],[218,78.2],[232,80]]);
   const AH=cr([[96,13.8],[106,14],[114,13.4],[126,12.4],[140,11.7],[156,10.3],[172,8.7],[181,9.8],[190,10.4],[204,8.7],[218,6.3],[232,4.8]]);
+  /* ---- corpo feminino: os mesmos músculos, com cada ponto levado para outra proporção.
+     Tronco e pernas estreitam ou alargam conforme a altura; o braço anda junto com o ombro e fica mais fino. ---- */
+  const ss=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
+  const FT=cr([[0,.93],[34,.92],[50,.84],[62,.84],[78,.86],[100,.87],[118,.87],[130,.845],[150,.8],[168,.785],[182,.82],[196,.93],[208,1.03],[219,1.055],[232,1.06],[248,1.055],[268,1.035],[290,1.005],[306,.975],[320,.94],[350,.9],[384,.88],[414,.88],[444,.87]]);
+  const W=p=>{if(!fem)return p;const s=p[0]<0?-1:1,x=Math.abs(p[0]),y=p[1],t=x*FT(y);
+    const e=ss(90,112,y),q=ss(200,236,y),lo=42+6*e+4*q,hi=60-8*e+13*q,k=y>60&&y<300?ss(lo,hi,x):0;
+    const a=AC(y)-7.6+(x-AC(y))*(y>232?.86:.8),n=[s*(t+(a-t)*k),y];if(p[2])n.push(1);return n};
+  const rw=d=>fem?d.replace(/(-?[\d.]+)([ ,])(-?[\d.]+)/g,(m,x,c,y)=>{const n=W([+x,+y]);return f(n[0])+c+f(n[1])}):d;
   const xi=y=>AC(y)-AH(y),xo=y=>AC(y)+AH(y);
   const P=(y,fr,c)=>{const a=xi(y),b=xo(y),p=[a+(b-a)*fr,y];if(c)p.push(1);return p};
   const cap=(e0,e1)=>u=>{let v=1;if(u<e0)v=Math.sqrt(Math.max(0,1-Math.pow((e0-u)/e0,2)));if(u>1-e1)v=Math.min(v,Math.sqrt(Math.max(0,1-Math.pow((u-1+e1)/e1,2))));return v};
@@ -4501,7 +4510,7 @@ const BODY=(()=>{
   add('pecI','f',sp([...PM.slice().reverse(),[51.5,108],[48.5,113.5],[42,120.2],[32,125],[20,127],[9,125.8],[1.2,122,1]]));
   // abdômen: gomos
   const blk=(y0,y1,xo)=>sp([[1.8,y0+2.6],[3.6,y0+.5],[xo*.55,y0],[xo-2.4,y0+1.1],[xo,y0+3.6],[xo+.35,(y0+y1)/2],[xo,y1-3.6],[xo-2.4,y1-1.1],[xo*.55,y1],[3.6,y1-.5],[1.8,y1-2.6],[1.3,(y0+y1)/2]]);
-  add('abs','f',[blk(130,146.5,11.6),blk(149,165,14.6),blk(167.5,183.5,15.9),blk(186,203,14.6),blk(205.5,219.5,11)].join(''),'M1.3,129.5L11.8,129.5L14.8,148L16.2,167L16.2,184L14.8,203L11.4,220L1.3,220Z');
+  add('abs','f',[blk(130,146.5,11.6),blk(149,165,14.6),blk(167.5,183.5,15.9),blk(186,203,14.6),blk(205.5,219.5,11)].join(''),rw('M1.3,129.5L11.8,129.5L14.8,148L16.2,167L16.2,184L14.8,203L11.4,220L1.3,220Z'));
   add('obl','f',sp([[21,130.5],[32,128.2],[41,123.6],[46,118.6,1],[45,132],[42.8,150],[39.8,170],[37.4,188],[38,200,1],[30,208.4],[22,214.2],[13.8,221,1],[16.4,211],[18.6,196],[19.2,178],[18.8,158],[17.6,140],[18,133]]));
   [[[44,125.6],[37.4,128.4]],[[44.8,132.6],[38.6,135]],[[44.2,139.6],[38.6,141.6]],[[43.2,146.6],[38.4,148]]].forEach(l=>dec('f',sp(l,false)));
   dec('f',sp([[0,172],[2.4,176],[0,181],[-2.4,176]]));
@@ -4520,7 +4529,7 @@ const BODY=(()=>{
   dec('f',sp([[22,246],[21.4,268],[20.4,292],[20.8,311]],false));dec('f',sp([[30.6,246],[30.6,268],[29,292],[26.6,312]],false));
   dec('f',sp([P(178,.84),P(194,.7),P(210,.58),P(224,.5)],false));
   dec('f',sp([[19.8,342],[19.6,372],[19.8,402]],false));
-  [[17.4,442,17.2,436.2],[21.2,441.4,21,436.4],[25,440,24.8,436.4],[28.4,438.4,28.2,435.8]].forEach(a=>dec('f',`M${a[0]},${a[1]}L${a[2]},${a[3]}`,.7));
+  [[17.4,442,17.2,436.2],[21.2,441.4,21,436.4],[25,440,24.8,436.4],[28.4,438.4,28.2,435.8]].forEach(a=>dec('f',rw(`M${a[0]},${a[1]}L${a[2]},${a[3]}`),.7));
   // =============== COSTAS ===============
   add('trap','b',sp([[1.2,50,1],[9,52],[20,58.5],[34,67],[48,74],[59,78.2,1],[53.5,80.8],[45.5,85.4],[34,89],[22,95.4],[19,100,1],[16,110],[11,126],[5,142],[1.2,152,1]]));
   add('dpos','b',sp([[45.5,85.4,1],...DANT.slice(1)]));
@@ -4551,10 +4560,24 @@ const BODY=(()=>{
   const neck=sp([[0,40,1],[8.8,42],[9.2,52],[11,62],[13,70,1],[0,70,1]]);
   dec('f',sp([[9,47.5],[6.6,58],[3.4,68]],false));
   // dedos
-  [[77.6,270.5,77.5,278.6],[80.1,271,80.1,280.6],[82.6,270.5,82.7,278.4]].forEach(a=>{dec('f',`M${a[0]},${a[1]}L${a[2]},${a[3]}`,.7);dec('b',`M${a[0]},${a[1]}L${a[2]},${a[3]}`,.7)});
+  [[77.6,270.5,77.5,278.6],[80.1,271,80.1,280.6],[82.6,270.5,82.7,278.4]].forEach(a=>{dec('f',rw(`M${a[0]},${a[1]}L${a[2]},${a[3]}`),.7);dec('b',rw(`M${a[0]},${a[1]}L${a[2]},${a[3]}`),.7)});
   const base={f:[[armSil,1],[body(footF),1],[head,1],[ear,1],[neck,1]],b:[[armSil,1],[body(footB),1],[head,1],[ear,1],[neck,1]]};
-  return {reg,deco,base}
-})();
+  if(fem){
+    /* peito: a borda de baixo é mais cheia e arredondada; vem por cima dos oblíquos */
+    const i=reg.findIndex(q=>q.k==='pecI');reg[i].d=sp([...PM.slice().reverse(),[53,109],[53.6,116],[51,123.5],[44.5,130],[34.5,133.6],[24,133],[14,128.4],[6,121],[1.2,114,1]]);
+    const pt=reg.filter(q=>/^pec/.test(q.k));pt.forEach(q=>reg.splice(reg.indexOf(q),1));reg.splice(reg.findIndex(q=>q.k==='obl')+1,0,...pt);
+    /* os dois primeiros riscos das costelas ficariam em cima do peito */
+    let n=0;for(let k=0;k<deco.length&&n<2;k++)if(deco[k][1]==='f'){deco.splice(k--,1);n++}
+    const hf=sp([[0,-2.6,1],[8.6,-1.9],[16.4,2.6],[21,11],[22.8,22],[23.6,33],[24.4,42.5],[22.4,49.4],[17.4,51.6],[12.6,50],[9.4,44,1],[0,44,1]]),
+      hb=sp([[0,-2.6,1],[8.6,-1.9],[16.4,2.6],[21,11],[22.6,22],[23,32],[22.2,41],[18.6,47.4],[12,50.6],[5,51.6],[0,51.8,1]]),
+      rosto=sp([[0,7.4,1],[4.6,11.4],[11,16],[15,23],[15,31],[13.6,38.4],[10,45.2],[5,50],[0,51.6,1]]);
+    base.f=[[hf,1,'hr'],[armSil,1],[body(footF),1],[neck,1],[rosto,1]];base.b=[[armSil,1],[body(footB),1],[neck,1],[hb,1,'hr']]}
+  return {reg,deco,base,rw,fem:!!fem}
+};
+/* o desenho segue o sexo de Meus dados; sem essa informação, fica o de sempre */
+const CORPO={};
+const corpoF=()=>{try{return((P&&P.pf)||{}).sexo==='f'}catch(e){return false}},corpoA=()=>{const k=corpoF()?'f':'m';return CORPO[k]||(CORPO[k]=corpoFaz(k==='f'))};
+const BODY={get reg(){return corpoA().reg},get deco(){return corpoA().deco},get base(){return corpoA().base},get fem(){return corpoA().fem},rw:d=>corpoA().rw(d)};
 
 const RM={trap:['Trapézio','Costas',['Trapézio']],dant:['Ombro anterior','Ombros',['Anterior']],dlat:['Ombro lateral','Ombros',['Lateral']],dpos:['Ombro posterior','Ombros',['Posterior']],
  pecS:['Peito superior','Peito',['Superior']],pecM:['Peito médio','Peito',['Médio']],pecI:['Peito inferior','Peito',['Inferior']],
@@ -4590,7 +4613,7 @@ function bodyBlock(ctx){const {all,rows,pv,span,dias,wk,r1,esc,br,per1,pl}=ctx;
     const m2=(d,c)=>{const t=c?` class="${c}"`:'';return `<path${t} d="${d}"/><path${t} d="${d}" transform="scale(-1 1)"/>`};
     const g=q=>{const o=R[q.k],nm=RM[q.k][0],ds=`${nm}: ${o.val==null?'sem dados':fm(o.val)}`;return `<g class="mz${q.k===BR?' sel':''}" data-r="${q.k}" role="button" aria-label="${esc(ds)}" style="fill:${bColor(o.t)}">${m2(q.d)}${m2(q.d,'sh')}${q.h?m2(q.h,'ht'):''}</g>`};
     const dc=BODY.deco.filter(q=>q[1]===v).map(q=>{const t=q[3]&&q[3]!==1?` style="stroke-width:${(1.3*q[3]).toFixed(2)}"`:'';return `<path class="dc"${t} d="${q[2]}"/><path class="dc"${t} d="${q[2]}" transform="scale(-1 1)"/>`}).join('');
-    return `<g class="bv" transform="translate(${v==='f'?110:330},12)"><g class="bs">${BODY.base[v].map(([d,m])=>m?m2(d):`<path d="${d}"/>`).join('')}</g>${pr.map(g).join('')}${sl.map(g).join('')}${dc}<text x="0" y="454" class="bl" text-anchor="middle">${v==='f'?'FRENTE':'COSTAS'}</text></g>`};
+    return `<g class="bv" transform="translate(${v==='f'?110:330},12)"><g class="bs">${BODY.base[v].map(([d,m,c])=>m?m2(d,c):`<path d="${d}"/>`).join('')}</g>${pr.map(g).join('')}${sl.map(g).join('')}${dc}<text x="0" y="454" class="bl" text-anchor="middle">${v==='f'?'FRENTE':'COSTAS'}</text></g>`};
   const svg=`<svg class="bsvg" viewBox="0 0 440 478" role="group" aria-label="Mapa muscular, frente e costas"><defs><radialGradient id="bsh" cx=".38" cy=".3" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></radialGradient></defs>${view('f')}${view('b')}</svg>`;
   const mchips=`<div class="chps bmc" role="group" aria-label="O que mostrar no corpo">${Object.keys(BMET).map(k=>`<button class="chp" data-bm="${k}" aria-pressed="${BM===k}">${BMET[k][0]}</button>`).join('')}</div>`;
   const bi=`<details class="bhow"><summary>Como as séries são contadas</summary><p>No supino, por exemplo, o peito faz a força principal e o tríceps ajuda. Hoje a ajuda conta assim: <b>${BI==='d'?'não conta, só vale o músculo principal':BI==='p'?'meia série para cada músculo que ajuda':'de um quarto a meia série, conforme o exercício'}</b>. Para mudar: Ajustes, Contagem das séries.</p><p><b>Padrão:</b> cada série conta 1 para o músculo principal e meia para cada músculo que também faz força no movimento. Quem só segura o peso, como o antebraço na puxada, não conta. Na análise de Pelland et al. (2025, Sports Medicine, 67 estudos), contar assim acompanhou o ganho de músculo e de força melhor do que contar 1 ou 0. É uma média: a parte de cada músculo varia com o exercício e com a pessoa.</p><p><b>Ajustado:</b> é uma estimativa do app, não vem de um estudo. Quem faz bastante força, como o tríceps no supino, vale 0,5. Quem ajuda em parte, como o glúteo no leg press, vale 0,35. Quem só segura ou estabiliza, como o antebraço na rosca, vale 0,25.</p><p>Em dezembro de 2026, a lista de músculos de cada exercício foi revista. Por isso alguns números antigos mudaram.</p><p>O mapa mostra cada parte separada: no agachamento, o quadríceps ganha a série inteira, e o glúteo, meia. Na lista por grupo, Pernas conta uma vez só, e a ajuda vale um quarto para Ombros, porque só uma das três partes dele trabalha.</p></details>`;
@@ -8392,19 +8415,19 @@ async function pesar(v){
 /* ---------- medidas no corpo ----------
    [lado do rótulo, altura do rótulo, ponta da linha, caminho da fita], nas unidades do desenho */
 var TP={omb:['e',82,-78,98,'M-79 97Q0 118 79 97'],bra:['e',149,-81,139,'M-81 138Q-69 145 -57 138'],qua:['e',246,-47,241,'M-47.500 240Q0 255 47.500 240'],pan:['e',352,-38,353,'M-38.500 352Q-24 360 -9 352'],
- pesc:['d',42,10,57,'M-10.500 56Q0 62 10.500 56'],pei:['d',112,49,112,'M-50 111Q0 127 50 111'],cin:['d',184,40,177,'M-40 176Q0 190 40 176'],cox:['d',282,45,276,'M7 275Q26 284 46 275']},FIGB='';
+ pesc:['d',42,10,57,'M-10.500 56Q0 62 10.500 56'],pei:['d',112,49,112,'M-50 111Q0 127 50 111'],cin:['d',184,40,177,'M-40 176Q0 190 40 176'],cox:['d',282,45,276,'M7 275Q26 284 46 275']},FIGB='',FIGS=null;
 function figura(on,tem){
-  if(!FIGB){var m=function(d){return '<path d="'+d+'"/><path d="'+d+'" transform="scale(-1 1)"/>'};
-    FIGB='<g class="b">'+BODY.base.f.map(function(x){return x[1]?m(x[0]):'<path d="'+x[0]+'"/>'}).join('')+'</g><g class="r">'+BODY.reg.filter(function(q){return q.v==='f'}).map(function(q){return m(q.d)}).join('')+'</g>'}
-  return FIGB+'<g class="t">'+Object.keys(TP).map(function(k){return '<path data-t="'+k+'" class="'+(k===on?'on':'')+(tem&&!tem(k)?' sm':'')+'" d="'+TP[k][4]+'"/>'}).join('')+'</g>'}
+  if(!FIGB||FIGS!==BODY.fem){FIGS=BODY.fem;var m=function(d,c){var t=c?' class="'+c+'"':'';return '<path'+t+' d="'+d+'"/><path'+t+' d="'+d+'" transform="scale(-1 1)"/>'};
+    FIGB='<g class="b">'+BODY.base.f.map(function(x){return x[1]?m(x[0],x[2]):'<path d="'+x[0]+'"/>'}).join('')+'</g><g class="r">'+BODY.reg.filter(function(q){return q.v==='f'}).map(function(q){return m(q.d)}).join('')+'</g>'}
+  return FIGB+'<g class="t">'+Object.keys(TP).map(function(k){return '<path data-t="'+k+'" class="'+(k===on?'on':'')+(tem&&!tem(k)?' sm':'')+'" d="'+BODY.rw(TP[k][4])+'"/>'}).join('')+'</g>'}
 function medHTML(){
   var tem=function(k){return serie(k).length>0},n=MED.filter(function(m){return tem(m[0])}).length,med=arrD(PFo().med).filter(function(e){return e[1]&&typeof e[1]==='object'}).reverse();
   if(!MNAME[MSEL]||MSEL==='peso')MSEL=tem('cin')||!n?'cin':MED.filter(function(m){return tem(m[0])})[0][0];
   var rot=function(l){return '<div class="cpc '+l+'">'+Object.keys(TP).filter(function(k){return TP[k][0]===l}).map(function(k){var s=SR(k),u=s[s.length-1],p=s[s.length-2],d=u&&p?CC.r1(u.v-p.v):0;
     return '<button type="button" class="cpl" data-pxk="'+k+'" aria-pressed="'+(k===MSEL)+'" style="--y:'+((TP[k][1]+4)/452*100).toFixed(2)+'%"><span>'+MNAME[k]+'</span>'+(u?'<b>'+f1(u.v)+'<u class="vo"> centímetros'+(d?', diferença de ':'')+'</u>'+(d?'<i>'+sgn(d)+'</i>':'')+'</b>':'<em>medir</em>')+'</button>'}).join('')+'</div>'};
-  var li=Object.keys(TP).map(function(k){var t=TP[k];return '<path class="'+(k===MSEL?'on':'')+'" d="M'+(t[0]==='e'?-96:96)+' '+t[1]+'L'+t[2]+' '+t[3]+'"/>'}).join(''),so=TP[MSEL];
+  var pto=function(t){return BODY.rw(t[2]+' '+t[3])};var li=Object.keys(TP).map(function(k){var t=TP[k];return '<path class="'+(k===MSEL?'on':'')+'" d="M'+(t[0]==='e'?-96:96)+' '+t[1]+'L'+pto(t)+'"/>'}).join(''),so=TP[MSEL];
   var h='<div class="pxhd"><h2>Medidas <small>em cm</small></h2><button type="button" class="pxbt pr" id="pxmadd">'+ic(IC.plus,18)+'Registrar</button></div>'
-   +'<div class="cpmw"><div class="cpm">'+rot('e')+'<svg class="cpf" viewBox="-96 -4 192 452" aria-hidden="true" focusable="false">'+figura(MSEL,tem)+'<g class="i">'+li+'</g><circle class="z" cx="'+so[2]+'" cy="'+so[3]+'" r="4.600"/></svg>'+rot('d')+'</div></div>';
+   +'<div class="cpmw"><div class="cpm">'+rot('e')+'<svg class="cpf" viewBox="-96 -4 192 452" aria-hidden="true" focusable="false">'+figura(MSEL,tem)+'<g class="i">'+li+'</g><circle class="z" cx="'+pto(so).split(' ')[0]+'" cy="'+so[3]+'" r="4.600"/></svg>'+rot('d')+'</div></div>';
   var S=SR(MSEL),d=dlt(MSEL),nm=MNAME[MSEL],on=MED.filter(function(m){return m[0]===MSEL})[0][2];
   h+='<div class="cpms">';
   if(S.length)h+='<h3>'+nm+'</h3>'+(S.length>1?graf(S,{un:'cm',nm:nm}):'')+'<p class="pxcd">'+(d?(d.d===0?'Igual à medida anterior ('+fdt(d.since)+').':sgn(d.d,'cm')+' desde '+fdt(d.since)+(S.length>2?'. '+(d.tot?sgn(d.tot,'cm'):'Igual')+' desde '+fdt(d.first)+'.':'.')):f1(S[0].v)+' cm em '+fdt(S[0].d)+'. Registre de novo em 3 ou 4 semanas para ver a evolução.')+'</p><button type="button" class="cplk" data-pxed="'+S[S.length-1].d+'" data-k="'+MSEL+'">'+ik('pen')+'Corrigir a medida de '+fdt(S[S.length-1].d)+'</button>';
@@ -10070,11 +10093,11 @@ const WZU=(()=>{
 const MAP={pei:['pecS','pecM','pecI'],cos:['lat','mid','lomb'],omb:['dant','dlat','dpos'],tra:['trap'],bic:['bicL','bicC','bra'],tri:['triL','triLat','triM'],ant:['fore','ext'],abd:['abs','obl'],qua:['quad'],pos:['ham'],glu:['glut','abdu'],adu:['addu'],pan:['calf']},DE={};
 Object.keys(MAP).forEach(m=>MAP[m].forEach(k=>{DE[k]=m}));
 const dup=(d,c)=>{const t=c?` class="${c}"`:'';return`<path${t} d="${d}"/><path${t} d="${d}" transform="scale(-1 1)"/>`};
-const base=v=>`<g class="bs">${BODY.base[v].map(([d,m])=>m?dup(d):`<path d="${d}"/>`).join('')}</g>`;
+const base=v=>`<g class="bs">${BODY.base[v].map(([d,m,c])=>m?dup(d,c):`<path d="${d}"/>`).join('')}</g>`;
 const traco=v=>BODY.deco.filter(q=>q[1]===v).map(q=>dup(q[2],'dc')).join('');
 /* figuras pequenas: um símbolo por lado, pintado por variáveis de cor */
-function simbolos(){if(document.getElementById('wzsy'))return;const s=v=>`<symbol id="wz_${v}" viewBox="-96 -4 192 452">${base(v)}${BODY.reg.filter(q=>q.v===v).map(q=>`<g style="fill:var(--m-${DE[q.k]},var(--bf))">${dup(q.d)}</g>`).join('')}</symbol>`;
- const d=document.createElement('div');d.innerHTML=`<svg id="wzsy" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><radialGradient id="wzsh" cx=".38" cy=".3" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></radialGradient><pattern id="wzhx" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="var(--field)"/><rect width="2.600" height="7" fill="var(--mut)"/></pattern></defs>${s('f')}${s('b')}</svg>`;document.body.appendChild(d.firstChild)}
+function simbolos(){const vs=document.getElementById('wzsy');if(vs){if((vs.dataset.s==='f')===BODY.fem)return;vs.remove()}const s=v=>`<symbol id="wz_${v}" viewBox="-96 -4 192 452">${base(v)}${BODY.reg.filter(q=>q.v===v).map(q=>`<g style="fill:var(--m-${DE[q.k]},var(--bf))">${dup(q.d)}</g>`).join('')}</symbol>`;
+ const d=document.createElement('div');d.innerHTML=`<svg id="wzsy" data-s="${BODY.fem?'f':'m'}" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><radialGradient id="wzsh" cx=".38" cy=".3" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></radialGradient><pattern id="wzhx" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="var(--field)"/><rect width="2.600" height="7" fill="var(--mut)"/></pattern></defs>${s('f')}${s('b')}</svg>`;document.body.appendChild(d.firstChild)}
 const mini=(c,cls)=>`<span class="wzmi${cls?' '+cls:''}" aria-hidden="true" style="${Object.keys(c).map(m=>`--m-${m}:${c[m]}`).join(';')}"><svg viewBox="-96 -4 192 452"><use href="#wz_f" x="-96" y="-4" width="192" height="452"/></svg><svg viewBox="-96 -4 192 452"><use href="#wz_b" x="-96" y="-4" width="192" height="452"/></svg></span>`;
 /* cores de um treino: músculo principal forte, ajudante claro */
 const pinta=(L,cor)=>{const d={},a={};L.forEach(x=>{d[x.m]=(d[x.m]||0)+x.sets;const i=WZ.IND[x.p];if(i)for(const m in i)a[m]=(a[m]||0)+x.sets*i[m]});const o={};Object.keys(MAP).forEach(m=>{if(d[m])o[m]=cor;else if(a[m]>=1)o[m]=`color-mix(in srgb,${cor} 34%,var(--field))`});return o};
