@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261226053135">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hNJVo/C5MVcUpq1PN/Y+EaswrzcKzJM+hDHmLtFZlRc=' 'sha256-lXl6LnNDLYMvaCTS0wcccsZPU3a5UBdRRkft/8AuIjw=' 'sha256-Qg8nBbNdj98Ma7IMsBpBt+K0BJaZUsOutw5gpi7ri/g=' 'sha256-FmA6MPmPmSz3vrpnYQuFJb2YRi+C4GcOVtU1VfV9e7Y='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src 'self' blob: data:; connect-src 'self' blob: data: https://ldgljhfjhnvnutupmodm.supabase.co https://api.pwnedpasswords.com https://raw.githubusercontent.com https://world.openfoodfacts.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="build" content="20261226124713">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hNJVo/C5MVcUpq1PN/Y+EaswrzcKzJM+hDHmLtFZlRc=' 'sha256-lXl6LnNDLYMvaCTS0wcccsZPU3a5UBdRRkft/8AuIjw=' 'sha256-Qg8nBbNdj98Ma7IMsBpBt+K0BJaZUsOutw5gpi7ri/g=' 'sha256-X7yPL96masOSdddH1zR+IVuWqJ2GlHEnXe2l7OdoW/4='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src 'self' blob: data:; connect-src 'self' blob: data: https://ldgljhfjhnvnutupmodm.supabase.co https://api.pwnedpasswords.com https://raw.githubusercontent.com https://world.openfoodfacts.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f1f4f8" id="thm">
 <script>
@@ -3006,11 +3006,14 @@ html.trx #main *,html.trx #nav *,html.trx #bar *{animation:none!important;transi
 #trt{margin:0;font:700 calc(28px*var(--fzh))/1.06 "Barlow Condensed",sans-serif;letter-spacing:-.05px;text-wrap:balance}
 #trx{margin:7px 0 0;font:400 calc(17px*var(--fz))/1.42 Barlow,sans-serif;text-wrap:pretty}
 #trx b,.tr-tx b{font-weight:700;background:linear-gradient(transparent 64%,color-mix(in srgb,var(--acc) 34%,transparent) 0);-webkit-box-decoration-break:clone;box-decoration-break:clone}
-#trn{display:block;width:100%;min-height:52px;margin-top:15px;padding:8px 14px;border:0;border-radius:16px;background:var(--field);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);font:700 calc(18px*var(--fz))/1.15 Barlow,sans-serif;cursor:pointer;transition:transform .12s}
-#trn.ok{background:var(--accf);color:var(--onacc);box-shadow:none;font-size:calc(19px*var(--fz))}
+#trn{display:block;width:100%;min-height:52px;padding:8px 14px;border:0;border-radius:16px;background:var(--field);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);font:700 calc(18px*var(--fz))/1.15 Barlow,sans-serif;cursor:pointer;transition:transform .12s}
+.trbt{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.trbt button{flex:1 1 128px;width:auto!important}
+.trbt:has(>#trn[hidden]):has(>#trv[hidden]){display:none}
+#trv{min-height:52px;padding:8px 10px;border:0;border-radius:16px;background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);font:600 calc(16px*var(--fz))/1.15 Barlow,sans-serif;cursor:pointer}
+#trn.ok{background:var(--accf);color:var(--onacc);box-shadow:none;font-size:max(19px,calc(19px*var(--fz)))}
 #trn:active,#trm button:active{transform:scale(.98)}
 #trc button:focus-visible,#trm button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-#trc.cmp{padding:4px 14px 13px}#trc.cmp #trt{font-size:calc(24px*var(--fzh))}#trc.cmp #trx{margin-top:4px;font-size:calc(15.5px*var(--fz));line-height:1.35}#trc.cmp #trn{min-height:46px;margin-top:10px}
+#trc.cmp{padding:4px 14px 13px}#trc.cmp #trt{font-size:calc(24px*var(--fzh))}#trc.cmp #trx{margin-top:4px;font-size:calc(15.5px*var(--fz));line-height:1.35}#trc.cmp .trbt{margin-top:10px}#trc.cmp .trbt button{min-height:46px}
 /* bico que liga o cartão ao destaque */
 .tra{position:absolute;width:18px;height:18px;background:var(--card);border-radius:4px;transform:rotate(45deg)}
 .tra.c{top:-7px;left:calc(var(--ax) - 9px)}.tra.b{bottom:-7px;left:calc(var(--ax) - 9px)}.tra.e{left:-7px;top:calc(var(--ax) - 9px)}
@@ -3038,7 +3041,6 @@ html.trx #main *,html.trx #nav *,html.trx #bar *{animation:none!important;transi
 .trx0{position:absolute;right:8px;top:calc(env(safe-area-inset-top) + 6px);z-index:2;min-width:44px;height:44px;padding:0 12px;border:0;border-radius:14px;background:none;color:color-mix(in srgb,var(--mut) 60%,var(--ink));font:600 calc(16px*var(--fz))/1 Barlow,sans-serif;cursor:pointer}
 /* abertura: o filme atrás, o texto embaixo sobre um escuro que nasce do próprio vídeo. As cores são fixas: o filme é o mesmo em todos os temas */
 #trm.tr-ini{--ink:#fff;--mut:#c9d0da;--card:#1c232d;--line:rgba(255,255,255,.2);--bg:#0a0e14;justify-content:flex-end;background:var(--bg);color:#fff}
-#trm.tr-ini::before{content:none}
 .tr-vid{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#d95a0c 50% 0/cover no-repeat}
 .tr-vid video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
 .tr-sup{position:absolute;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 8px);display:flex;justify-content:space-between;pointer-events:none}.tr-sup>*{pointer-events:auto}
@@ -3056,6 +3058,7 @@ html.trx #main *,html.trx #nav *,html.trx #bar *{animation:none!important;transi
 .tr-cap span{grid-area:1/1;opacity:0;transform:translateX(18px);transition:opacity .16s linear,transform 0s .2s}
 .tr-cap .on{opacity:1;transform:none;transition:opacity .28s linear .06s,transform .5s cubic-bezier(.2,.9,.25,1) .06s}
 .tr-ini .tr-pe{padding-top:16px}.tr-ini .tr-tx{margin-top:8px;font-size:calc(15px*var(--fz));color:#d5dbe3}.tr-ini .tr-pe div{margin-top:0}
+#trm.tr-ini::before{content:none}
 .tr-nova .nv{animation:tr-pino .75s cubic-bezier(.2,.9,.25,1.12) .3s both}
 @keyframes tr-pino{0%{opacity:0;transform:translateX(-96px)}50%{opacity:1}100%{transform:none}}
 .tr-nova .bmb{animation:tr-bate .6s cubic-bezier(.3,1.4,.5,1) .86s both}
@@ -3063,7 +3066,15 @@ html.trx #main *,html.trx #nav *,html.trx #bar *{animation:none!important;transi
 .tr-pn>*{animation:tr-sobe .5s cubic-bezier(.2,.8,.2,1) both}
 @keyframes tr-sobe{from{opacity:0;transform:translateY(14px)}}
 /* índice */
-.tr-ind .tr-fig{padding:18px 0 6px}.tr-ind .brr{width:min(70%,250px)}
+.tr-ind .tr-rol{padding-top:calc(env(safe-area-inset-top) + 16px);text-align:left}
+.tr-ind #trmt{min-height:40px;padding-right:84px}.tr-ind .tr-tx{margin-top:4px;text-wrap:pretty}
+.tr-to{display:flex;align-items:center;gap:14px;width:100%;min-height:84px;margin-top:16px!important;padding:14px 16px;border:0;border-radius:20px;background:var(--tint);color:var(--ink);box-shadow:inset 0 0 0 2px var(--acc);text-align:left;cursor:pointer}
+.tr-to>i{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--accf);color:var(--onacc)}.tr-to>i .ik{width:24px;height:24px}
+.tr-to .lt b{font:700 calc(25px*var(--fzh))/1.1 "Barlow Condensed",sans-serif;color:inherit}.tr-to .lt small{margin-top:3px;font-size:calc(16px*var(--fz));color:inherit}.tr-to>.ik{flex:none;width:22px;height:22px}
+.tr-to.visto{min-height:64px;background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line)}.tr-to.visto>i{width:40px;height:40px;background:#15803d;color:#fff}.tr-to.visto .lt b{font-size:calc(21px*var(--fz))}
+.tr-h3{margin:30px auto 0;padding-top:22px;border-top:1px solid var(--line);font:700 calc(24px*var(--fzh))/1.1 "Barlow Condensed",sans-serif}
+.tr-h3p{margin:5px auto 0;font:400 calc(16px*var(--fz))/1.4 Barlow,sans-serif;color:color-mix(in srgb,var(--mut) 74%,var(--ink))}
+.tr-ind .tr-fig{padding:16px 0 2px}.tr-ind .brr{width:min(72%,260px)}
 .tr-li{list-style:none;display:grid;gap:7px;margin:15px auto 0;padding:0;text-align:left}
 .tr-li button{display:flex;align-items:center;gap:13px;width:100%;min-height:60px;padding:7px 14px 7px 9px;border:0;border-radius:19px;background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line),var(--shadow);text-align:left;cursor:pointer;transition:transform .12s}
 .tr-li i{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;font-style:normal}.tr-li i svg{width:24px;height:25px}
@@ -3072,7 +3083,7 @@ html.trx #main *,html.trx #nav *,html.trx #bar *{animation:none!important;transi
 .tr-li em{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#15803d;color:#fff;font-style:normal}.tr-li em .ik{width:17px;height:17px;stroke-width:3.2}
 
 /* ---- telas baixas ---- */
-@media(max-height:700px){.tr-ini #trmt{font-size:calc(38px*var(--fzh))}.tr-cap{margin-top:5px;font-size:calc(17px*var(--fz))}.tr-pn{padding-top:64px;background:linear-gradient(transparent,rgba(10,14,20,.82) 70px,rgba(10,14,20,.94))}.tr-ini .tr-pe{padding:12px 14px calc(env(safe-area-inset-bottom) + 6px)}.tr-ini .tr-pe .ok{min-height:52px}.tr-ini .tr-tx{margin-top:5px}.tr-ini .tr-pe div button{min-height:44px}.tr-ind .tr-fig{padding-top:20px}.tr-ind .brr{width:min(68%,230px)}}
+@media(max-height:700px){.tr-ini #trmt{font-size:calc(38px*var(--fzh))}.tr-cap{margin-top:5px;font-size:calc(17px*var(--fz))}.tr-pn{padding-top:64px;background:linear-gradient(transparent,rgba(10,14,20,.82) 70px,rgba(10,14,20,.94))}.tr-ini .tr-pe{padding:12px 14px calc(env(safe-area-inset-bottom) + 6px)}.tr-ini .tr-pe .ok{min-height:52px}.tr-ini .tr-tx{margin-top:5px}.tr-ini .tr-pe div button{min-height:44px}}
 @media(max-width:359px){.s-h h1::after{display:none}html[data-fz="2"] .s-thg{grid-template-columns:1fr 1fr}.tr-ini #trmt{font-size:calc(36px*var(--fzh))}#trt{font-size:calc(26px*var(--fzh))}#trx{font-size:calc(16.5px*var(--fz))}#trc{padding-inline:15px}.s-tabs .tab{padding-inline:1px}}
 
 /* ---- computador e celular deitado: tela de um lado, cartão do outro ---- */
@@ -3081,7 +3092,7 @@ html.trx #main *,html.trx #nav *,html.trx #bar *{animation:none!important;transi
 @media(min-width:820px) and (min-height:760px){.lado #trst{top:calc(50vh - 380px);bottom:auto;height:760px;border-radius:30px;box-shadow:0 0 0 1px var(--line),0 40px 90px -40px rgba(0,0,0,.5)}}
 .lado .tr-rol{padding-top:18px}
 @media(max-height:520px) and (min-width:560px){
-  .tr-li{grid-template-columns:1fr 1fr;max-width:760px}.tr-tx{max-width:620px!important}.tr-ind .tr-fig{padding-top:10px}.tr-ind .brr{width:180px}
+  .tr-li{grid-template-columns:1fr 1fr;max-width:760px}.tr-tx{max-width:620px!important}
   .tr-ind .tr-pe{display:flex;gap:10px;max-width:640px;align-items:center;padding-top:6px;padding-bottom:calc(env(safe-area-inset-bottom) + 8px)}.tr-pe button{min-height:48px}
   #trc{padding:4px 14px 12px}#trt{font-size:calc(24px*var(--fzh))}#trx{font-size:calc(15.5px*var(--fz))}
   .s-h,.s-app .pgh{min-height:50px}.s-pote{transform:scale(.62)}
@@ -3352,7 +3363,7 @@ html[data-fz="1"] .pfgm,html[data-fz="2"] .pfgm{display:grid;grid-template-colum
     <h3 class="lsh">Ajuda</h3>
     <div class="ls">
       <button type="button" class="li" data-faq=""><svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.8 4h12.4A2.8 2.8 0 0 1 21 6.8v7.4a2.8 2.8 0 0 1-2.8 2.8H12l-4.800 3.900V17H5.800A2.800 2.800 0 0 1 3 14.200V6.800A2.800 2.800 0 0 1 5.800 4z"/><path d="M10 8.500a2.100 2.100 0 1 1 3 1.900c-.7.3-1 .8-1 1.400M12 14.200h.01"/></svg><span class="lt"><b>Dúvidas e dicas</b><small>Treino, progresso, mentalidade e como usar o app.</small></span><svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-      <button type="button" class="li" id="tutb"><svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.200.9-1.2 1.8M12 16.8h.01"/></svg><span class="lt"><b>Ver o tutorial</b><small>Aprenda praticando, uma parte por vez.</small></span><svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button type="button" class="li" id="tutb"><svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.200.9-1.2 1.8M12 16.8h.01"/></svg><span class="lt"><b>Ver o tutorial</b><small>Tour pelo app e explicações de cada parte.</small></span><svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       <button type="button" class="li" id="ajin2" hidden><svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M11 18.5h2"/></svg><span class="lt"><b>Instalar o app no celular</b><small>Abre mais rápido e funciona sem internet.</small></span><svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       <button type="button" class="li" data-go="ind"><svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V13M9.3 20V9M14.7 20v-6M20 20V4"/></svg><span class="lt"><b>Contagem das séries</b></span><span class="lv" id="ajin"></span><svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       <button type="button" class="li" id="updb"><svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg><span class="lt"><b id="updt">Procurar atualização</b><small id="updv"></small></span></button>
@@ -3441,7 +3452,7 @@ html[data-fz="1"] .pfgm,html[data-fz="2"] .pfgm{display:grid;grid-template-colum
   <div id="trd" aria-hidden="true"><i class="d0"></i><i class="d1"></i><i class="d2"></i><i class="d3"></i><i class="q" style="--x:21px;--y:21px"></i><i class="q" style="--x:1px;--y:21px"></i><i class="q" style="--x:21px;--y:1px"></i><i class="q" style="--x:1px;--y:1px"></i></div>
   <div id="trh" aria-hidden="true"></div>
   <div id="trf" aria-hidden="true" hidden><i></i><svg viewBox="0 0 44 53"><path d="M10.400 29V8a4.600 4.600 0 0 1 9.200 0v12.700l2.400.3c1.700.2 3 .9 3.900 2.100 1.800-.6 4-.1 5.300 1.600 1.600-.4 3.400.1 4.600 1.400 1.600 1.700 1.900 4.200 1.600 7.200l-.8 7.400c-.6 5.600-4.500 9.300-10.200 9.300h-5.300c-3.700 0-6.300-1.500-8.400-4.500L4.800 34.900c-1.300-2-.9-4.200.8-5.300 1.600-1 3.500-.7 4.800-.6z" fill="#fff" stroke="#12161c" stroke-width="2.200" stroke-linejoin="round"/><path d="M19.600 21v7.500M26 23.500v5.500M31.500 25.500V30" fill="none" stroke="#12161c" stroke-width="1.800" stroke-linecap="round"/></svg></div>
-  <div id="trc" role="dialog" aria-modal="true" aria-labelledby="trt" tabindex="-1"><div class="trhd"><button type="button" id="trb" aria-label="Voltar um passo"><svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="trp" id="trp" aria-hidden="true"></div><button type="button" id="trs">Sair</button></div><h2 id="trt"></h2><p id="trx"></p><button type="button" id="trn" class="ok">Próximo</button><i class="tra" id="tra" aria-hidden="true"></i></div>
+  <div id="trc" role="dialog" aria-modal="true" aria-labelledby="trt" tabindex="-1"><div class="trhd"><button type="button" id="trb" aria-label="Voltar um passo"><svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="trp" id="trp"></div><button type="button" id="trs">Sair</button></div><h2 id="trt"></h2><p id="trx"></p><div class="trbt"><button type="button" id="trv" hidden>Ver em detalhes</button><button type="button" id="trn" class="ok">Próximo</button></div><i class="tra" id="tra" aria-hidden="true"></i></div>
   <button type="button" id="trg" hidden></button>
   <div id="trm" role="dialog" aria-modal="true" aria-labelledby="trmt" tabindex="-1" hidden></div>
   <span id="trl" class="rtvh" aria-live="polite"></span></div>
@@ -5491,7 +5502,9 @@ $('#csv').onclick=async()=>{if(!SS)return toast('Entre na sua conta primeiro.');
     a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='treinos.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Histórico baixado.')}
   catch(e){toast('Não consegui baixar. Confira a conexão.')}};
 
-/* ===== tutorial v4: aprender fazendo =====
+/* ===== tutorial v5: o tour e os tutoriais =====
+   Tour: uma volta rápida pelas telas, só com Próximo. Em cada parada dá para abrir o tutorial daquela parte e voltar.
+   Tutoriais: as explicações detalhadas, em que a pessoa aprende tocando.
    A pessoa usa uma cópia das telas do app, com dados de exemplo, e aprende tocando.
    Nada daqui mexe nos treinos, na dieta ou no histórico. Só a parte Ajustes muda de verdade
    o tamanho das letras e o tema, e o texto avisa. */
@@ -5600,7 +5613,7 @@ const TR=(()=>{
      i:P=>letras(P.querySelector('.fzg'))}),
    tema:()=>({c:0,h:jan('Tema')+corpo('<div class="s-thg" data-a="th" role="radiogroup" aria-label="Tema">'+TH.map(t=>'<button type="button" class="thb" role="radio" aria-checked="'+(t.id===thSave())+'" data-n="'+t.id+'"><span class="thp t-'+t.id+'" aria-hidden="true"><span class="l"></span><span class="c">'+thDots(t)+'</span></span><b>'+esc(t.n)+'</b></button>').join('')+'</div>'),
      i:P=>P.querySelector('.s-thg').addEventListener('click',e=>{const b=e.target.closest('.thb');if(!b)return;thSet(b.dataset.n);vib(8);P.querySelectorAll('.thb').forEach(x=>x.setAttribute('aria-checked',String(x===b)));cores();requestAnimationFrame(()=>lay())})}),
-   ajuda:()=>({c:0,h:jan('Ajustes')+corpo('<h3 class="lsh">Seus dados</h3><div class="ls">'+linha('down','Fazer backup','Baixa um arquivo com tudo o que é seu.')+linha('lock','Privacidade e termos de uso','')+'</div><h3 class="lsh">Ajuda</h3><div class="ls" data-a="aj">'+linha('duv','Dúvidas e dicas','Treino, progresso, mentalidade e como usar o app.')+linha('help','Ver o tutorial','Aprenda praticando, uma parte por vez.')+'</div>')})
+   ajuda:()=>({c:0,h:jan('Ajustes')+corpo('<h3 class="lsh">Seus dados</h3><div class="ls">'+linha('down','Fazer backup','Baixa um arquivo com tudo o que é seu.')+linha('lock','Privacidade e termos de uso','')+'</div><h3 class="lsh">Ajuda</h3><div class="ls" data-a="aj">'+linha('duv','Dúvidas e dicas','Treino, progresso, mentalidade e como usar o app.')+linha('help','Ver o tutorial','Tour pelo app e explicações de cada parte.')+'</div>')})
   };
   function relogio(fim){return'<div class="fot rs'+(fim?' dn':'')+'"><div class="fotr"><svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><circle class="bg" cx="28" cy="28" r="24"/><circle class="fg" data-a="arc" cx="28" cy="28" r="24" style="stroke-dashoffset:'+(fim?0:150.8)+'"/></svg><b class="fotn" data-a="tm">'+(fim?'0:00':'3:00')+'</b></div><span class="fotl"><b data-a="rl">'+(fim?'Pode começar!':'Descanso')+'</b><small>Supino reto</small></span><span class="fotc">−15</span><span class="fotc">+15</span></div>'}
 
@@ -5653,9 +5666,20 @@ const TR=(()=>{
     {s:'ajuda',h:'aj',b:'Concluir',t:'Ficou com dúvida?',x:'<b>Dúvidas e dicas</b> responde sobre o app, o treino e a comida. E este tutorial está sempre aqui.'}]}
   };
   const ORD_=Object.keys(A_);
+  /* o tour. v: tutorial que detalha a parada, e o passo em que ele começa quando a pessoa vem daqui */
+  A_.tour={n:'Tour pelo app',d:'Conheça tudo em 1 minuto',c:0,p:[
+    {s:'casa',h:'.s-nav',t:'As quatro partes do app',x:'<b>Treino</b>, <b>Dieta</b>, <b>Painel</b> e <b>Perfil</b> ficam sempre aqui embaixo.'},
+    {s:'casa',h:'.s-top',v:['ficha',0],t:'Os seus treinos',x:'Cada letra é um treino da sua ficha. Em <b>Trocar</b>, você monta outra ou cola a que já faz.'},
+    {s:'casa',h:'go',v:['treino',0],t:'Hora de treinar',x:'Toque em <b>Começar treino</b>. O app mostra um exercício de cada vez.'},
+    {s:'foco',h:'salva',v:['treino',1],t:'Terminou a série? Salve',x:'O peso da última vez já vem preenchido. Ao salvar, o <b>descanso começa sozinho</b>.'},
+    {s:'cardio',h:'qual',v:['cardio',1],t:'Cardio',x:'Grave a caminhada, a corrida ou a bicicleta no mapa. Esteira, escada e lutas, você anota.'},
+    {s:'dieta',h:'metas',v:['dieta',1],t:'Dieta',x:'Marque o que comeu e veja quanto falta de <b>calorias</b> e <b>proteína</b> no dia.'},
+    {s:'cal',h:'.calg',v:['painel',1],t:'Painel',x:'Os dias coloridos são os que você treinou. Nas outras abas, a evolução por músculo e por exercício.'},
+    {s:'perfil',h:'.sgm',v:['perfil',1],t:'Perfil',x:'O seu progresso, o peso, as medidas e as fotos. Em <b>Amigos</b>, você acompanha quem treina com você.'},
+    {s:'casa',k:{a:1},h:'cfg',v:['ajustes',1],t:'Ajustes',x:'Tamanho das letras, tema, conta, backup e <b>Dúvidas e dicas</b>. O tour e os tutoriais também ficam aqui.'}]};
 
   /* =============== motor =============== */
-  let on=false,L='',I=0,TELA='',vez=0,ocup=false,novo=false,fo=null,sy=0,inr=[],TM=[],RAF=0,FEZ={},lado=false,HF='';
+  let on=false,L='',I=0,TELA='',vez=0,ocup=false,novo=false,fo=null,sy=0,inr=[],TM=[],RAF=0,FEZ={},lado=false,HF='',DT=null,TV=false;
   const depois=(f,ms)=>{const v=vez;TM.push(setTimeout(()=>{if(on&&v===vez)f()},ms||0))};
   const limpa=()=>{TM.forEach(clearTimeout);TM=[];cancelAnimationFrame(RAF);filmeFim()};
   /* conta de 0 a 1 em ms, uma vez por quadro */
@@ -5718,8 +5742,8 @@ const TR=(()=>{
   function pinta(st){
     const p=A_[L].p;g('trp').innerHTML=p.map((_,i)=>'<i class="'+(i<I?'d':i===I?'c':'')+'"></i>').join('');
     g('trt').textContent=st.t;g('trx').innerHTML=st.x;
-    const b=g('trn'),ult=I===p.length-1,arr=st.l&&!st.b;b.hidden=!!st.g||!!(st.l&&!st.b&&!/^(ord)$/.test(st.h));b.textContent=st.b||(arr?'Deixar assim':ult?'Concluir':'Próximo');b.className=arr?'':'ok';
-    g('trs').textContent=novo&&L==='treino'?'Pular':'Sair';g('trb').hidden=false;
+    const b=g('trn'),ult=I===p.length-1,arr=st.l&&!st.b;b.hidden=!!st.g||!!(st.l&&!st.b&&!/^(ord)$/.test(st.h));b.textContent=st.b||(arr?'Deixar assim':ult?'Concluir':'Próximo');b.className=arr?'':'ok';g('trv').hidden=!st.v;
+    g('trs').textContent=novo&&L==='tour'?'Pular':'Sair';g('trb').hidden=false;
     g('trl').textContent='Passo '+(I+1)+' de '+p.length+'. '+st.t+'. '+st.x.replace(/<[^>]+>/g,'')}
 
   /* um passo: mostra a tela inteira por um instante e só depois aponta onde tocar */
@@ -5738,7 +5762,7 @@ const TR=(()=>{
       const b=g('trg');b.hidden=!st.g;if(st.g)b.setAttribute('aria-label',st.r);g('trf').hidden=!(st.g||st.f);
       if(!calm()&&g('trc').animate&&mesma)[g('trt'),g('trx')].forEach(e=>e.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'}));
       try{g('trc').focus({preventScroll:true})}catch(e){}};
-    const esp=(mesma?0:calm()?0:560)+(calm()?0:st.w||0);if(esp)depois(mostra,esp);else mostra()}
+    const esp=(mesma?0:calm()?0:L==='tour'?260:560)+(calm()?0:st.w||0);if(esp)depois(mostra,esp);else mostra()}
 
   /* tocou no lugar certo */
   function toque(){const st=passoA();if(!st||!st.g||ocup||g('tr').classList.contains('trz'))return;ocup=true;sem();vib(10);
@@ -5747,10 +5771,13 @@ const TR=(()=>{
   function feito(ms){if(ocup||!on)return;ocup=true;sem();vib(10);segue(ms)}
   function segue(ms){const c=g('trp').children[I];if(c)c.className='d';depois(()=>{ocup=false;prox()},calm()?Math.min(ms,900):ms)}
   function prox(){if(I<A_[L].p.length-1)passo(I+1,1);else acabou()}
-  function volta(){if(!L)return;if(I>0)passo(I-1,-1);else menu({ini:novo&&L==='treino'})}
-  function sai(){if(!L||(novo&&L==='treino'))close(false);else menu({})}
-  function acabou(){const l=L,n=!FEZ[l];FEZ[l]=1;S('tutl',FEZ);menu({veio:l,nova:n})}
-  function aula(l){if(!A_[l])return;L=l;I=0;TELA='';g('trst').innerHTML='';DIA=[0,0];const M=g('trm');passo(0,1);
+  /* DT: o tutorial foi aberto no meio do tour, e a pessoa volta para a parada em que estava */
+  function volta(){if(!L)return;if(I>(DT?DT.de:0))passo(I-1,-1);else if(DT)retoma(0);else menu({ini:TV&&L==='tour',rev:!novo})}
+  function sai(){if(DT)retoma(0);else if(!L||(novo&&L==='tour'))close(false);else menu({})}
+  function acabou(){const l=L,n=!FEZ[l]&&l!=='tour';FEZ[l]=1;S('tutl',FEZ);if(DT)retoma(1);else menu({veio:l,nova:n})}
+  function detalha(){const st=passoA();if(!st||!st.v||ocup||g('tr').classList.contains('trz'))return;DT={i:I,de:st.v[1]};L=st.v[0];TELA='';DIA=[0,0];passo(DT.de,1)}
+  function retoma(mais){const i=DT.i;DT=null;L='tour';I=i;TELA='';if(mais&&i===A_.tour.p.length-1)acabou();else passo(i+mais,mais?1:-1)}
+  function aula(l){if(!A_[l])return;DT=null;L=l;I=0;TELA='';g('trst').innerHTML='';DIA=[0,0];const M=g('trm');passo(0,1);
     if(calm())semMenu();else{M.classList.add('sai');setTimeout(()=>{if(L)semMenu()},260)}}
   function semMenu(){const M=g('trm');M.hidden=true;M.innerHTML='';M.classList.remove('sai')}
 
@@ -5777,27 +5804,29 @@ const TR=(()=>{
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&FV&&!FP&&FV.paused)FV.play().catch(()=>{})});
 
   function menu(o){
-    vez++;limpa();ocup=false;L='';I=0;TELA='';HF='';PC=0;pele(g('tr'),0);apaga();g('trb').hidden=true;g('trst').inert=true;
-    const M=g('trm'),n=ORD_.filter(q=>FEZ[q]).length,f=ORD_.length-n,conta=!SS&&SBOK;let t,x;
-    /* quem já conhece o app vê o filme de novo e daí escolhe a parte */
-    if(o.rev){t='Tudo o que o app faz';x=f?'Aprenda praticando, uma parte por vez. Nada fica salvo.':'Você já viu tudo. Repita a parte que quiser.'}
-    else if(o.ini){t='Bem-vindo ao Tripé';x='Leva 1 minuto e nada fica salvo.'}
+    vez++;limpa();ocup=false;L='';I=0;TELA='';HF='';PC=0;DT=null;TV=!!o.ini;pele(g('tr'),0);apaga();g('trb').hidden=true;g('trst').inert=true;
+    const M=g('trm'),f=ORD_.filter(q=>!FEZ[q]).length,conta=!SS&&SBOK,fim=o.veio==='tour';let t,x;
+    if(o.ini){t=o.rev?'Tudo o que o app faz':'Bem-vindo ao Tripé';x='O tour leva 1 minuto.'}
+    else if(fim){t='Você já conhece o app';x='Quer ver alguma parte com calma? Escolha um tutorial.'}
     else if(o.nova&&!f){t='Barra completa';x='Você já conhece o app inteiro. Se surgir uma dúvida, abra <b>Dúvidas e dicas</b>, no Perfil.'}
-    else if(o.nova&&o.veio==='treino'){t='Primeiro treino feito';x='É só isso: começar, salvar cada série e registrar.'+(f?' Quer ver o resto? Cada parte leva uns 20 segundos.':'')}
-    else if(o.nova){t='Mais uma na barra';x=f===1?'Falta só uma parte.':'Faltam '+f+' partes. Veja quando quiser: elas ficam em <b>Ajustes</b>.'}
-    else{t='Tutorial';x=f?'Aprenda praticando. Cada parte vista coloca uma anilha na barra.':'Você já viu tudo. Repita a parte que quiser.'}
+    else if(o.nova&&o.veio==='treino'){t='Primeiro treino feito';x='É só isso: começar, salvar cada série e registrar.'}
+    else if(o.nova){t='Mais uma na barra';x=f===1?'Falta só um tutorial.':'Faltam '+f+' tutoriais. Veja quando quiser.'}
+    else{t='Tour e tutoriais';x=''}
     M.className=(o.ini?'tr-ini':'tr-ind')+(o.nova?' tr-nova':'');
     M.innerHTML=o.ini?'<div class="tr-vid" aria-hidden="true" style="background-image:url('+CAPA+')"><video muted loop playsinline preload="auto" disablepictureinpicture tabindex="-1" poster="'+CAPA+'"></video></div>'
       +'<div class="tr-sup"><div class="tr-lt"><span class="fzg" role="radiogroup" aria-label="Tamanho das letras">'+['Menor','Pequena','Normal','Grande','Maior'].map((q,i)=>'<button type="button" role="radio" data-n="'+(i-2)+'" aria-checked="'+(FZ.v()===i-2)+'"><i>A</i><span>'+q+'</span></button>').join('')+'</span></div><button type="button" class="tr-pau" hidden></button></div>'
       +'<div class="tr-pn"><h2 id="trmt">'+t+'</h2><p class="vo">O app faz isto: '+CENA.map(q=>q[1]).join('. ')+'.</p><div class="tr-cap" aria-hidden="true"><span class="fx">Academia, cardio e dieta em um só app</span>'+CENA.map(q=>'<span>'+q[1]+'</span>').join('')+'</div>'
-      +'<div class="tr-pe">'+(o.rev?'<button type="button" class="ok" data-m="ind">Escolher uma parte</button>':'<button type="button" class="ok" data-m="ini">Fazer o treino de teste</button>')+'<p class="tr-tx">'+x+'</p><div>'+(o.rev?'<button type="button" data-m="ini">Treino de teste</button>':conta?'<button type="button" data-m="ent">Já tenho conta</button>':'')+'<button type="button" data-m="x">'+(o.rev?'Fechar':'Agora não')+'</button></div></div></div>'
-     :'<button type="button" class="trx0" data-m="x">Fechar</button><div class="tr-rol"><div class="tr-fig">'+barra(FEZ,o.nova?o.veio:'')+'</div><h2 id="trmt">'+t+'</h2><p class="tr-tx">'+x+'</p>'
-      +'<ul class="tr-li">'+ORD_.map((q,i)=>{const a=A_[q],c=COLS[a.c%COLS.length];return'<li><button type="button" data-l="'+q+'"'+(FEZ[q]?' class="ok"':'')+'><i style="background:'+thAccf(c,thOn(c))+';color:'+thOn(c)+'">'+a.i()+'</i><span class="lt"><b>'+a.n+'</b><small>'+a.d+'</small></span>'+(FEZ[q]?'<em>'+ik('ok')+'<span class="vo">Já vista</span></em>':ik('r'))+'</button></li>'}).join('')+'</ul></div><div class="tr-pe">'+(conta?'<button type="button" class="ok" data-m="conta">Criar a minha conta</button>':'<button type="button"'+(f?'':' class="ok"')+' data-m="x">Voltar para o app</button>')+'</div>';
+      +'<div class="tr-pe"><button type="button" class="ok" data-m="tour">Fazer o tour</button><p class="tr-tx">'+x+'</p><div>'+(o.rev?'<button type="button" data-m="ind">Ver os tutoriais</button>':conta?'<button type="button" data-m="ent">Já tenho conta</button>':'')+'<button type="button" data-m="x">'+(o.rev?'Fechar':'Agora não')+'</button></div></div></div>'
+     :'<button type="button" class="trx0" data-m="x">Fechar</button><div class="tr-rol"><h2 id="trmt">'+t+'</h2>'+(x?'<p class="tr-tx">'+x+'</p>':'')
+      +'<button type="button" class="tr-to'+(fim?' visto':'')+'" data-l="tour"><i>'+ik(fim?'ok':'play')+'</i><span class="lt"><b>Tour pelo app</b><small>'+(fim?'Fazer de novo':'Conheça tudo em 1 minuto')+'</small></span>'+ik('r')+'</button>'
+      +'<h3 class="tr-h3">Tutoriais</h3><p class="tr-h3p">Explicações detalhadas de cada parte. Cada tutorial visto coloca uma anilha na barra.</p><div class="tr-fig">'+barra(FEZ,o.nova?o.veio:'')+'</div>'
+      +'<ul class="tr-li">'+ORD_.map(q=>{const a=A_[q],c=COLS[a.c%COLS.length];return'<li><button type="button" data-l="'+q+'"'+(FEZ[q]?' class="ok"':'')+'><i style="background:'+thAccf(c,thOn(c))+';color:'+thOn(c)+'">'+a.i()+'</i><span class="lt"><b>'+a.n+'</b><small>'+a.d+'</small></span>'+(FEZ[q]?'<em>'+ik('ok')+'<span class="vo">Já visto</span></em>':ik('r'))+'</button></li>'}).join('')+'</ul></div><div class="tr-pe">'+(conta?'<button type="button" class="ok" data-m="conta">Criar a minha conta</button>':'<button type="button"'+(fim||!f?' class="ok"':'')+' data-m="x">'+(fim?'Começar a usar':'Voltar para o app')+'</button>')+'</div>';
     M.classList.remove('sai');M.hidden=false;const z=M.querySelector('.tr-lt .fzg');if(z)letras(z);if(o.ini)filmeIni(M);
     g('trl').textContent=t+'. '+x.replace(/<[^>]+>/g,'');
     try{M.focus({preventScroll:true})}catch(e){}
     setTimeout(()=>{if(on&&!L)g('trst').innerHTML=''},300);
-    if(o.nova){depois(()=>vib(26),calm()?0:640);if((o.veio==='treino'||!f)&&!calm())depois(()=>{if(window.mdConfetti){const r=M.querySelector('.tr-fig').getBoundingClientRect();mdConfetti([r.left+r.width/2,r.top+r.height*.5])}},620)}}
+    if(o.nova){const F=M.querySelector('.tr-fig'),R=M.querySelector('.tr-rol'),d=F.getBoundingClientRect().bottom-R.getBoundingClientRect().bottom+12;if(d>0)R.scrollTop+=d;
+      depois(()=>vib(26),calm()?0:640);if((o.veio==='treino'||!f)&&!calm())depois(()=>{if(window.mdConfetti){const r=F.getBoundingClientRect();mdConfetti([r.left+r.width/2,r.top+r.height*.5])}},620)}}
 
   function tecla(e){
     if(!on)return;const a=document.activeElement,k_=e.key;
@@ -5809,13 +5838,13 @@ const TR=(()=>{
       if(!b.includes(a)){e.preventDefault();(e.shiftKey?l:f).focus()}else if(e.shiftKey&&a===f){e.preventDefault();l.focus()}else if(!e.shiftKey&&a===l){e.preventDefault();f.focus()}}}
 
   function open(l){
-    if(on)return;on=true;novo=!J('tut',false);const s=J('tutl',{});FEZ={};ORD_.forEach(q=>{if(s&&s[q])FEZ[q]=1});
+    if(on)return;on=true;novo=!J('tut',false);const s=J('tutl',{});FEZ={};ORD_.concat('tour').forEach(q=>{if(s&&s[q])FEZ[q]=1});
     fo=document.activeElement;sy=scrollY;
     inr=[...document.body.children].filter(e=>e.id!=='tr'&&!/^(SCRIPT|STYLE|DIALOG|TEMPLATE|LINK)$/.test(e.tagName)&&!e.inert);inr.forEach(e=>{e.inert=true});
     document.documentElement.classList.add('trx');g('tr').hidden=false;modo();document.addEventListener('keydown',tecla,true);
     if(A_[l]){g('trm').hidden=true;aula(l)}else menu({ini:true,rev:!novo})}
   function close(auth){
-    if(!on)return;on=false;vez++;limpa();L='';
+    if(!on)return;on=false;vez++;limpa();L='';DT=null;
     g('tr').hidden=true;g('trst').innerHTML='';g('trm').innerHTML='';document.documentElement.classList.remove('trx');inr.forEach(e=>{e.inert=false});inr=[];
     document.removeEventListener('keydown',tecla,true);
     const first=!J('tut',false);S('tut',1);const td=TD;if(td){TD=false;THP=0;render()}else thTela();if(td||first)auth=true;
@@ -5837,9 +5866,9 @@ const TR=(()=>{
 
   /* =============== ligações =============== */
   const R_=g('tr');
-  g('trg').onclick=toque;g('trb').onclick=volta;g('trs').onclick=sai;g('trn').onclick=()=>{if(!ocup&&!R_.classList.contains('trz')){ocup=true;segue(120)}};
+  g('trg').onclick=toque;g('trb').onclick=volta;g('trs').onclick=sai;g('trv').onclick=detalha;g('trn').onclick=()=>{if(!ocup&&!R_.classList.contains('trz')){ocup=true;segue(120)}};
   g('trst').addEventListener('click',e=>{if(TELA==='troca'&&e.target.closest('.xit'))feito(260)});
-  g('trm').addEventListener('click',e=>{const b=e.target.closest('[data-m],[data-l]');if(!b)return;if(b.dataset.l){aula(b.dataset.l);return}const m=b.dataset.m;if(m==='ini')aula('treino');else if(m==='ind')menu({});else if(m==='ent'){TRJ=true;close(false)}else close(m==='conta')});
+  g('trm').addEventListener('click',e=>{const b=e.target.closest('[data-m],[data-l]');if(!b)return;if(b.dataset.l){aula(b.dataset.l);return}const m=b.dataset.m;if(m==='tour')aula('tour');else if(m==='ind')menu({});else if(m==='ent'){TRJ=true;close(false)}else close(m==='conta')});
   /* tocou fora: o destaque pisca para mostrar onde é */
   R_.addEventListener('click',e=>{e.stopPropagation();if(!L||ocup||R_.classList.contains('trz')||e.target.closest('#trc,#trg,#trm,#trst'))return;if(!calm()&&g('trh').animate){g('trh').animate([{transform:'none'},{transform:'scale(1.035)'},{transform:'none'},{transform:'scale(1.025)'},{transform:'none'}],{duration:520});g('trf').animate([{opacity:1},{opacity:.2},{opacity:1}],{duration:520})}});
   ['input','change','pointerdown'].forEach(t=>R_.addEventListener(t,e=>e.stopPropagation()));
@@ -5847,7 +5876,7 @@ const TR=(()=>{
   R_.addEventListener('wheel',e=>{if(!rolavel(e))e.preventDefault()},{passive:false});R_.addEventListener('touchmove',e=>{if(!rolavel(e)&&!(e.target.closest&&e.target.closest('.s-cmp'))&&e.cancelable)e.preventDefault()},{passive:false});
   addEventListener('resize',()=>{if(on){modo();if(L&&!R_.classList.contains('trz'))lay()}});
   try{document.fonts&&document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',()=>{if(on&&L&&!R_.classList.contains('trz'))lay()})}catch(e){}
-  return{open,close,aula:l=>{if(on)aula(l)},go:i=>{if(on&&L)passo(i,-1)},toque,prox,get on(){return on},get l(){return L},get i(){return I},get n(){return L?A_[L].p.length:0},get pronto(){return on&&!ocup&&!R_.classList.contains('trz')},A:A_,ordem:ORD_};
+  return{open,close,detalha,get noTour(){return !!DT},aula:l=>{if(on)aula(l)},go:i=>{if(on&&L)passo(i,-1)},toque,prox,get on(){return on},get l(){return L},get i(){return I},get n(){return L?A_[L].p.length:0},get pronto(){return on&&!ocup&&!R_.classList.contains('trz')},A:A_,ordem:ORD_};
 })();
 
 /* ===== temas ===== */
