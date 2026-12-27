@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261227044454">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hNJVo/C5MVcUpq1PN/Y+EaswrzcKzJM+hDHmLtFZlRc=' 'sha256-lXl6LnNDLYMvaCTS0wcccsZPU3a5UBdRRkft/8AuIjw=' 'sha256-Qg8nBbNdj98Ma7IMsBpBt+K0BJaZUsOutw5gpi7ri/g=' 'sha256-g0+KGbMGmdyWgqb5TDYqBnlLR6MlHrBIStJsrDijJBk='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src 'self' blob: data:; connect-src 'self' blob: data: https://ldgljhfjhnvnutupmodm.supabase.co https://api.pwnedpasswords.com https://raw.githubusercontent.com https://world.openfoodfacts.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="build" content="20261227085005">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hNJVo/C5MVcUpq1PN/Y+EaswrzcKzJM+hDHmLtFZlRc=' 'sha256-lXl6LnNDLYMvaCTS0wcccsZPU3a5UBdRRkft/8AuIjw=' 'sha256-Qg8nBbNdj98Ma7IMsBpBt+K0BJaZUsOutw5gpi7ri/g=' 'sha256-BZkMEIoIEUGGWRfIbV8TZnpo+hEP0U7Ugtr90XilC+0='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src 'self' blob: data:; connect-src 'self' blob: data: https://ldgljhfjhnvnutupmodm.supabase.co https://api.pwnedpasswords.com https://raw.githubusercontent.com https://world.openfoodfacts.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f1f4f8" id="thm">
 <script>
@@ -2048,6 +2048,7 @@ html:is([data-fz="-1"],[data-fz="-2"]) :is(input,select,textarea){--fz:1}
 /* cardio: escolher a atividade */
 .wkc4{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0 0}
 .wkc4 button{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;min-height:92px;padding:13px 13px 12px;border:2px solid transparent;border-radius:18px;background:var(--field);color:var(--ink);font:600 calc(16.5px*var(--fz))/1.18 Barlow,sans-serif;text-align:left}
+.wkc4 button:nth-child(5):last-child{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;min-height:60px}
 .wkc4 .ik{width:30px;height:30px;color:var(--mut)}
 .wkc4 [aria-pressed=true]{border-color:var(--acc);background:var(--tint)}.wkc4 [aria-pressed=true] .ik{color:var(--acct,var(--acc))}
 .wkc4 button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -3813,6 +3814,7 @@ var IK={
   heart:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/><path d="M4.8 12.2h3.4l1.5-2.7 2.4 4.7 1.5-2h5.6"/>',
   walk:'<circle cx="13" cy="4.2" r="1.9"/><path d="M8.5 21l2.7-6.5 2.9 2.6V21M11.2 14.5l.8-5.7 3.3 2.9 3 .8M12 8.8L8.4 10.7l-.8 3.3"/>',
   bike:'<circle cx="5.8" cy="16.5" r="3.7"/><circle cx="18.2" cy="16.5" r="3.7"/><path d="M5.8 16.5l3.7-7h6l2.7 7M9.5 9.5l3 7M12.5 16.5l3-7M8.3 6.8h2.4M15.5 9.5l-.9-3.2h2.3"/>',
+  ball:'<circle cx="12" cy="12" r="8.7"/><path d="M12 8l3.8 2.8-1.450 4.500h-4.700L8.200 10.800zM12 8V3.300M15.800 10.800l4.500-1.500M14.350 15.300l2.800 3.800M9.650 15.300l-2.800 3.800M8.200 10.800L3.700 9.300"/>',
   gym:'<path d="M7 6.5v11M17 6.5v11M3.5 9.5v5M20.5 9.5v5M7 12h10"/>',
   fight:'<path d="M7 11V7.5A3.5 3.5 0 0 1 10.5 4H14a4 4 0 0 1 4 4v4.5a4 4 0 0 1-1.3 3V19H8.5v-3.2A4 4 0 0 1 7 12.7M7 11h3.5a1.7 1.7 0 0 1 0 3.4H8M8.5 19v1.5h8.2V19"/>',
   eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
@@ -5764,7 +5766,7 @@ const TR=(()=>{
        r.addEventListener('input',()=>{v();sem()});r.addEventListener('change',()=>{if(mx>=9)feito(900)})}}),
    /* ---- cardio ---- */
    cardio:o=>({c:'p',h:topo('Treino')+'<div class="s-top">'+abasT(3)+'</div>'+corpo('<div class="pf">'+(o.f?'<section class="pfk2 wkk" data-a="feitas"><h2>Suas atividades</h2><div class="wkl"><div class="wki s-nova"><i>'+ik('walk')+'</i><span class="wkit"><b>Caminhada</b><small>agora mesmo</small></span><span class="wkis">2,10 km<small>26 min · 4,8 km/h</small></span></div><div class="wki"><i>'+ik('gym')+'</i><span class="wkit"><b>Esteira</b><small>terça-feira</small></span><span class="wkis">30 min<small>3 km</small></span></div></div></section>':'')
-      +'<section class="pfk2 wkk" data-a="qual"><h2>Qual atividade?</h2><div class="wkc4">'+[['walk','Caminhada ou corrida'],['bike','Bicicleta'],['gym','Academia'],['fight','Luta']].map((a,i)=>'<button type="button" tabindex="-1" aria-pressed="'+(i===0&&!o.f)+'">'+ik(a[0])+'<span>'+a[1]+'</span></button>').join('')+'</div>'+(o.f?'':'<span class="wkbtn s-ini" data-a="ini">'+ik('play')+'<span>Iniciar caminhada ou corrida</span></span>')+'</section></div>')+nav('treino')}),
+      +'<section class="pfk2 wkk" data-a="qual"><h2>Qual atividade?</h2><div class="wkc4">'+[['walk','Caminhada ou corrida'],['bike','Bicicleta'],['gym','Academia'],['fight','Luta'],['ball','Esportes']].map((a,i)=>'<button type="button" tabindex="-1" aria-pressed="'+(i===0&&!o.f)+'">'+ik(a[0])+'<span>'+a[1]+'</span></button>').join('')+'</div>'+(o.f?'':'<span class="wkbtn s-ini" data-a="ini">'+ik('play')+'<span>Iniciar caminhada ou corrida</span></span>')+'</section></div>')+nav('treino')}),
    mapa:()=>({c:'p',h:'<div class="wkact s-map"><svg class="s-ruas" viewBox="0 0 390 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="fd" width="390" height="560"/><path class="ag" d="M-20 330C60 300 60 420 150 440s120 90 260 60v80H-20z"/><path class="vd" d="M250-20h170v190c-60 26-120 6-150-30S236 30 250-20zM-20 60h110c10 60-20 110-110 110z"/><g class="ru"><path d="M100-20V600M236-20V600M-20 122H420M-20 268H420M-20 372H420"/><path class="f" d="M172-20V600M320-20V600M40-20V600M-20 200H420M-20 60H420M-20 460H420"/></g><path class="r0" pathLength="100" d="'+RUA+'"/><path class="r1" pathLength="100" d="'+RUA+'"/><circle class="p0" cx="58" cy="470" r="8"/></svg><div class="wktop"><div class="wkst ok">GPS bom</div></div>'
      +'<div class="wkdk" data-a="dock"><div class="wk3"><div class="wkd1"><span>Distância (km)</span><b data-a="km">0,00</b></div><div><span>Tempo</span><b data-a="tm">00:00</b></div><div><span>Velocidade (km/h)</span><b data-a="ve">0,0</b></div></div><div class="wkbt"><span class="wkb">Pausar</span><span class="wkb pri" data-a="fin">Finalizar</span></div></div></div>'+nav('treino'),
      i:P=>{const q=a=>P.querySelector('[data-a='+a+']'),f=x=>{const s=Math.round(x*1580);q('km').textContent=(x*2.1).toFixed(2).replace('.',',');q('tm').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');q('ve').textContent=x>.02?(4.8+Math.sin(x*14)*.4*(1-x)).toFixed(1).replace('.',','):'0,0'};corre(calm()?0:4200,f)}}),
@@ -5818,7 +5820,7 @@ const TR=(()=>{
     {s:'casa',h:'tab3',g:'tab3',r:'Cardio',t:'Caminhada, bike e lutas',x:'Toque em <b>Cardio</b>, ao lado dos treinos.',a:()=>240},
     {s:'cardio',h:'ini',g:'ini',r:'Iniciar caminhada ou corrida',t:'Vai sair para caminhar?',x:'Toque em <b>Iniciar</b> e pode andar.',a:()=>240},
     {s:'mapa',w:2600,h:'dock',g:'fin',r:'Finalizar',t:'O caminho aparece no mapa',x:'Com a distância, o tempo e a velocidade. Chegou? Toque em <b>Finalizar</b>.',a:()=>240},
-    {s:'cardio',k:{f:1},h:'feitas',b:'Concluir',t:'Fica tudo guardado',x:'Fez esteira, escada, pilates ou luta? Escolha <b>Academia</b> ou <b>Luta</b> e anote o tempo.'}]},
+    {s:'cardio',k:{f:1},h:'feitas',b:'Concluir',t:'Fica tudo guardado',x:'Fez esteira, escada, pilates ou luta? Escolha <b>Academia</b> ou <b>Luta</b> e anote o tempo. Jogou bola? É em <b>Esportes</b>.'}]},
    ajustes:{n:'Ajustes e ajuda',d:'Letras, cores e dúvidas',c:5,i:()=>ik('gear'),p:[
     {s:'casa',h:'cfg',g:'cfg',r:'Ajustes',t:'Deixe do seu jeito',x:'Toque em <b>Ajustes</b>.',a:()=>240},
     {s:'ajustes',h:'fz',l:1,b:'Está bom assim',t:'Está fácil de ler?',x:'Toque em um tamanho. Este ajuste é de verdade: <b>já fica valendo</b>.'},
@@ -5832,7 +5834,7 @@ const TR=(()=>{
     {s:'casa',h:'.s-top',v:['ficha',0],t:'Os seus treinos',x:'Cada letra é um treino da sua ficha. Em <b>Trocar</b>, você monta outra ou cola a que já faz.'},
     {s:'casa',h:'go',v:['treino',0],t:'Hora de treinar',x:'Toque em <b>Começar treino</b>. O app mostra um exercício de cada vez.'},
     {s:'foco',h:'salva',v:['treino',1],t:'Terminou a série? Salve',x:'O peso da última vez já vem preenchido. Ao salvar, o <b>descanso começa sozinho</b>.'},
-    {s:'cardio',h:'qual',v:['cardio',1],t:'Cardio',x:'Grave a caminhada, a corrida ou a bicicleta no mapa. Esteira, escada e lutas, você anota.'},
+    {s:'cardio',h:'qual',v:['cardio',1],t:'Cardio',x:'Grave a caminhada, a corrida ou a bicicleta no mapa. Esteira, lutas e esportes, você anota.'},
     {s:'dieta',h:'metas',v:['dieta',1],t:'Dieta',x:'Marque o que comeu e veja quanto falta de <b>calorias</b> e <b>proteína</b> no dia.'},
     {s:'cal',h:'.calg',v:['painel',1],t:'Painel',x:'Os dias coloridos são os que você treinou. Nas outras abas, a evolução por músculo e por exercício.'},
     {s:'perfil',h:'.sgm',v:['perfil',1],t:'Perfil',x:'O seu progresso, o peso, as medidas e as fotos. Em <b>Amigos</b>, você acompanha quem treina com você.'},
@@ -7677,10 +7679,15 @@ function ln(){if(!LN)LN=Capacitor.registerPlugin('LocalNotifications');return LN
 function pfv(k){var o=(P&&P.pf)||{};return +o[k]||0}
 var TY={caminhada:{n:'Caminhada',go:'Iniciar caminhada ou corrida',gps:1,steps:1,pace:1},corrida:{n:'Corrida',go:'Iniciar corrida',gps:1,steps:1,pace:1,run:1},bicicleta:{n:'Bicicleta',go:'Iniciar pedal',gps:1},
  esteira:{n:'Esteira',grp:'gym',tread:1,steps:1,pace:1},bjj:{n:'Jiu-jitsu',grp:'luta'},muaythai:{n:'Muay thai',grp:'luta'},boxe:{n:'Boxe',grp:'luta'},judo:{n:'Judô',grp:'luta'},luta:{n:'Outra luta',grp:'luta'},
- escada:{n:'Escada (simulador)',grp:'gym'},bikeerg:{n:'Bicicleta ergométrica',grp:'gym'},eliptico:{n:'Elíptico',grp:'gym'},remo:{n:'Remo (ergômetro)',grp:'gym'},corda:{n:'Pular corda',grp:'gym'},aula:{n:'Aula coletiva',grp:'gym'},pilates:{n:'Pilates',grp:'gym'},fitdance:{n:'FitDance',grp:'gym'},natacao:{n:'Natação',grp:'gym'},gym:{n:'Outro (academia)',grp:'gym'}};
+ escada:{n:'Escada (simulador)',grp:'gym'},bikeerg:{n:'Bicicleta ergométrica',grp:'gym'},eliptico:{n:'Elíptico',grp:'gym'},remo:{n:'Remo (ergômetro)',grp:'gym'},corda:{n:'Pular corda',grp:'gym'},aula:{n:'Aula coletiva',grp:'gym'},pilates:{n:'Pilates',grp:'gym'},fitdance:{n:'FitDance',grp:'gym'},natacao:{n:'Natação',grp:'gym'},gym:{n:'Outro (academia)',grp:'gym'},
+ futebol:{n:'Futebol',grp:'esp'},futsal:{n:'Futsal',grp:'esp'},volei:{n:'Vôlei',grp:'esp'},voleipraia:{n:'Vôlei de praia',grp:'esp'},futevolei:{n:'Futevôlei',grp:'esp'},basquete:{n:'Basquete',grp:'esp'},handebol:{n:'Handebol',grp:'esp'},tenis:{n:'Tênis',grp:'esp'},tenismesa:{n:'Tênis de mesa',grp:'esp'},beachtennis:{n:'Beach tennis',grp:'esp'},padel:{n:'Padel',grp:'esp'},badminton:{n:'Badminton',grp:'esp'},squash:{n:'Squash',grp:'esp'},rugby:{n:'Rúgbi',grp:'esp'},patins:{n:'Patins',grp:'esp'},skate:{n:'Skate',grp:'esp'},surfe:{n:'Surfe',grp:'esp'},escalada:{n:'Escalada',grp:'esp'},esporte:{n:'Outro esporte',grp:'esp'}};
+var ESPK=[['futebol','Futebol'],['futsal','Futsal'],['volei','Vôlei'],['voleipraia','Vôlei de praia'],['futevolei','Futevôlei'],['basquete','Basquete'],['handebol','Handebol'],['tenis','Tênis'],['tenismesa','Tênis de mesa'],['beachtennis','Beach tennis'],['padel','Padel'],['badminton','Badminton'],['squash','Squash'],['rugby','Rúgbi'],['patins','Patins'],['skate','Skate'],['surfe','Surfe'],['escalada','Escalada'],['esporte','Outro']];
 var GYMK=[['esteira','Esteira'],['escada','Escada'],['bikeerg','Bicicleta ergométrica'],['eliptico','Elíptico'],['remo','Remo'],['corda','Pular corda'],['pilates','Pilates'],['fitdance','FitDance'],['natacao','Natação'],['gym','Outro']],
  /* MET leve, moderado e intenso: Compêndio de Atividades Físicas, edição de 2024 */
- LUT=[5.3,7.5,10.3],METX={escada:[6,9.3,12],bikeerg:[5,6.8,10.3],eliptico:[4,5,9],remo:[4,5,7.5],corda:[8.3,11.8,12.3],aula:[5,7,9],pilates:[1.8,2.8,4],fitdance:[4.8,6.5,8],natacao:[5.8,8,9.8],bjj:LUT,muaythai:LUT,boxe:LUT,judo:LUT,luta:LUT};
+ LUT=[5.3,7.5,10.3],METX={escada:[6,9.3,12],bikeerg:[5,6.8,10.3],eliptico:[4,5,9],remo:[4,5,7.5],corda:[8.3,11.8,12.3],aula:[5,7,9],pilates:[1.8,2.8,4],fitdance:[4.8,6.5,8],natacao:[5.8,8,9.8],bjj:LUT,muaythai:LUT,boxe:LUT,judo:LUT,luta:LUT,
+  /* esportes: página "Sports" do Compêndio de 2024. Quando ele só traz um ou dois valores (futsal, vôlei de praia, handebol, tênis de mesa, squash, rúgbi, skate), os outros são estimativa em volta deles.
+     Fora do Compêndio, vale o parecido: futevôlei = vôlei de praia; beach tennis e padel = tênis; surfe e "outro" = estimativa */
+  futebol:[5,7,9.5],futsal:[6,7.8,9.5],volei:[3,4,6],voleipraia:[6,8,9.5],futevolei:[6,8,9.5],basquete:[6,7.5,9.3],handebol:[6,8,10],tenis:[5,6.8,8],tenismesa:[3,4,5.5],beachtennis:[5,6.8,8],padel:[5,6,8],badminton:[5.5,7,9],squash:[5.5,7.3,9],rugby:[5,6.3,8.3],patins:[7,9.8,12.3],skate:[4,5,6],surfe:[3,4,5],escalada:[5.8,7.3,8.8],esporte:[4.5,6.5,8.5]};
 var LUTAK=[['bjj','Jiu-jitsu'],['muaythai','Muay thai'],['boxe','Boxe'],['judo','Judô'],['luta','Outra']],ESF=[['l','Leve',4.5],['m','Moderado',7],['i','Intenso',10]];
 function tipoOf(w){return w&&TY[w.tipo]?w.tipo:'caminhada'}
 function tyNow(){var t=J('wk_ty','caminhada');return t==='corrida'?'caminhada':TY[t]?t:'caminhada'}
@@ -7795,7 +7802,7 @@ function saveLuta(){
   var rec={id:t0,d:dt,t0:t0,dur:mi*60,mov:0,dist:0,steps:0,kcal:lutaKcal(mi,ef,tp,vel),pts:[],tipo:tp,esf:ef};if(vel>0)rec.vel=vel;
   a.unshift(rec);a.sort(function(p,q){return q.id-p.id});if(a.length>80)a.length=80;
   try{S(K,a)}catch(e){toast('Não consegui salvar: o armazenamento do celular está cheio.');return}
-  WV=rec.id;toast(TY[tp].n+' salvo.');wkDraw();syncSoon()}
+  WV=rec.id;toast(TY[tp].grp==='esp'?'Atividade salva.':TY[tp].n+' salvo.');if(TY[tp].grp==='esp')S('wk_sp',tp);wkDraw();syncSoon()}
 /* ---- mapa com ruas (OpenStreetMap) e o percurso por cima ---- */
 function mercX(lng){return (lng+180)/360*256}
 function mercY(lat){var s=Math.sin(rad(lat));return (.5-Math.log((1+s)/(1-s))/(4*Math.PI))*256}
@@ -7917,21 +7924,21 @@ function activeHTML(){
      :'<div class="wkbt"><button type="button" class="wkb" id="wkpz">'+(W.paused?'Retomar':'Pausar')+'</button><button type="button" class="wkb pri" id="wkfn">Finalizar</button></div>'
       +'<p class="wkhn">'+(native()?'Pode bloquear a tela: o app continua gravando e mostra uma notificação enquanto isso.':(andr()&&APD?'Deixe a tela ligada e o app aberto. Para gravar com a tela bloqueada, recomendamos baixar o app Android, em Ajustes.':ios()?'Deixe a tela ligada e o app aberto, para o GPS gravar o percurso inteiro.':'Deixe a tela ligada e o app aberto: com a tela bloqueada o navegador pausa o GPS.'))+'</p>')
    +'</div></section>'}
-function catOf(tp){return TY[tp].gps?(tp==='corrida'?'caminhada':tp):TY[tp].tread||TY[tp].grp==='gym'?'gym':'luta'}
+function catOf(tp){return TY[tp].gps?(tp==='corrida'?'caminhada':tp):TY[tp].tread||TY[tp].grp==='gym'?'gym':TY[tp].grp==='esp'?'esp':'luta'}
 function chipsW(attr,list,cur){return '<div class="pfch" role="group">'+list.map(function(x){return '<button type="button" class="pfc" '+attr+'="'+x[0]+'" aria-pressed="'+(cur===x[0])+'">'+esc(x[1])+'</button>'}).join('')+'</div>'}
 function pickHTML(){
   var tp=tyNow(),cat=catOf(tp);
-  var on=cat==='luta'||cat==='gym'?cat:tp;return '<div class="wkc4" role="group" aria-label="Atividade">'+[['caminhada','Caminhada ou corrida','walk'],['bicicleta','Bicicleta','bike'],['gym','Academia','gym'],['luta','Luta','fight']].map(function(x){return '<button type="button" data-wkc="'+x[0]+'" aria-pressed="'+(on===x[0])+'">'+ik(x[2])+'<span>'+x[1]+'</span></button>'}).join('')+'</div>'
-    +(cat==='luta'?'<p class="pfs">Qual luta?</p>'+chipsW('data-wkt',LUTAK,tp):cat==='gym'?'<p class="pfs">O que você fez?</p>'+chipsW('data-wkt',GYMK,tp):'')}
+  var on=cat==='luta'||cat==='gym'||cat==='esp'?cat:tp;return '<div class="wkc4" role="group" aria-label="Atividade">'+[['caminhada','Caminhada ou corrida','walk'],['bicicleta','Bicicleta','bike'],['gym','Academia','gym'],['luta','Luta','fight'],['esp','Esportes','ball']].map(function(x){return '<button type="button" data-wkc="'+x[0]+'" aria-pressed="'+(on===x[0])+'">'+ik(x[2])+'<span>'+x[1]+'</span></button>'}).join('')+'</div>'
+    +(cat==='luta'?'<p class="pfs">Qual luta?</p>'+chipsW('data-wkt',LUTAK,tp):cat==='gym'?'<p class="pfs">O que você fez?</p>'+chipsW('data-wkt',GYMK,tp):cat==='esp'?'<p class="pfs">Qual esporte?</p>'+chipsW('data-wkt',ESPK,tp):'')}
 function lutaForm(){
-  var ef=J('wk_ef','m'),g=TY[tyNow()].grp==='gym';
-  return '<p class="hint" style="margin:10px 2px 12px">'+(g?'Terminou? Anote quanto tempo durou e como foi o esforço.':'Terminou o treino? Anote quanto tempo durou.')+'</p>'
-   +'<label class="pfs" for="wkmin" style="margin-top:0">Duração (minutos)</label><input id="wkmin" class="pfi" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="'+(g?'Ex.: 30':'Ex.: 90')+'">'
-   +'<div class="pfch" role="group" style="margin-top:8px">'+(g?[15,20,30,45]:[45,60,90,120]).map(function(m){return '<button type="button" class="pfc" data-wkm="'+m+'">'+m+' min</button>'}).join('')+'</div>'
+  var ef=J('wk_ef','m'),g=TY[tyNow()].grp==='gym',sp=TY[tyNow()].grp==='esp';
+  return '<p class="hint" style="margin:10px 2px 12px">'+(g?'Terminou? Anote quanto tempo durou e como foi o esforço.':sp?'Jogou ou treinou? Anote quanto tempo ficou em atividade, sem contar as pausas longas.':'Terminou o treino? Anote quanto tempo durou.')+'</p>'
+   +'<label class="pfs" for="wkmin" style="margin-top:0">Duração (minutos)</label><input id="wkmin" class="pfi" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="'+(g?'Ex.: 30':sp?'Ex.: 60':'Ex.: 90')+'">'
+   +'<div class="pfch" role="group" style="margin-top:8px">'+(g?[15,20,30,45]:sp?[30,60,90,120]:[45,60,90,120]).map(function(m){return '<button type="button" class="pfc" data-wkm="'+m+'">'+m+' min</button>'}).join('')+'</div>'
    +(tyNow()==='escada'?'<label class="pfs" for="wkvel">Velocidade da máquina <span style="font-weight:400">· nível de 1 a 20, opcional</span></label><input id="wkvel" class="pfi" inputmode="decimal" autocomplete="off" maxlength="4" placeholder="Ex.: 8"><div class="pfch" role="group" style="margin-top:8px">'+[4,6,8,10,12].map(function(m){return '<button type="button" class="pfc" data-wkv="'+m+'">'+m+'</button>'}).join('')+'</div>':'')
    +'<p class="pfs">Esforço'+(tyNow()==='escada'?' <span style="font-weight:400">· usado se não informar a velocidade</span>':'')+'</p>'+chipsW('data-wke',ESF.map(function(x){return [x[0],x[1]]}),ef)
    +'<label class="pfs" for="wkdt">Data</label><input id="wkdt" class="pfi" type="date" value="'+hoje()+'" max="'+hoje()+'">'
-   +'<button type="button" class="wkbtn" id="wklt" style="margin-top:16px">Salvar treino</button>'
+   +'<button type="button" class="wkbtn" id="wklt" style="margin-top:16px">'+(sp?'Salvar atividade':'Salvar treino')+'</button>'
    +'<p class="hint" style="margin:10px 2px 0">As calorias são uma estimativa pelo seu peso (Perfil) e pelo esforço. '+(SS?'O treino fica salvo na conta.':'Sem conta, ele fica só neste celular.')+'</p>'}
 function treadForm(){
   return '<p class="hint" style="margin:10px 2px 12px">Terminou? Copie o tempo e a distância que aparecem no visor da esteira.</p>'
@@ -7957,7 +7964,7 @@ function saveTread(){
   a.unshift(rec);a.sort(function(p,q){return q.id-p.id});if(a.length>80)a.length=80;
   try{S(K,a)}catch(e){toast('Não consegui salvar: o armazenamento do celular está cheio.');return}
   WV=rec.id;toast('Caminhada na esteira salva.');wkDraw();syncSoon()}
-var WKALL=false;function wkIc(w){var t=tipoOf(w);return t==='bicicleta'||t==='bikeerg'?'bike':t==='caminhada'||t==='corrida'||t==='esteira'?'walk':TY[t].grp==='luta'?'fight':TY[t].grp==='gym'?'heart':'walk'}
+var WKALL=false;function wkIc(w){var t=tipoOf(w);return t==='bicicleta'||t==='bikeerg'?'bike':t==='caminhada'||t==='corrida'||t==='esteira'?'walk':TY[t].grp==='luta'?'fight':TY[t].grp==='esp'?'ball':TY[t].grp==='gym'?'heart':'walk'}
 /* a meta da semana sobe 5 minutos por vez a cada semana, até o alvo */
 function cardPl(tm){var c=P.pf&&P.pf.cardp;if(!c||!(c.n>=1&&c.n<=7)||!(c.m>=5&&c.m<=120)||!/^\d{4}-\d\d-\d\d$/.test(c.d))return '';var w=Math.max(0,Math.floor((pd(hoje())-pd(c.d))/6048e5)),al=Math.max(c.n*c.m,Math.min(+c.a||0,c.n*(c.m+5*w))),ft=Math.round(tm/60),ps=Math.round(al/c.n/5)*5,ok=ft>=al;
   return '<section class="pfk2 wkk"><h2>Seu plano de cardio</h2><p class="hint" style="margin:0 2px 8px">'+(ok?'Meta desta semana alcançada: '+ft+' min.':'Nesta semana: '+ft+' de '+al+' min. São '+c.n+(c.n===1?' vez':' vezes')+' de '+ps+' min.')+'</p><div class="dibr" role="img" aria-label="'+Math.min(100,Math.round(ft/al*100))+'% da meta de cardio"><i style="width:'+Math.min(100,ft/al*100).toFixed(1)+'%"></i></div><button type="button" class="pfp" id="cardx">Tirar o plano</button></section>'}
@@ -8121,7 +8128,7 @@ function vidStart(w){
 /* ---- eventos ---- */
 $('#main').addEventListener('click',function(e){
   if(T!=='_p'||PVIEW()!=='caminhada')return;var t=e.target,b;
-  if(b=t.closest('[data-wkc]')){var c=b.dataset.wkc;var cu=TY[tyNow()];S('wk_ty',c==='luta'||c==='gym'?(cu.grp===c||(c==='gym'&&cu.tread)?tyNow():c==='luta'?'bjj':'esteira'):c);wkDraw();return}
+  if(b=t.closest('[data-wkc]')){var c=b.dataset.wkc;var cu=TY[tyNow()];var us=J('wk_sp','futebol');S('wk_ty',c==='luta'||c==='gym'||c==='esp'?(cu.grp===c||(c==='gym'&&cu.tread)?tyNow():c==='luta'?'bjj':c==='esp'?(TY[us]&&TY[us].grp==='esp'?us:'futebol'):'esteira'):c);wkDraw();return}
   if(b=t.closest('[data-wkt]')){S('wk_ty',b.dataset.wkt);wkDraw();return}
   if(b=t.closest('[data-wke]')){S('wk_ef',b.dataset.wke);var gp=b.parentNode;[].forEach.call(gp.children,function(x){x.setAttribute('aria-pressed',String(x===b))});return}
   if(b=t.closest('[data-wki]')){$('#wkinc').value=b.dataset.wki==='0'?'':b.dataset.wki;[].forEach.call(b.parentNode.children,function(x){x.setAttribute('aria-pressed',String(x===b))});return}
@@ -10999,9 +11006,9 @@ tempoapp:{t:'app',q:'Como o app sabe quanto tempo o treino leva?',r:()=>ritmos()
 aviso:{t:'app',q:'O aviso do descanso não toca. O que faço?',r:()=>nat()?'Ele toca até com a tela bloqueada. Confira se os avisos estão ligados.':'No navegador, ele só toca com o app aberto e a tela ligada.',
  x:()=>nat()?'<ul><li>Em Ajustes, abra <b>Aviso no fim do descanso</b> e ligue <b>Avisar com a tela bloqueada</b>.</li><li>Se o Android pedir permissão para enviar avisos, aceite.</li><li>Aumente o volume das notificações. Confira também o modo silencioso e o Não perturbe.</li></ul>':'<ul><li>Ligue <b>Manter a tela acesa</b>, em Ajustes.</li><li>Aumente o volume e tire o celular do silencioso.</li><li>No iPhone, o navegador não deixa o app vibrar. Escolha uma opção com som.</li></ul>'+(ios()?'':'<p>No app para Android, ele toca até com a tela bloqueada.</p>'),
  a:[['aviso','Ajustar o aviso']],s:'som barulho vibrar vibracao alarme cronometro timer notificacao relogio smartwatch tela bloqueada',j:['descanso','appandroid','letras']},
-cardioapp:{t:'app',q:'Como registro cardio, esteira ou luta?',r:'Na aba Treino, toque em Cardio, ao lado das letras.',
- x:'<p>Caminhada, corrida e bike usam o GPS e desenham o percurso no mapa. Esteira, escada, natação, pilates e lutas você anota depois, com o tempo e a intensidade.</p><p>No navegador, o GPS só grava com a tela ligada. No app para Android, ele continua com a tela bloqueada.</p>',
- a:[['cardio','Abrir o Cardio'],['pr_cardio','Ver na prática']],s:'corrida caminhada gps mapa bicicleta bike jiu jitsu muay thai natacao escada tela apagada bloqueada',j:['cardioq','calorias','aviso']},
+cardioapp:{t:'app',q:'Como registro cardio, luta ou esporte?',r:'Na aba Treino, toque em Cardio, ao lado das letras.',
+ x:'<p>Caminhada, corrida e bike usam o GPS e desenham o percurso no mapa. Esteira, escada, natação, pilates, lutas e esportes, como futebol, vôlei e tênis, você anota depois, com o tempo e a intensidade.</p><p>No navegador, o GPS só grava com a tela ligada. No app para Android, ele continua com a tela bloqueada.</p>',
+ a:[['cardio','Abrir o Cardio'],['pr_cardio','Ver na prática']],s:'corrida caminhada gps mapa bicicleta bike esporte futebol futsal volei basquete tenis de mesa badminton padel beach tennis handebol jiu jitsu muay thai natacao escada tela apagada bloqueada',j:['cardioq','calorias','aviso']},
 lercorpo:{t:'app',q:'Como o app sabe o que está mudando no meu corpo?',r:'Ele junta o peso, a cintura e a força dos seus treinos.',
  x:'<p>Cada número sozinho engana. O peso sobe com água e comida, e a força muda de um dia para o outro. Juntos, eles contam a história:</p><ul><li><b>Peso e cintura caindo:</b> sinal de menos gordura.</li><li><b>Peso parado e cintura caindo:</b> sinal de que você perdeu gordura e ganhou músculo.</li><li><b>Peso e força subindo, cintura igual:</b> sinal de ganho de músculo.</li></ul><p>Anote o peso uma vez por semana e meça a cintura a cada 3 semanas. A força sai sozinha dos treinos que você registra.</p>',
  a:[['leitura','Ver o que meu corpo mostra']],s:'leitura corpo peso cintura medidas fita balanca gordura musculo evolucao interpretar ritmo',j:['balanca','evoluindo','quando']},
