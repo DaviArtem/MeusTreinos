@@ -1,10 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "ignoreCommand": "! tail -c 40 index.html | grep -q '</html>'",
-  "functions": { "api/*.js": { "maxDuration": 10 } },
+  "functions": {"api/*.js": {"maxDuration": 10}},
   "redirects": [
-    { "source": "/treino.apk", "destination": "https://raw.githubusercontent.com/DaviArtem/MeusTreinos/main/treino.apk", "permanent": false },
-    { "source": "/d/:c((?!ok$|TR-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}(?:\\.png)?$)[A-Za-z0-9_-]+)", "destination": "/#d=:c", "permanent": false }
+    { "source": "/treino.apk", "destination": "https://raw.githubusercontent.com/DaviArtem/MeusTreinos/main/treino.apk", "permanent": false},
+    { "source": "/d/:c((?!ok$|TR-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}(?:\\.png)?$)[A-Za-z0-9_-]+)", "destination": "/#d=:c", "permanent": false},
+    { "source": "/profissionais", "destination": "/#profissionais", "permanent": false}
   ],
   "rewrites": [
     { "source": "/sobre", "destination": "/sobre.html" },
@@ -14,6 +15,8 @@
     { "source": "/privacidade", "destination": "/privacidade.html" },
     { "source": "/blog", "destination": "/blog/index.html" },
     { "source": "/blog/:p([a-z0-9-]+)", "destination": "/blog/:p.html" },
+    { "source": "/p/:c([a-z0-9-]+\\.jpg)", "destination": "/api/p?c=:c" },
+    { "source": "/p/:c([a-z0-9-]+)", "destination": "/api/p?c=:c" },
     { "source": "/d/:c(ok|TR-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4})", "destination": "/api/d?c=:c" },
     { "source": "/d/:c(TR-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}\\.png)", "destination": "/api/i?c=:c" }
   ],
@@ -31,11 +34,21 @@
     },
     {
       "source": "/demos/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=2592000" }]
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=2592000" }
+      ]
     },
     {
       "source": "/(icon-180.png|icon-192.png|icon-512.png|previa.jpg|gestor-painel.webp)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }
+      ]
+    },
+    {
+      "source": "/cidades.json",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=2592000" }
+      ]
     }
   ]
 }

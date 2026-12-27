@@ -1,4 +1,4 @@
-/* Treino · service worker (v3)
+/* Tripé · service worker (v4)
    - A página vem sempre da internet quando ela está disponível: cada versão publicada aparece sozinha.
    - Sem internet, com sinal muito fraco ou com o site fora do ar (qualquer página de erro), abre a última versão guardada neste aparelho.
    - Ícones, manifesto e fontes: usa o que já está guardado e atualiza por baixo dos panos.
@@ -31,6 +31,7 @@ self.addEventListener('fetch', e => {
   const u = new URL(r.url);
   if (/\.apk$/i.test(u.pathname)) return; // app Android: download direto, sem cache
   if (u.searchParams.has('chk')) return; // conferência de versão do app: sempre direto na rede
+  if (/^\/p\//.test(u.pathname)) return; // perfil de profissional: sempre o atual, porque ele pode mudar ou sair do ar
   if (u.origin !== location.origin && !FONTES.test(u.hostname)) return;
   if (r.mode === 'navigate') e.respondWith(pagina(e, r));
   else e.respondWith(arquivo(e, r));
