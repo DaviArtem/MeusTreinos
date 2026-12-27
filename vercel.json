@@ -10,6 +10,7 @@
     { "source": "/sobre", "destination": "/sobre.html" },
     { "source": "/baixar", "destination": "/baixar.html" },
     { "source": "/duvidas", "destination": "/duvidas.html" },
+    { "source": "/gestor", "destination": "/gestor.html" },
     { "source": "/privacidade", "destination": "/privacidade.html" },
     { "source": "/blog", "destination": "/blog/index.html" },
     { "source": "/blog/:p([a-z0-9-]+)", "destination": "/blog/:p.html" },
@@ -33,7 +34,7 @@
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=2592000" }]
     },
     {
-      "source": "/(icon-180.png|icon-192.png|icon-512.png|previa.jpg)",
+      "source": "/(icon-180.png|icon-192.png|icon-512.png|previa.jpg|gestor-painel.webp)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
     }
   ]

@@ -72,6 +72,7 @@ h2{font-size:clamp(40px,6vw,64px);line-height:.98}
 .rt{display:block;margin-bottom:8px;font-size:16px;font-weight:600;color:var(--cinza)}
 
 /* instalar e dúvidas */
+.pf{background:#12171f;color:#fff;padding:clamp(64px,9vw,108px) 0;overflow:hidden}.pf .lg{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(28px,5vw,68px);align-items:center}.pf p{margin-top:14px;color:#c8d0da;font-size:19px;text-wrap:pretty}.pf ul{margin:18px 0 0;padding-left:22px;display:grid;gap:8px}.pf li::marker{color:var(--lar)}.pf .pq{margin-top:24px;color:#fff}.pf a{font-weight:600;text-underline-offset:5px}.pf img{width:100%;border-radius:18px;box-shadow:0 40px 90px -30px #000}
 .br{background:#fff;padding:clamp(64px,9vw,108px) 0}
 .ins{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(28px,6vw,84px);margin-top:clamp(36px,5vw,56px)}
 .an{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(24px,6vw,84px);align-items:center;margin-top:28px;padding:clamp(24px,4vw,44px);border-radius:32px;background:var(--noite);color:#fff}.an p{max-width:32em;font-size:19px;text-wrap:pretty}.an ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:11px}.an li{position:relative;padding-left:26px}.an li::before{content:"";position:absolute;left:3px;top:.28em;width:7px;height:1.05em;border-radius:9px;background:var(--lar);transform:rotate(14deg)}.an .bt{width:100%}.an .bt+p{margin-top:16px;font-size:16px;color:#c8d0da}.ins h3,.dv h3{font-size:28px;line-height:1.1}.ins p{margin:8px 0 6px;color:var(--cinza)}.ins a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:4px}
@@ -83,7 +84,7 @@ details p{padding:0 30px 20px 0;color:var(--cinza)}
 .fim{background:var(--lar);padding:clamp(60px,8vw,96px) 0;text-align:center}.fim .bt{margin-top:26px;background:var(--tinta);color:#fff}.fim .bt:hover{background:#232b36}.fim :focus-visible{outline-color:var(--tinta)}
 footer{background:var(--noite);color:#c8d0da;padding:26px 0 calc(30px + env(safe-area-inset-bottom));font-size:17px}footer .lg{display:flex;flex-wrap:wrap;gap:2px 28px}footer a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
 
-@media(max-width:760px){
+@media(max-width:760px){.pf .lg{grid-template-columns:minmax(0,1fr)}
  .pes{--l:min(210px,42vw)}.pes::before{width:calc(var(--l)*2.2)}.pes .a{transform:translateX(-66%) rotate(13deg)}.pes .c{transform:translateX(66%) rotate(-13deg)}
  .pes .cel{border-width:6px;border-radius:26px}.pes .cel img{border-radius:20px}
  .it,.dd,.du,.ins,.an{grid-template-columns:1fr}.an{border-radius:26px}.it:nth-child(even) .qd{order:0}.qd{height:420px}
@@ -125,6 +126,6 @@ summary h3{font:inherit;letter-spacing:0;text-wrap:pretty}
 <details><summary><h3>Aparece que o app não foi instalado</h3></summary><p>Desinstale a versão antiga e tente de novo. Antes, confira se você entrou na sua conta e se os treinos foram enviados: o que está na conta volta quando você entrar no app novo.</p></details>
 <details><summary><h3>Já uso pelo navegador. Vou perder os meus treinos?</h3></summary><p>Não, se você tem conta. Entre no aplicativo com a mesma conta, e tudo aparece lá. Se você usa sem conta, crie uma em Ajustes antes de trocar.</p></details>
 <details><summary><h3>Ainda preciso de ajuda</h3></summary><p>Escreva para <a href="mailto:contato@tripeapp.com.br">contato@tripeapp.com.br</a> e conte qual é o seu celular e o que apareceu na tela.</p></details></div></section></main>
-<footer><div class="lg"><a href="https://tripeapp.com.br/sobre">Conheça o Tripé</a><a href="https://tripeapp.com.br/baixar">Baixar o app</a><a href="https://tripeapp.com.br/blog">Blog</a><a href="https://tripeapp.com.br/duvidas">Dúvidas</a><a href="https://tripeapp.com.br/privacidade">Política de Privacidade</a><a href="https://tripeapp.com.br/privacidade#termos">Termos de Uso</a><a href="mailto:contato@tripeapp.com.br">contato@tripeapp.com.br</a></div></footer>
+<footer><div class="lg"><a href="https://tripeapp.com.br/sobre">Conheça o Tripé</a><a href="https://tripeapp.com.br/baixar">Baixar o app</a><a href="https://tripeapp.com.br/blog">Blog</a><a href="https://tripeapp.com.br/duvidas">Dúvidas</a><a href="https://tripeapp.com.br/gestor">Para profissionais</a><a href="https://tripeapp.com.br/privacidade">Política de Privacidade</a><a href="https://tripeapp.com.br/privacidade#termos">Termos de Uso</a><a href="mailto:contato@tripeapp.com.br">contato@tripeapp.com.br</a></div></footer>
 </body>
 </html>
