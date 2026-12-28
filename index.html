@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261227085005">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hNJVo/C5MVcUpq1PN/Y+EaswrzcKzJM+hDHmLtFZlRc=' 'sha256-lXl6LnNDLYMvaCTS0wcccsZPU3a5UBdRRkft/8AuIjw=' 'sha256-Qg8nBbNdj98Ma7IMsBpBt+K0BJaZUsOutw5gpi7ri/g=' 'sha256-BZkMEIoIEUGGWRfIbV8TZnpo+hEP0U7Ugtr90XilC+0='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src 'self' blob: data:; connect-src 'self' blob: data: https://ldgljhfjhnvnutupmodm.supabase.co https://api.pwnedpasswords.com https://raw.githubusercontent.com https://world.openfoodfacts.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="build" content="20261227105616">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hNJVo/C5MVcUpq1PN/Y+EaswrzcKzJM+hDHmLtFZlRc=' 'sha256-lXl6LnNDLYMvaCTS0wcccsZPU3a5UBdRRkft/8AuIjw=' 'sha256-Qg8nBbNdj98Ma7IMsBpBt+K0BJaZUsOutw5gpi7ri/g=' 'sha256-/3sHtgDxic++I/s8xT53Efr1Ggbkr+etI2s0DYTy99k='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src 'self' blob: data:; connect-src 'self' blob: data: https://ldgljhfjhnvnutupmodm.supabase.co https://api.pwnedpasswords.com https://raw.githubusercontent.com https://world.openfoodfacts.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f1f4f8" id="thm">
 <script>
@@ -2633,10 +2633,10 @@ body[data-t=_p] #toast,body[data-t=_p] #toast.ud{bottom:calc(var(--navh) + 14px)
 
 /* ===== App Android 2.0: lembrete, widgets e versão nova ===== */
 #ajvr.nova .ik:first-child,#ajvr.nova b{color:var(--acct)}
-.apkneg{margin:12px 0 0;padding:14px;border-radius:14px;background:var(--field)}
-.apkneg[hidden]{display:none}
-#dlg .apkneg p{margin:0 0 12px;font-size:calc(14px*var(--fz));line-height:1.45;color:var(--ink)}
-.apkneg button,.lbt,.wda{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border:0;border-radius:13px;background:var(--tint);color:var(--acct);font:600 calc(15px*var(--fz))/1.2 inherit;font-family:inherit;cursor:pointer}
+.apkneg,.apkhrx{margin:12px 0 0;padding:14px;border-radius:14px;background:var(--field)}
+.apkneg[hidden],.apkhrx[hidden]{display:none}
+#dlg .apkneg p,#dlg .apkhrx p{margin:0 0 12px;font-size:calc(14px*var(--fz));line-height:1.45;color:var(--ink)}
+.apkneg button,.apkhrx button,.lbt,.wda{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border:0;border-radius:13px;background:var(--tint);color:var(--acct);font:600 calc(15px*var(--fz))/1.2 inherit;font-family:inherit;cursor:pointer}
 .lbx[hidden],.wda[hidden]{display:none}
 .lbx .ajc{margin-top:12px}#dlg .lbx .ajc h3{margin:0 0 12px}
 .lbx .chps{flex-wrap:wrap}
@@ -3479,7 +3479,7 @@ html[data-fz="1"] .gtp .sgm,html[data-fz="2"] .gtp .sgm{flex-direction:column}ht
     </details>
   </div>
   <div data-aj="aviso" hidden><p class="hint ajp" id="ajavh">O aviso toca com o app aberto e a tela ligada. Com o celular bloqueado, o cronômetro mostra quanto tempo passou quando você desbloquear.</p><div data-op="rtAl" role="radiogroup" aria-label="Aviso no fim do descanso"></div><select id="rtAl" hidden aria-hidden="true" tabindex="-1"><option value="sv"></option><option value="v"></option><option value="s"></option><option value="0"></option></select>
-    <div id="ajbl" hidden><div class="ls" style="margin-top:14px"><label class="li" for="nbc"><svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span class="lt"><b>Avisar com a tela bloqueada</b><small>Também avisa quando você está em outro app.</small></span><input type="checkbox" role="switch" class="sw0" id="nbc"></label></div><div class="apkneg" hidden><p>Os avisos do app estão desligados neste celular.</p><button type="button" class="apkcf">Abrir as configurações</button></div></div></div>
+    <div id="ajbl" hidden><div class="ls" style="margin-top:14px"><label class="li" for="nbc"><svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span class="lt"><b>Avisar com a tela bloqueada</b><small>Também avisa quando você está em outro app.</small></span><input type="checkbox" role="switch" class="sw0" id="nbc"></label></div><div class="apkneg" hidden><p>Os avisos do app estão desligados neste celular.</p><button type="button" class="apkcf">Abrir as configurações</button></div><div class="apkhrx" id="apkex" hidden><p>Para o aviso tocar na hora certa, ligue Alarmes e lembretes para o Tripé nas configurações do Android.</p><button type="button" class="apkhr">Liberar</button></div></div></div>
   <div data-aj="lemb" hidden><p class="hint ajp">O celular avisa nos dias e no horário que você escolher. Se você já treinou no dia, ele não avisa.</p>
     <div class="ls"><label class="li" for="lbc"><svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.6 2H4.4zM10 20.5a2 2 0 0 0 4 0"/></svg><span class="lt"><b>Lembrar de treinar</b></span><input type="checkbox" role="switch" class="sw0" id="lbc"></label></div><div class="apkneg" hidden><p>Os avisos do app estão desligados neste celular.</p><button type="button" class="apkcf">Abrir as configurações</button></div>
     <div id="lbx" class="lbx" hidden><div class="ajc"><h3 id="lbdt">Dias</h3><div class="chps" id="lbd" role="group" aria-labelledby="lbdt"></div><p id="lbr" role="alert"></p></div>
@@ -11365,6 +11365,9 @@ var nada=function(){};
 function info(){return call('info').then(function(i){INF=i||{};return INF},function(){INF={v:0};return INF})}
 /* pede a permissão de avisos uma vez; depois, só pelos Ajustes */
 function permissao(){return Promise.resolve().then(function(){return Capacitor.registerPlugin===undefined?null:LNP().requestPermissions()}).then(info,info)}
+/* só na versão da loja: sem "Alarmes e lembretes", o Android pode atrasar o aviso do descanso */
+function pedeHora(){if(!semHora()||INF.avisos===false||J('apk_ex',0))return;S('apk_ex',1);
+  ask({t:'Avisar na hora certa?',ic:'lock',ok:'Liberar',no:'Agora não',x:'Para o fim do descanso tocar na hora com a tela bloqueada, ligue <b>Alarmes e lembretes</b> para o Tripé na próxima tela. Sem isso, o aviso pode atrasar.'}).then(function(s){if(s)call('ajustesExato').catch(nada)})}
 var LN=null;function LNP(){if(!LN)LN=Capacitor.registerPlugin('LocalNotifications');return LN}
 
 /* ---- fim do descanso ---- */
@@ -11378,7 +11381,7 @@ function descanso(){
   var antes=RSE;RS=s;RSE=vale?r.end:0;
   if(vale){
     call('descanso',{fim:Math.round(r.end),modo:RC.n(),titulo:'Descanso terminou',texto:tx||'Pode começar a próxima série.'}).catch(nada);
-    if(!J('apk_np',0)){S('apk_np',1);permissao().catch(nada)}}
+    if(!J('apk_np',0)){S('apk_np',1);permissao().then(pedeHora).catch(nada)}}
   /* acabou sozinho: o próprio celular avisa se o app não estiver na tela */
   else if(antes>Date.now()+400||document.visibilityState==='visible')call('cancelaDescanso').catch(nada)}
 var rtUI0=rtUI;rtUI=function(){var v=rtUI0.apply(this,arguments);try{descanso()}catch(e){}return v};
@@ -11447,8 +11450,11 @@ function vai(r){
   else if(r==='cardio'||r==='painel')navGo(r)}
 
 /* ---- versão nova do app ---- */
+/* a versão da Play Store se atualiza por lá: nunca oferece APK */
+function loja(){return !!(INF&&INF.loja)}
+function semHora(){return loja()&&INF.exato===false}
 function busca(){
-  if(!nat()||navigator.onLine===false)return Promise.resolve(null);
+  if(!nat()||loja()||navigator.onLine===false)return Promise.resolve(null);
   return fetch('apk.json?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){NEW=j&&+j.v>(+(INF&&INF.v)||0)?j:null;ui();return NEW}).catch(function(){return null})}
 /* só o app 1.0 (sem o plugin) e as versões que disseram qual são. Na dúvida, não manda desinstalar */
 function deNovo(){return !!(NEW&&+NEW.limpo>0)&&(on()?+(INF&&INF.v)>0&&INF.v<NEW.limpo:nat())}
@@ -11483,9 +11489,9 @@ function ui(pg){
   set('ajavh',tem?'Com o app na tela, o próprio cronômetro avisa. Fora dela, quem avisa é o celular.':'O aviso toca com o app aberto e a tela ligada. Com o celular bloqueado, o cronômetro mostra quanto tempo passou quando você desbloquear.');
   if(tem){set('ajlv',lembTx(l));var c=document.getElementById('nbc');if(c)c.checked=descOn();document.getElementById('ajbl').hidden=RC.n()==='0'}
   set('ajvt',NEW?'Atualizar o app':'Versão do app');
-  set('ajvs',NEW?'A versão '+(NEW.nome||NEW.v)+' está pronta para baixar.':'Versão '+((INF&&INF.nome)||'')+', a mais recente.');
+  set('ajvs',NEW?'A versão '+(NEW.nome||NEW.v)+' está pronta para baixar.':'Versão '+((INF&&INF.nome)||'')+(loja()?'. Atualiza pela Play Store.':', a mais recente.'));
   document.getElementById('ajvr').classList.toggle('nova',!!NEW);
-  var neg=tem&&INF&&INF.avisos===false;document.querySelectorAll('.apkneg').forEach(function(e){e.hidden=!neg});
+  var neg=tem&&INF&&INF.avisos===false;document.querySelectorAll('.apkneg').forEach(function(e){e.hidden=!neg});var hx=document.getElementById('apkex');if(hx)hx.hidden=neg||!semHora();
   if(pg==='lemb'&&tem)lembUI(l);
   if(pg==='wid'&&tem)widUI()}
 function lembUI(l){
@@ -11503,13 +11509,14 @@ document.addEventListener('click',function(e){
   var t=e.target,b;if(!t.closest)return;
   if(b=t.closest('[data-ld]')){var d=+b.dataset.ld;lembMuda(function(l){var i=l.d.indexOf(d);if(i>=0)l.d.splice(i,1);else l.d.push(d);l.d.sort()});var n=document.querySelector('[data-ld="'+d+'"]');if(n)n.focus({preventScroll:true});return}
   if(t.closest('#lbt')){permissao().then(function(){if(INF&&INF.avisos===false){ui('lemb');return}return call('exemplo').then(function(){toast('Enviado. Puxe a barra de cima do celular para ver.',null,4000)})}).catch(nada);return}
+  if(t.closest('.apkhr')){call('ajustesExato').catch(nada);return}
   if(t.closest('.apkcf')){call('ajustesAvisos').catch(nada);return}
   if(b=t.closest('[data-wf]')){call('fixar',{tipo:b.dataset.wf}).then(function(r){if(!r||!r.ok)comoW()},comoW);return}
-  if(t.closest('#ajvr')){if(NEW){baixar();return}busca().then(function(j){toast(j?'Achei uma versão nova.':'Você já está na versão mais recente.')})}});
+  if(t.closest('#ajvr')){if(NEW){baixar();return}if(loja()){toast('As atualizações chegam pela Play Store.');return}busca().then(function(j){toast(j?'Achei uma versão nova.':'Você já está na versão mais recente.')})}});
 function comoW(){toast('Segure um espaço vazio da tela inicial, toque em Widgets e procure '+nomeApk()+'.',null,7000)}
 document.addEventListener('change',function(e){
   var t=e.target;
-  if(t.id==='nbc'){S('rt_nb',t.checked);descanso();if(t.checked)permissao().then(function(){ui('aviso')});return}
+  if(t.id==='nbc'){S('rt_nb',t.checked);descanso();if(t.checked)permissao().then(function(){ui('aviso')}).then(pedeHora);return}
   if(t.id==='lbc'){lembMuda(function(l){l.on=t.checked?1:0;if(!l.d.length)l.d=diasSug()});if(t.checked)permissao().then(function(){ui('lemb')});return}
   if(t.id==='lbh'){if(/^\d\d:\d\d$/.test(t.value))lembMuda(function(l){l.h=t.value});else t.value=lemb().h}});
 
