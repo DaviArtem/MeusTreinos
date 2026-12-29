@@ -1,7 +1,8 @@
-/* Tripé · service worker (v4)
+/* Tripé · service worker (v5)
    - A página vem sempre da internet quando ela está disponível: cada versão publicada aparece sozinha.
    - Sem internet, com sinal muito fraco ou com o site fora do ar (qualquer página de erro), abre a última versão guardada neste aparelho.
    - Ícones, manifesto e fontes: usa o que já está guardado e atualiza por baixo dos panos.
+   - Arena (reconhecimento do corpo e voz, uns 8 MB): baixa uma vez, no primeiro jogo, e fica guardada.
    - Pedidos que não são GET e outros endereços (Supabase etc.) passam direto, sem cache. */
 const CACHE = 'treino-v2';
 const ESPERA = 4000; // ms que a rede tem para responder antes de abrir a versão guardada
@@ -34,6 +35,7 @@ self.addEventListener('fetch', e => {
   if (/^\/p\//.test(u.pathname)) return; // perfil de profissional: sempre o atual, porque ele pode mudar ou sair do ar
   if (u.origin !== location.origin && !FONTES.test(u.hostname)) return;
   if (r.mode === 'navigate') e.respondWith(pagina(e, r));
+  else if (/^\/arena\//.test(u.pathname)) e.respondWith(fixo(e, r, u));
   else e.respondWith(arquivo(e, r));
 });
 
@@ -64,4 +66,21 @@ async function arquivo(e, r) {
   }).catch(() => null);
   if (guardado) { e.waitUntil(rede); return guardado; }
   return (await rede) || Response.error();
+}
+
+/* arquivos da Arena: a versão vai no endereço (?1), então o que está guardado nunca muda. Quando a versão sobe, a antiga sai */
+async function fixo(e, r, u) {
+  const c = await caches.open(CACHE), guardado = await c.match(r);
+  if (guardado) return guardado;
+  const res = await fetch(r);
+  if (res.status === 200) {
+    const copia = res.clone();
+    e.waitUntil((async () => {
+      try {
+        await c.put(r, copia);
+        for (const k of await c.keys()) { const x = new URL(k.url); if (x.origin === u.origin && x.pathname === u.pathname && x.search !== u.search) await c.delete(k); }
+      } catch (_) { /* sem espaço: continua funcionando pela internet */ }
+    })());
+  }
+  return res;
 }
