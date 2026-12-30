@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cCuFrOgdNwS+gsjYLAX+odW9isCG6YXkfAIS6VMhEk8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://ldgljhfjhnvnutupmodm.supabase.co https://api.pwnedpasswords.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2oQlzsPtC6dOfsCqamM9+nCmcxuoshlCaK3rHYtHXUU='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://ldgljhfjhnvnutupmodm.supabase.co https://api.pwnedpasswords.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Painel para personal trainer e nutricionista | Tripé</title>
 <meta name="description" content="Monte o treino ou a dieta no computador e o seu aluno recebe no celular. Veja quem treinou, cada série registrada, a evolução e o que foi comido.">
@@ -166,6 +166,9 @@ body[data-v=perfil] #main>*,body[data-v=gestores] #main>*{max-width:860px}.lnf{d
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @media print{#lado,.br,.abs,.to,.ib,.bt,.add,.tn{display:none!important}#app{display:block}#main{padding:0}}
 .in.ro{display:flex;align-items:center;background:none;border-color:transparent;box-shadow:none;font-weight:700}
+.exb small.pg,.ci small+small{display:block}.exb small.pg{margin-top:1px}.exb small.pg i{font-style:normal;font-weight:600;color:var(--ink)}.catd{margin:0 0 12px}
+.pgh{display:flex;align-items:center;gap:16px;margin:0 0 14px;padding:10px 14px 10px 8px;border-radius:14px;background:var(--card)}.cpo{flex:none;width:132px;height:150px}.pgh dl{display:grid;gap:10px;margin:0;min-width:0}.pgh dt{display:flex;align-items:center;gap:7px;color:var(--mut);font-size:15px}.pgh dd{margin:1px 0 0;font-weight:600;line-height:1.3}.pgh dt i{flex:none;width:11px;height:11px;border-radius:4px}.pgh i.c1{background:var(--t)}.pgh i.c2{background:color-mix(in srgb,var(--t) 42%,var(--field))}
+.cpo .cb{fill:color-mix(in srgb,var(--ink) 13%,var(--card))}.cpo .c0{fill:color-mix(in srgb,var(--ink) 21%,var(--card))}.cpo .c1{fill:var(--t)}.cpo .c2{fill:color-mix(in srgb,var(--t) 42%,var(--field))}.cpo .cd{fill:none;stroke:var(--card);stroke-width:1.1;stroke-linecap:round;opacity:.7}.pgx{margin:0 0 14px;color:var(--mut);font-size:15px}
 /* perfil público do profissional: cartão da busca e página. Vale no app e no painel */
 .pvf{flex:none;display:grid;place-items:center;width:84px;height:84px;border-radius:22px;overflow:hidden;background:var(--tint);color:color-mix(in srgb,var(--acct,var(--acc)) 82%,var(--ink));font:700 40px/1 "Barlow Condensed",sans-serif}.pvf img{display:block;width:100%;height:100%;object-fit:cover}.pvf.g{width:120px;height:120px;border-radius:30px;font-size:58px}
 .pvk{display:inline-block;vertical-align:-3px;color:color-mix(in srgb,#10b981 66%,var(--ink))}.pvk .ik{width:19px;height:19px}.pvkc{display:flex;align-items:center;gap:5px;margin:5px 0 0!important;font-weight:600;color:color-mix(in srgb,#10b981 48%,var(--ink))!important}.pvkc .ik{flex:none;width:19px;height:19px;color:color-mix(in srgb,#10b981 66%,var(--ink))}
@@ -369,6 +372,116 @@ const RM={trap:['Trapézio','Costas',['Trapézio']],dant:['Ombro anterior','Ombr
  triL:['Tríceps · cabeça longa','Tríceps',['Cabeça longa']],triLat:['Tríceps · cabeça lateral','Tríceps',['Cabeça lateral']],triM:['Tríceps · cabeça medial','Tríceps',['Cabeça medial']]};
 const RMAIN={Peito:'pecM',Ombros:'dlat',Costas:'lat','Bíceps':'bicL','Tríceps':'triL',Antebraço:'fore','Abdômen':'abs',Pernas:'quad'};
 const regOf=(g,sb)=>{if(sb)for(const k in RM)if(RM[k][1]===g&&RM[k][2].includes(sb))return k;return RMAIN[g]||null};
+
+const corpoFaz=fem=>{
+  const f=n=>Math.round(n*10)/10;
+  // spline suave por pontos [x,y,corner?]; alças proporcionais ao comprimento do segmento
+  const sp=(pts,closed=true,k=.36)=>{if(fem)pts=pts.map(W);
+    const n=pts.length,g=i=>pts[closed?(i+n)%n:Math.max(0,Math.min(n-1,i))];
+    const dir=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return[dx/l,dy/l]};
+    const T=i=>{if(g(i)[2]||(!closed&&(i===0||i===n-1)))return null;return dir(g(i-1),g(i+1))};
+    let d='M'+f(pts[0][0])+','+f(pts[0][1]);
+    for(let i=0,m=closed?n:n-1;i<m;i++){const a=g(i),b=g(i+1),L=Math.hypot(b[0]-a[0],b[1]-a[1]),ta=T(i)||dir(a,b),tb=T(i+1)||dir(a,b);
+      d+='C'+f(a[0]+ta[0]*L*k)+','+f(a[1]+ta[1]*L*k)+' '+f(b[0]-tb[0]*L*k)+','+f(b[1]-tb[1]*L*k)+' '+f(b[0])+','+f(b[1])}
+    return d+(closed?'Z':'')};
+  const cr=tb=>{const n=tb.length;return y=>{if(y<=tb[0][0])return tb[0][1];if(y>=tb[n-1][0])return tb[n-1][1];let i=0;while(tb[i+1][0]<y)i++;
+    const[y0,v0]=tb[i],[y1,v1]=tb[i+1],h=y1-y0,t=(y-y0)/h,m0=i>0?(v1-tb[i-1][1])/(y1-tb[i-1][0]):(v1-v0)/h,m1=i<n-2?(tb[i+2][1]-v0)/(tb[i+2][0]-y0):(v1-v0)/h,t2=t*t,t3=t2*t;
+    return(2*t3-3*t2+1)*v0+(t3-2*t2+t)*h*m0+(-2*t3+3*t2)*v1+(t3-t2)*h*m1}};
+  // ---- braço: eixo e meia-largura por altura ----
+  const AC=cr([[96,64],[112,66],[126,67.4],[140,68.8],[156,70.6],[172,72.6],[186,74.2],[202,76.2],[218,78.2],[232,80]]);
+  const AH=cr([[96,13.8],[106,14],[114,13.4],[126,12.4],[140,11.7],[156,10.3],[172,8.7],[181,9.8],[190,10.4],[204,8.7],[218,6.3],[232,4.8]]);
+  /* ---- corpo feminino: os mesmos músculos, com cada ponto levado para outra proporção.
+     Tronco e pernas estreitam ou alargam conforme a altura; o braço anda junto com o ombro e fica mais fino. ---- */
+  const ss=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
+  const FT=cr([[0,.93],[34,.92],[50,.84],[62,.84],[78,.86],[100,.87],[118,.87],[130,.845],[150,.8],[168,.785],[182,.82],[196,.93],[208,1.03],[219,1.055],[232,1.06],[248,1.055],[268,1.035],[290,1.005],[306,.975],[320,.94],[350,.9],[384,.88],[414,.88],[444,.87]]);
+  const W=p=>{if(!fem)return p;const s=p[0]<0?-1:1,x=Math.abs(p[0]),y=p[1],t=x*FT(y);
+    const e=ss(90,112,y),q=ss(200,236,y),lo=42+6*e+4*q,hi=60-8*e+13*q,k=y>60&&y<300?ss(lo,hi,x):0;
+    const a=AC(y)-7.6+(x-AC(y))*(y>232?.86:.8),n=[s*(t+(a-t)*k),y];if(p[2])n.push(1);return n};
+  const rw=d=>fem?d.replace(/(-?[\d.]+)([ ,])(-?[\d.]+)/g,(m,x,c,y)=>{const n=W([+x,+y]);return f(n[0])+c+f(n[1])}):d;
+  const xi=y=>AC(y)-AH(y),xo=y=>AC(y)+AH(y);
+  const P=(y,fr,c)=>{const a=xi(y),b=xo(y),p=[a+(b-a)*fr,y];if(c)p.push(1);return p};
+  const cap=(e0,e1)=>u=>{let v=1;if(u<e0)v=Math.sqrt(Math.max(0,1-Math.pow((e0-u)/e0,2)));if(u>1-e1)v=Math.min(v,Math.sqrt(Math.max(0,1-Math.pow((u-1+e1)/e1,2))));return v};
+  const spd=(g,w=.75)=>u=>Math.pow(Math.sin(Math.PI*Math.pow(u,g)),w);
+  const band=(fc,fw,ya,yb,prof,n=14)=>{const L=[],R=[];for(let i=0;i<=n;i++){const u=(1-Math.cos(Math.PI*i/n))/2,y=ya+(yb-ya)*u,a=xi(y),W=xo(y)-a,p=prof(u),c=a+W*fc,h=W*fw*p;L.push([c-h,y]);R.push([c+h,y])}
+    const all=L.concat(R.reverse()),out=[];all.forEach(p=>{const q=out[out.length-1];if(!q||Math.hypot(p[0]-q[0],p[1]-q[1])>.3)out.push(p)});
+    if(out.length>2&&Math.hypot(out[0][0]-out[out.length-1][0],out[0][1]-out[out.length-1][1])<=.3)out.pop();return sp(out)};
+  const reg=[];const add=(k,v,d,h)=>reg.push({k,v,d,h});
+  const deco=[];const dec=(v,d,w)=>deco.push(['',v,d,w||1]);
+  // =============== FRENTE ===============
+  add('trap','f',sp([[10.5,55.5,1],[22,61.5],[38,68],[59,76.5,1],[52,81.5],[37,77.5],[23,73.5],[11.5,70.5,1]]));
+  const DANT=[[45.5,85,1],[54,80.5],[62,78.5,1],[65.6,92],[66.9,108],[68,125,1],[63.6,119],[58,108],[53.6,97],[49,90]];
+  add('dant','f',sp(DANT));
+  add('dlat','f',sp([[62,78.5,1],[70,80],[76.4,87],[78.6,98],[78,111],[74.5,121],[68,125,1],[66.9,108],[65.6,92]]));
+  const PS=[[52,98,1],[40,96.8],[26,93.8],[12,91.2],[1.2,90,1]],PM=[[52,103,1],[40,103.2],[26,105.2],[12,107.6],[1.2,108.6,1]];
+  add('pecS','f',sp([[1.2,77,1],[15,77.6],[31,80.2],[46,85.5,1],[50.5,92.5],...PS]));
+  add('pecM','f',sp([...PS.slice().reverse(),[52.3,101],...PM]));
+  add('pecI','f',sp([...PM.slice().reverse(),[51.5,108],[48.5,113.5],[42,120.2],[32,125],[20,127],[9,125.8],[1.2,122,1]]));
+  // abdômen: gomos
+  const blk=(y0,y1,xo)=>sp([[1.8,y0+2.6],[3.6,y0+.5],[xo*.55,y0],[xo-2.4,y0+1.1],[xo,y0+3.6],[xo+.35,(y0+y1)/2],[xo,y1-3.6],[xo-2.4,y1-1.1],[xo*.55,y1],[3.6,y1-.5],[1.8,y1-2.6],[1.3,(y0+y1)/2]]);
+  add('abs','f',[blk(130,146.5,11.6),blk(149,165,14.6),blk(167.5,183.5,15.9),blk(186,203,14.6),blk(205.5,219.5,11)].join(''),rw('M1.3,129.5L11.8,129.5L14.8,148L16.2,167L16.2,184L14.8,203L11.4,220L1.3,220Z'));
+  add('obl','f',sp([[21,130.5],[32,128.2],[41,123.6],[46,118.6,1],[45,132],[42.8,150],[39.8,170],[37.4,188],[38,200,1],[30,208.4],[22,214.2],[13.8,221,1],[16.4,211],[18.6,196],[19.2,178],[18.8,158],[17.6,140],[18,133]]));
+  [[[44,125.6],[37.4,128.4]],[[44.8,132.6],[38.6,135]],[[44.2,139.6],[38.6,141.6]],[[43.2,146.6],[38.4,148]]].forEach(l=>dec('f',sp(l,false)));
+  dec('f',sp([[0,172],[2.4,176],[0,181],[-2.4,176]]));
+  // braço (frente)
+  add('bicC','f',sp([P(108,.22,1),P(119,.38),P(125,.53,1),P(140,.51),P(153,.5),P(165,.5,1),P(160,.22),P(148,.07),P(134,.0),P(120,.0),P(111,.03)]));
+  add('bicL','f',sp([P(125,.53,1),P(121,.8),P(113,.99,1),P(126,1),P(139,.99),P(148,.93),P(151,.76,1),P(145,.6),P(136,.54)]));
+  add('bra','f',band(.74,.26,147,168,spd(.9,.7)));
+  add('fore','f',band(.5,.5,173,230,cap(.07,.08)));
+  // pernas (frente)
+  add('abdu','f',sp([[33.5,225,1],[40.5,226.5],[45.3,234],[46.3,246],[44.5,257],[39.5,263,1],[36.5,252],[34.6,240],[33.2,231]]));
+  const SB=[[14.4,240],[15.5,256],[13.8,273],[11.8,288],[10.8,299]];
+  add('addu','f',sp([[3,233.5,1],[10,236],...SB.map((p,i)=>i===0||i===4?[...p,1]:p),[8.4,290],[6.6,272],[4.6,252],[3.2,240]]));
+  add('quad','f',sp([[...SB[0],1],[23,236.4],[32,232.2],[34.6,240],[36.5,252],[39.5,263,1],[43.4,273],[43.8,285],[41.2,298],[36.8,309],[31.6,316.5],[25,319.6],[19,318.4],[14.6,314],[11.6,306],[...SB[4],1],SB[3],SB[2],SB[1]]));
+  add('calf','f',sp([[13,335,1],[22,333.6],[31,335,1],[35.4,349],[34.4,366],[30.4,384],[26,400],[24,408,1],[16,408,1],[14.6,392],[12,372],[11,352]]));
+  dec('f',sp([[21,317.6],[25.6,321],[26,327],[21.6,331.4],[16.6,327.6],[16.4,321.4]]));
+  dec('f',sp([[22,246],[21.4,268],[20.4,292],[20.8,311]],false));dec('f',sp([[30.6,246],[30.6,268],[29,292],[26.6,312]],false));
+  dec('f',sp([P(178,.84),P(194,.7),P(210,.58),P(224,.5)],false));
+  dec('f',sp([[19.8,342],[19.6,372],[19.8,402]],false));
+  [[17.4,442,17.2,436.2],[21.2,441.4,21,436.4],[25,440,24.8,436.4],[28.4,438.4,28.2,435.8]].forEach(a=>dec('f',rw(`M${a[0]},${a[1]}L${a[2]},${a[3]}`),.7));
+  // =============== COSTAS ===============
+  add('trap','b',sp([[1.2,50,1],[9,52],[20,58.5],[34,67],[48,74],[59,78.2,1],[53.5,80.8],[45.5,85.4],[34,89],[22,95.4],[19,100,1],[16,110],[11,126],[5,142],[1.2,152,1]]));
+  add('dpos','b',sp([[45.5,85.4,1],...DANT.slice(1)]));
+  add('dlat','b',sp([[62,78.5,1],[70,80],[76.4,87],[78.6,98],[78,111],[74.5,121],[68,125,1],[66.9,108],[65.6,92]]));
+  add('mid','b',sp([[19,100,1],[22,95.4],[34,89],[45.5,85.4,1],[49,90.5],[53.5,97.5],[57.5,106,1],[53,112],[47,119.5],[38,125.5],[26,128.4],[16,128.2],[11.4,127,1],[13.4,118],[16.4,108.6]]));
+  add('lat','b',sp([[53,112,1],[48.6,126],[45.6,140],[42.2,160],[39,180],[37.6,194],[38.8,203,1],[28,199],[17.5,194,1],[15.4,180],[13.6,164],[11.8,150],[10.8,138],[11.4,127,1],[16,128.2],[26,128.4],[38,125.5],[47,119.5]]));
+  add('lomb','b',sp([[11.2,127,1],[10.8,138],[11.8,150],[13.6,164],[15.4,180],[17.5,194],[15,205],[8,211],[1.2,213,1],[1.2,152,1],[5.2,142],[8.2,134]]));
+  add('triL','b',sp([P(109,.12,1),P(125,.53,1),P(138,.63),P(152,.62),P(161,.46,1),P(156,.24),P(146,.08),P(134,.02),P(120,.02)]));
+  add('triLat','b',sp([P(125,.53,1),P(121,.8),P(113,.99,1),P(128,1),P(142,.985),P(152,.9),P(158,.74,1),P(152,.62),P(138,.63)]));
+  add('triM','b',sp([P(160,.44,1),P(163,.26),P(171,.34),P(175,.52),P(171,.76),P(163,.8),P(158,.72,1)]));
+  add('ext','b',band(.5,.5,173,230,cap(.07,.08)));
+  dec('b',sp([P(180,.3),P(196,.42),P(212,.5),P(226,.5)],false));
+  add('abdu','b',sp([[20,203,1],[30,200.4],[40,203.4],[45,213],[45.6,224],[43.4,231],[40,230.6,1],[32,222.4],[24,214.4],[18.6,208,1]]));
+  add('glut','b',sp([[1.2,209,1],[10,206.8],[18.6,208,1],[24,214.4],[32,222.4],[40,230.6,1],[44.8,236],[45.6,248],[42.8,258],[36,264.6],[26,267.6],[16.6,266.4],[8.4,261.6],[3.2,253],[1.2,244,1]]));
+  add('ham','b',sp([[4,265.4,1],[14,268.6],[26,268.8],[36,265.8],[44,261,1],[44.8,272],[43,288],[39,302],[33.8,312.6],[28.6,318.6,1],[20,320.4],[14,318,1],[10.6,308],[8.8,292],[6.8,276]]));
+  add('calf','b',sp([[12,333,1],[22,331.2],[33,334,1],[36.8,347],[36.2,361],[32.6,379],[27.4,395],[23.4,405,1],[16.6,405,1],[13.6,393],[10.4,372],[9.2,350]]));
+  dec('b',sp([[24.4,272],[23.6,296],[22.6,317]],false));dec('b',sp([[22,334],[22,360],[21,388]],false));
+  dec('b',sp([[17.4,400],[17,414]],false));dec('b',sp([[22.6,400],[23,414]],false));
+  // =============== SILHUETAS ===============
+  const hand=[[84.8,232,1],[86.2,240],[86.9,247],[88.4,251.5],[89.4,256.5],[88.6,261],[86.7,263],[86.1,268],[85.3,274],[83.6,279.2],[80.8,281.4],[77.8,280.4],[75.9,276.2],[75.1,268],[74.7,258],[74.9,246],[75.3,238],[75.2,232,1]];
+  const ys=[];for(let y=96;y<=224;y+=8)ys.push(y);
+  const armSil=sp([[49,88],[55,80.2],[63,77.6],[71,79.4],[77,86],...ys.map(y=>[xo(y),y]),...hand,...ys.slice().reverse().map(y=>[xi(y),y])]);
+  const body=(foot)=>sp([[0,62,1],[11,63.5],[24,67.5],[40,73.5],[54,78],[60,80,1],[52,100],[49,110],[47.4,118],[46.8,130],[45,146],[41.6,166],[38.2,184],[37,196],[39.4,208],[44.6,219],[47,232],[47.4,248],[46,268],[43.2,290],[37.8,306],[33.6,318],[34.2,332],[38,350],[37,365],[31.8,384],[27.2,400],[25.8,410],[26,414,1],...foot,[15,411,1],[13.4,396],[11.6,378],[8.8,360],[8.6,346],[10,334],[11.4,318],[9.6,300],[6.8,276],[4,252],[1.8,238,1],[0,233,1]]);
+  const footF=[[27.4,420],[30,427],[31.6,433],[31.2,437],[28.8,438.6],[25.4,440],[21.4,441.6],[17,442.4],[13.4,441.4],[11.6,437.4],[12.2,431],[14,424],[14.9,418]];
+  const footB=[[27.2,420],[28.6,428],[27.6,436],[23.4,440.6],[17.4,440.6],[13,436],[11.8,428],[13.8,420]];
+  const head=sp([[0,.4,1],[6,.9],[11.6,3.6],[15.6,9.6],[17.2,18.4],[16.9,27.4],[15.2,36],[12.8,42],[8.8,47.4],[4.2,50.6],[0,51.8,1]]);
+  const ear=sp([[16.2,21.6],[19,21],[20.5,25.4],[19.8,30.4],[17.4,32.6],[15.8,30]]);
+  const neck=sp([[0,40,1],[8.8,42],[9.2,52],[11,62],[13,70,1],[0,70,1]]);
+  dec('f',sp([[9,47.5],[6.6,58],[3.4,68]],false));
+  // dedos
+  [[77.6,270.5,77.5,278.6],[80.1,271,80.1,280.6],[82.6,270.5,82.7,278.4]].forEach(a=>{dec('f',rw(`M${a[0]},${a[1]}L${a[2]},${a[3]}`),.7);dec('b',rw(`M${a[0]},${a[1]}L${a[2]},${a[3]}`),.7)});
+  const base={f:[[armSil,1],[body(footF),1],[head,1],[ear,1],[neck,1]],b:[[armSil,1],[body(footB),1],[head,1],[ear,1],[neck,1]]};
+  if(fem){
+    /* peito: a borda de baixo é mais cheia e arredondada; vem por cima dos oblíquos */
+    const i=reg.findIndex(q=>q.k==='pecI');reg[i].d=sp([...PM.slice().reverse(),[53,109],[53.6,116],[51,123.5],[44.5,130],[34.5,133.6],[24,133],[14,128.4],[6,121],[1.2,114,1]]);
+    const pt=reg.filter(q=>/^pec/.test(q.k));pt.forEach(q=>reg.splice(reg.indexOf(q),1));reg.splice(reg.findIndex(q=>q.k==='obl')+1,0,...pt);
+    /* os dois primeiros riscos das costelas ficariam em cima do peito */
+    let n=0;for(let k=0;k<deco.length&&n<2;k++)if(deco[k][1]==='f'){deco.splice(k--,1);n++}
+    const hf=sp([[0,-2.6,1],[8.6,-1.9],[16.4,2.6],[21,11],[22.8,22],[23.6,33],[24.4,42.5],[22.4,49.4],[17.4,51.6],[12.6,50],[9.4,44,1],[0,44,1]]),
+      hb=sp([[0,-2.6,1],[8.6,-1.9],[16.4,2.6],[21,11],[22.6,22],[23,32],[22.2,41],[18.6,47.4],[12,50.6],[5,51.6],[0,51.8,1]]),
+      rosto=sp([[0,7.4,1],[4.6,11.4],[11,16],[15,23],[15,31],[13.6,38.4],[10,45.2],[5,50],[0,51.6,1]]);
+    base.f=[[hf,1,'hr'],[armSil,1],[body(footF),1],[neck,1],[rosto,1]];base.b=[[armSil,1],[body(footB),1],[neck,1],[hb,1,'hr']]}
+  return {reg,deco,base,rw,fem:!!fem}
+};
 
 const fl=(e,c)=>String(e&&e[6]||'').includes(c);
 
@@ -627,7 +740,7 @@ const mapa=a=>{const o={};lista(a).forEach(x=>{if(Array.isArray(x))o[x[0]]=x[1]}
 const foto=(l,r)=>!l?r:!r?l:(+l.t||0)>(+r.t||0)?l:(+r.t||0)>(+l.t||0)?r:r.i?r:l;
 /* o peso de agora é o da pesagem mais nova, venha de que aparelho vier */
 const pesoCerto=(o,l,r)=>{const h=lista(o.h),u=h[h.length-1];if(u&&u[1]&&l&&r&&tx(l.peso)!==tx(r.peso))o.peso=u[1];return o};
-const perfil=(b,l,r,n)=>pesoCerto(obj(b,l,r,n,{h:dias,med:dias,av:(x,y,z)=>foto(y,z)}),l,r);
+const perfil=(b,l,r,n)=>pesoCerto(obj(b,l,r,n,{h:dias,med:dias,av:(x,y,z)=>foto(y,z),mts:(x,y,z)=>y||z?obj(x,y,z,n):undefined}),l,r);
 /* dieta: produto por produto, cardápio por cardápio, dia por dia */
 const dieta=(b,l,r,n)=>{const q=(x,y,z)=>obj(x,y,z,n);return obj(b,l,r,n,{al:q,pl:q,d:q,h:q})};
 /* ajustes: {chave: [valor, quando]}. Vale o mais novo de cada um */
@@ -1912,16 +2025,16 @@ const CORW=['#f97316','#3b82f6','#10b981','#e11d48','#d97706','#0d9488','#8b5cf6
 function trH(w,i,ed){const s=w.ex.reduce((a,e)=>a+e[1],0),m=minW(w),I=ui();return'<article class="tr" data-w="'+w.k+'" style="--k:'+CORW[i%7]+'"><header><i aria-hidden="true">'+w.k+'</i>'+(ed?'<label class="vo" for="wn'+w.k+'">Nome do treino '+w.k+'</label><input id="wn'+w.k+'" class="nm" value="'+esc(w.n)+'" maxlength="30" data-i="wn|'+w.k+'" autocomplete="off">'+ib('menuW|'+w.k,'pts','Mais opções do treino '+w.k):'<h3>'+esc(w.n)+'</h3>')+'</header><p class="trm">'+(w.ex.length?plu(w.ex.length,'exercício','exercícios')+', '+plu(s,'série','séries')+', cerca de '+mins(m):'Nenhum exercício ainda')+'</p>'
   +'<ol class="exs" data-w="'+w.k+'">'+w.ex.map((e,j)=>exH(w,e,j,ed,I.ab===w.k+'|'+j)).join('')+'</ol>'+(ed&&w.ex.length<40?'<button type="button" class="add" data-a="exadd|'+w.k+'">'+ic('mais',20)+'Adicionar exercício</button>':'')+'</article>'}
 function exMeta(e,ult){const a=[e[1]+' × '+e[2]];if(e[7])a.push('descanso '+rtTx(e[7]));if(aqN(e))a.push(aqN(e)+' de aquecimento');if(fl(e,'D'))a.push('dropset no fim');return a.join(', ')}
-function exH(w,e,j,ed,op){const k=w.k+'|'+j,u=j===w.ex.length-1,ss=fl(e,'S')&&!u,sa=j>0&&fl(w.ex[j-1],'S'),r=ultV(e[0]);
-  return'<li class="ex'+(op?' op':'')+(ss?' ss':'')+(sa?' sa':'')+'" data-e="'+k+'">'+(ed?'<div class="exl"><span class="gp" data-gp title="Arrastar">'+ic('grip',18)+'</span>'+foto(e[0])+'<button type="button" class="exb" id="ex'+w.k+j+'" data-a="ex|'+k+'" aria-expanded="'+op+'"><b>'+esc(e[0])+'</b><small>'+esc(exMeta(e))+'</small>'+(e[3]?'<em>'+esc(e[3])+'</em>':'')+'</button></div>':'<div class="exl">'+foto(e[0])+'<div class="exb"><b>'+esc(e[0])+'</b><small>'+esc(exMeta(e))+'</small>'+(e[3]?'<em>'+esc(e[3])+'</em>':'')+'</div></div>')+(ss?'<span class="sst">Superset</span>':'')
+function exH(w,e,j,ed,op){const k=w.k+'|'+j,u=j===w.ex.length-1,ss=fl(e,'S')&&!u,sa=j>0&&fl(w.ex[j-1],'S'),r=ultV(e[0]),pg=pegaL(e[0],e[4],e[5]);
+  return'<li class="ex'+(op?' op':'')+(ss?' ss':'')+(sa?' sa':'')+'" data-e="'+k+'">'+(ed?'<div class="exl"><span class="gp" data-gp title="Arrastar">'+ic('grip',18)+'</span>'+foto(e[0])+'<button type="button" class="exb" id="ex'+w.k+j+'" data-a="ex|'+k+'" aria-expanded="'+op+'"><b>'+esc(e[0])+'</b><small>'+esc(exMeta(e))+'</small>'+(pg?'<small class="pg">'+pg+'</small>':'')+(e[3]?'<em>'+esc(e[3])+'</em>':'')+'</button></div>':'<div class="exl">'+foto(e[0])+'<div class="exb"><b>'+esc(e[0])+'</b><small>'+esc(exMeta(e))+'</small>'+(pg?'<small class="pg">'+pg+'</small>':'')+(e[3]?'<em>'+esc(e[3])+'</em>':'')+'</div></div>')+(ss?'<span class="sst">Superset</span>':'')
    +(op?exF_(w,e,j,k,u,r):'')+'</li>'}
 const REPS=['4–6','6–8','8–12','10–15','12–20','30 s','até a falha'],DESC=[30,45,60,75,90,120,150,180,240,300];
 const passo=(a,v,t,d)=>'<div class="ps_"><button type="button" class="ib" data-a="'+a+'|-1" aria-label="Menos '+d+'"'+(v<=t[0]?' disabled':'')+'>'+ic('menos',18)+'</button><output aria-live="polite">'+v+'</output><button type="button" class="ib" data-a="'+a+'|1" aria-label="Mais '+d+'"'+(v>=t[1]?' disabled':'')+'>'+ic('mais',18)+'</button></div>';
-function exF_(w,e,j,k,u,r){const D=dvA(),rt=DESC.includes(e[7])||!e[7]?DESC:DESC.concat(e[7]).sort((a,b)=>a-b);return'<div class="exf">'+(r?'<p class="ul">'+ic('sobe',18)+'<span>Última vez, '+esc(ha(r.d))+': <b>'+esc(serJ(r.s,e[0]))+'</b></span></p>':'')
+function exF_(w,e,j,k,u,r){const D=dvA(),rt=DESC.includes(e[7])||!e[7]?DESC:DESC.concat(e[7]).sort((a,b)=>a-b);return'<div class="exf">'+(r?'<p class="ul">'+ic('sobe',18)+'<span>Última vez, '+esc(ha(r.d))+': <b>'+esc(serJ(r.s,e[0]))+'</b></span></p>':'')+pegaH(e)
   +'<div class="fl"><div class="cp"><span class="cl">Séries</span>'+passo('exs|'+k,e[1],[1,10],'uma série')+'</div><div class="cp"><label class="cl" for="exr">Repetições</label><input id="exr" class="in" value="'+esc(e[2])+'" maxlength="14" data-i="exr|'+k+'" list="lrep" autocomplete="off"></div><div class="cp"><label class="cl" for="exd">Descanso</label><select id="exd" class="in" data-i="exd|'+k+'"><option value="0">Automático ('+rtTx(isComp(e[0])?180:120)+')</option>'+rt.map(s=>'<option value="'+s+'"'+(e[7]===s?' selected':'')+'>'+rtTx(s)+'</option>').join('')+'</select></div><div class="cp"><label class="cl" for="exa">Aquecimento</label><select id="exa" class="in" data-i="exa|'+k+'">'+[0,1,2,3,4,5].map(i=>'<option value="'+i+'"'+(aqN(e)===i?' selected':'')+'>'+(i?plu(i,'série leve','séries leves'):'Sem')+'</option>').join('')+'</select></div></div>'
   +'<div class="cks"><label><input type="checkbox" data-i="exo|'+k+'|D"'+(fl(e,'D')?' checked':'')+'>Dropset na última série</label>'+(u?'':'<label><input type="checkbox" data-i="exo|'+k+'|S"'+(fl(e,'S')?' checked':'')+'>Superset com o próximo</label>')+'</div>'
   +'<div class="cp"><label class="cl" for="exn">Observação para '+esc(pri(A.d.nome))+'</label><input id="exn" class="in" value="'+esc(e[3])+'" maxlength="80" data-i="exn|'+k+'" placeholder="Ex.: segure 1 segundo no alto" autocomplete="off"></div>'
-  +'<div class="exa">'+bt('extroca|'+k,ic('troca',18)+'Trocar','s p')+bt('exmov|'+k+'|-1',ic('c',18)+'Subir','s p',j?'':' disabled')+bt('exmov|'+k+'|1',ic('b',18)+'Descer','s p',u?' disabled':'')+(D.treinos.length>1?'<label class="sl"><span class="vo">Passar para outro treino</span><select data-i="exw|'+k+'"><option value="">Passar para…</option>'+D.treinos.filter(q=>q!==w).map(q=>'<option value="'+q.k+'">'+q.k+', '+esc(q.n)+'</option>').join('')+'</select></label>':'')+bt('extira|'+k,ic('bin',18)+'Tirar','s p mal')+'</div>'+(r?'<button type="button" class="lk2" data-a="verex|'+esc(exKey(e[0]))+'">Ver a evolução neste exercício</button>':'')+'</div>'}
+  +'<div class="exa">'+bt('extroca|'+k,ic('troca',18)+'Trocar','s p')+(podeNome()?bt('exnome|'+k,ic('pen',18)+'Corrigir o nome','s p'):'')+bt('exmov|'+k+'|-1',ic('c',18)+'Subir','s p',j?'':' disabled')+bt('exmov|'+k+'|1',ic('b',18)+'Descer','s p',u?' disabled':'')+(D.treinos.length>1?'<label class="sl"><span class="vo">Passar para outro treino</span><select data-i="exw|'+k+'"><option value="">Passar para…</option>'+D.treinos.filter(q=>q!==w).map(q=>'<option value="'+q.k+'">'+q.k+', '+esc(q.n)+'</option>').join('')+'</select></label>':'')+bt('extira|'+k,ic('bin',18)+'Tirar','s p mal')+'</div>'+(r?'<button type="button" class="lk2" data-a="verex|'+esc(exKey(e[0]))+'">Ver a evolução neste exercício</button>':'')+'</div>'}
 
 /* ---------- ações ---------- */
 const alvo=v=>{const w=treW(v[0]),j=+v[1];return{w,j,e:w.ex[j]}};
@@ -1979,17 +2092,50 @@ document.addEventListener('dragend',()=>{DR=null;semL();QA('.ex.mv').forEach(x=>
 
 /* ---------- catálogo ---------- */
 const CGR=['Peito','Costas','Ombros','Bíceps','Tríceps','Quadríceps','Posteriores de coxa','Glúteos','Panturrilha','Abdômen','Antebraço','Adutores','Abdutores'];
-let CAT=null;function cat(){if(CAT)return CAT;const v=new Set();CAT=[];COMUNS.forEach((n,i)=>{const c=dmFor(n);CAT.push({n,c,o:i,w:nzt(n)});if(c)v.add(c.i)});DMC.forEach((c,i)=>{if(!v.has(c.i))CAT.push({n:c.n,c,o:1000+i,w:nzt(c.n+' '+(c.a||'').split('|').join(' '))})});CAT.forEach(q=>{q.g=musN(q.n);q.e=/el[aá]stico/i.test(q.n)?'elástico':/sem peso/i.test(q.n)?'sem peso':q.c&&q.c.e?q.c.e.charAt(0).toLowerCase()+q.c.e.slice(1):''});return CAT}
+let CAT=null;function cat(){if(CAT)return CAT;const v=new Set();CAT=[];COMUNS.forEach((n,i)=>{const c=dmFor(n);CAT.push({n,c,o:i,w:nzt(n)});if(c)v.add(c.i)});DMC.forEach((c,i)=>{if(!v.has(c.i))CAT.push({n:c.n,c,o:1000+i,w:nzt(c.n+' '+(c.a||'').split('|').join(' '))})});CAT.forEach(q=>{q.g=musN(q.n);q.pg=pegaTx(q.n);q.e=/el[aá]stico/i.test(q.n)?'elástico':/sem peso/i.test(q.n)?'sem peso':q.c&&q.c.e?q.c.e.charAt(0).toLowerCase()+q.c.e.slice(1):''});return CAT}
 function achaEx(q,g){const W=nzt(q),L=cat();let o=[];L.forEach(c=>{if(g&&c.g!==g)return;if(!W.length)return o.push([-c.o,c]);let s=0;for(const w of W){const e=c.w.includes(w),i=e||c.w.some(z=>z.indexOf(w)===0);if(!i)return;s+=e?5:3}const nm=nzt(c.n);s+=W.every(w=>nm.some(z=>z.indexOf(w)===0))?6:0;s-=nm.length*.4+c.o/900;o.push([s,c])});return o.sort((a,b)=>b[0]-a[0]).map(x=>x[1])}
 /* o: {t título, x subtítulo, g músculo já escolhido, um: fecha ao escolher, tem: nomes já no treino, f: recebe o nome} */
-function catalogo(o){let g=o.um?o.g:'',q='',lim=40;const d=janela(o.t,'<div class="cat"><label class="bs">'+ic('lupa')+'<span class="vo">Buscar exercício</span><input type="search" id="catq" placeholder="Buscar pelo nome" autocomplete="off"></label><div class="chs" role="group" aria-label="Músculo"></div><div class="cal" id="cal"></div></div>','gr_',o.um?'':'<span class="qt" role="status"></span>'+bt('y','Pronto'));const N0=o.tem?o.tem().length:0;
+function catalogo(o){let g=o.um?o.g:'',q='',lim=40;const d=janela(o.t,'<div class="cat">'+(o.d?'<p class="aj catd">'+o.d+'</p>':'')+'<label class="bs">'+ic('lupa')+'<span class="vo">Buscar exercício</span><input type="search" id="catq" placeholder="Buscar pelo nome" autocomplete="off"></label><div class="chs" role="group" aria-label="Músculo"></div><div class="cal" id="cal"></div></div>','gr_',o.um?'':'<span class="qt" role="status"></span>'+bt('y','Pronto'));const N0=o.tem?o.tem().length:0;
   const li=()=>{const L=achaEx(q,g&&CGR.includes(g)?g:''),T=new Set((o.tem?o.tem():[]).map(exKey)),c=Q('#cal',d),nq=nx(q,60),ex=nq.length>2&&!L.some(z=>exKey(z.n)===exKey(nq));Q('.chs',d).innerHTML=[''].concat(CGR).map(z=>'<button type="button" class="ch" data-g="'+z+'" aria-pressed="'+((g||'')===z)+'">'+(z||'Todos')+'</button>').join('');
-      c.innerHTML='<ul class="cl_">'+L.slice(0,lim).map(z=>{const t=T.size&&(T.has(exKey(z.n))||T.has(exKey(nomeDele(z.n))));return'<li><button type="button" class="ci" data-n="'+esc(z.n)+'"'+(o.um?'':' aria-pressed="'+!!t+'"')+'>'+(z.c?'<img src="'+dmU(z.c,0)+'" data-b="'+dmU(z.c,1)+'" alt="" loading="lazy" width="72" height="72">':'<span class="ft z">'+esc(ini(z.n))+'</span>')+'<span><b>'+esc(z.n)+'</b><small>'+esc(z.g==='Outros'?'':z.g)+(z.e?(z.g==='Outros'?'':', ')+esc(z.e):'')+'</small></span>'+(o.um?'':'<i>'+ic(t?'ok':'mais',20)+'</i>')+'</button></li>'}).join('')+'</ul>'+(ex?'<button type="button" class="ci no" data-n="'+esc(cap(nq))+'"><i>'+ic('mais',20)+'</i><span><b>Usar “'+esc(cap(nq))+'”</b><small>Não está no catálogo: fica sem foto</small></span></button>':'')+(L.length>lim?bt('z','Mostrar mais','s cheio'):'')+(!L.length&&!ex?'<p class="vz">Nada com esse nome.</p>':'');
+      c.innerHTML='<ul class="cl_">'+L.slice(0,lim).map(z=>{const t=T.size&&(T.has(exKey(z.n))||T.has(exKey(nomeDele(z.n))));return'<li><button type="button" class="ci" data-n="'+esc(z.n)+'"'+(o.um?'':' aria-pressed="'+!!t+'"')+'>'+(z.c?'<img src="'+dmU(z.c,0)+'" data-b="'+dmU(z.c,1)+'" alt="" loading="lazy" width="72" height="72">':'<span class="ft z">'+esc(ini(z.n))+'</span>')+'<span><b>'+esc(z.n)+'</b><small>'+esc(z.pg)+'</small>'+(z.e?'<small>'+esc(cap(z.e))+'</small>':'')+'</span>'+(o.um?'':'<i>'+ic(t?'ok':'mais',20)+'</i>')+'</button></li>'}).join('')+'</ul>'+(ex?'<button type="button" class="ci no" data-n="'+esc(cap(nq))+'"><i>'+ic('mais',20)+'</i><span><b>Usar “'+esc(cap(nq))+'”</b><small>Não está no catálogo: fica sem foto</small></span></button>':'')+(L.length>lim?bt('z','Mostrar mais','s cheio'):'')+(!L.length&&!ex?'<p class="vz">Nada com esse nome.</p>':'');
       if(!o.um){const n=o.tem().length-N0;Q('.qt',d).textContent=n>0?plu(n,'exercício adicionado','exercícios adicionados'):''}};li();
   Q('#catq',d).oninput=e=>{q=e.target.value;lim=40;li();Q('.dgb',d).scrollTop=0};d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.fecha!==undefined)return;e.stopPropagation();if(b.dataset.a==='y')return d.close();if(b.dataset.a==='z'){lim+=60;return li()}if(b.dataset.g!==undefined){g=b.dataset.g;lim=40;li();const c=QA('.ch',d).find(z=>z.dataset.g===g);if(c)c.focus();Q('.dgb',d).scrollTop=0;return}
-      if(b.dataset.n){const n=nomeDele(b.dataset.n);if(o.um){d.close();if((o.fora||[]).some(z=>exKey(z)===exKey(n)))return aviso('Esse exercício já está no treino.');return o.f(n)}const y=Q('.dgb',d).scrollTop;o.f(n);li();Q('.dgb',d).scrollTop=y;const c=QA('.ci',d).find(z=>z.dataset.n===b.dataset.n);if(c)c.focus({preventScroll:true})}});
+      if(b.dataset.n){const n=o.cru?b.dataset.n:nomeDele(b.dataset.n);if(o.um){d.close();if((o.fora||[]).some(z=>exKey(z)===exKey(n)))return aviso('Esse exercício já está no treino.');return o.f(n)}const y=Q('.dgb',d).scrollTop;o.f(n);li();Q('.dgb',d).scrollTop=y;const c=QA('.ci',d).find(z=>z.dataset.n===b.dataset.n);if(c)c.focus({preventScroll:true})}});
   /* o fim do movimento aparece ao passar o mouse */
   const tro=(e,f)=>{const i=e.target.closest&&e.target.closest('.ci'),m=i&&Q('img[data-b]',i);if(!m)return;const a=m.getAttribute('src'),b=m.dataset.b;if(f!==!!m.dataset.v){m.src=b;m.dataset.b=a;if(f)m.dataset.v='1';else delete m.dataset.v}};d.addEventListener('mouseover',e=>tro(e,true));d.addEventListener('mouseout',e=>{const i=e.target.closest('.ci');if(i&&!i.contains(e.relatedTarget))tro(e,false)});if(matchMedia('(min-width:900px)').matches)Q('#catq',d).focus()}
+
+/* =====================================================================
+   O que o exercício trabalha, e a correção do nome levando o histórico junto (supabase/19_corrigir_exercicio.sql)
+   ===================================================================== */
+/* {p: músculo principal, a: quem ajuda, R: regiões do desenho com a força de cada uma} */
+function pega(n,g,s){const p=musN(n,g,s),q=g&&!musErro(n,g)?{g,s:s||(g===musDe(n).g?musDe(n).s:'')}:musDe(n),rg=p==='Outros'?null:regOf(q.g,q.s),R={},a=[];if(rg){musI(n,rg).forEach(([z,w])=>{if(w<.25)return;const o=rgN(z);if(o===p)R[z]=1;else if(w>=.35)R[z]=Math.min(w,.75);if(w>=.35&&o&&o!==p&&!a.includes(o))a.push(o)});R[rg]=1}return{p:p==='Outros'?'':p,a,R}}
+const juntaE=L=>L.length>1?L.slice(0,-1).join(', ')+' e '+L[L.length-1]:L[0]||'',min1=t=>t.charAt(0).toLowerCase()+t.slice(1);
+const pegaL=(n,g,s)=>{const q=pega(n,g,s);return q.p?'<i>'+esc(q.p)+'</i>'+(q.a.length?', com ajuda de '+esc(juntaE(q.a.map(min1))):''):''};
+const pegaTx=(n,g,s)=>{const q=pega(n,g,s);return q.p?q.p+(q.a.length?', com ajuda de '+juntaE(q.a.map(min1)):''):''};
+/* o corpo de frente e de costas, com os músculos do exercício pintados */
+const CPO={};function corpoH(R){const f=!!(A&&A.o.c&&A.o.c.f.sexo==='f'),B=CPO[f]||(CPO[f]=corpoFaz(f)),du=(d,x)=>'<path'+(x||'')+' d="'+d+'"/><path'+(x||'')+' d="'+d+'" transform="scale(-1 1)"/>';
+  const la=(v,x)=>'<g transform="translate('+x+',6)"><g class="cb">'+B.base[v].map(([d,m])=>m?du(d):'<path d="'+d+'"/>').join('')+'</g>'+B.reg.filter(q=>q.v===v).map(q=>'<g class="'+(R[q.k]===1?'c1':R[q.k]?'c2':'c0')+'">'+du(q.d)+'</g>').join('')+B.deco.filter(q=>q[1]===v).map(q=>du(q[2],' class="cd"')).join('')+'</g>';return'<svg class="cpo" viewBox="0 0 400 456" aria-hidden="true" focusable="false">'+la('f',104)+la('b',296)+'</svg>'}
+function pegaH(e){const q=pega(e[0],e[4],e[5]);if(!q.p)return'<p class="pgx">Não sei quais músculos este exercício trabalha. Se o nome estiver escrito de outro jeito, corrija o nome.</p>';return'<div class="pgh">'+corpoH(q.R)+'<dl><div><dt><i class="c1"></i>Principal</dt><dd>'+esc(q.p)+'</dd></div>'+(q.a.length?'<div><dt><i class="c2"></i>Também '+(q.a.length>1?'ajudam':'ajuda')+'</dt><dd>'+esc(q.a.join(', '))+'</dd></div>':'')+'</dl></div>'}
+
+/* ---------- corrigir o nome ---------- */
+const podeNome=()=>!!(A&&(A.d.pode&VT)&&(A.d.pode&MT)),igE=(a,b)=>exKey(a)===exKey(b);
+const erroN=e=>e&&(e.st===404||e.cod==='PGRST202')?'A correção de nomes ainda não foi ligada no servidor. Fale com o Davi.':erro(e);
+function nasDivs(D,f){ar(D).forEach(d=>ar(d&&d.treinos).forEach(w=>ar(w&&w.ex).forEach(e=>{if(Array.isArray(e))f(e,d,w)})))}
+/* deixa a tela igual ao que o servidor acabou de fazer, sem mexer no que ainda não foi salvo */
+function poeNome(x,de,para,limpa,onde){[x.cru,x.o.t.divs,x.n.t.divs].forEach(D=>nasDivs(D,(e,d,w)=>{if(!igE(e[0],de)||onde&&!onde.includes(d.id+'|'+w.k))return;e[0]=para;if(limpa&&e[4]){e[4]='';e[5]=''}}));x.gm=null;x.ix=null;if(A===x)nomes_(x)}
+async function depoisN(x,r){if(r&&r.antes===x.v.t)x.v.t=String(r.v||'');else{try{await abreA(x.id)}catch(e){}}const tu=x.Stu;x.St=0;try{await serA(x,tu)}catch(e){x.S=null}x.ix=null;if(A===x){nomes_(x);pinta()}}
+async function corrige(de,n){const x=A,k=exKey(de),nm=pri(x.d.nome),para=nx(n,60);if(!para)return;if(igE(para,de))return aviso('Esse já é o nome dele.');
+  let c='';[x.o.t.divs,x.n.t.divs].forEach(D=>D.forEach(d=>d.treinos.forEach(w=>{if(w.ex.some(e=>igE(e[0],de))&&w.ex.some(e=>igE(e[0],para)))c='O treino '+w.k+' de “'+d.nome+'” tem os dois exercícios. Tire um deles e salve antes de corrigir.'})));if(c)return aviso(c);
+  const ix=x.S?indice(x):null,q=ix&&ix.X.get(k)?ix.X.get(k).L.length:0,m=ix&&ix.X.get(exKey(para))?ix.X.get(exKey(para)).L.length:0,naD=x.o.t.divs.some(d=>d.treinos.some(w=>w.ex.some(e=>igE(e[0],de)))),limpa=musDe(de).g!==musDe(para).g;
+  /* ainda não foi salvo nem feito: é só trocar o nome aqui */
+  if(!q&&!naD)return mexe(()=>nasDivs(x.n.t.divs,e=>{if(igE(e[0],de)){e[0]=para;if(limpa)e[4]=e[5]=''}}),de+' agora é '+para+'.');
+  const ok=await pergunta({t:'Corrigir para '+para+'?',x:'<p>'+(q?(q===1?'O treino':'Os '+q+' treinos')+' de <b>'+esc(de)+'</b> que '+esc(nm)+' já fez '+(q===1?'passa':'passam')+' a contar como <b>'+esc(para)+'</b>'+(m?', junto com o que já existe nele':'')+'.':'<b>'+esc(de)+'</b> passa a se chamar <b>'+esc(para)+'</b>.')+(ajud(de)===ajud(para)?'':ajud(para)?' Nele o peso é a ajuda da máquina: quanto menor, melhor. Os recordes são refeitos assim.':' Nele, quanto mais peso, melhor. Os recordes são refeitos assim.')+'</p><p>Vale na hora, sem precisar salvar. '+esc(nm)+' recebe um aviso no app.</p>',ok:'Corrigir'});if(!ok||A!==x)return;
+  const onde=[];x.o.t.divs.forEach(d=>d.treinos.forEach(w=>{if(w.ex.some(e=>igE(e[0],de)))onde.push(d.id+'|'+w.k)}));aviso('Corrigindo…');let N,r;
+  try{N=new Set(ar(await rpc('ex_nomes',{v:x.id})).map(z=>String(z[0])));nasDivs(x.cru,e=>N.add(String(e[0])));N.add(de);N=[...N].filter(z=>igE(z,de)&&z!==para).slice(0,40);r=await rpc('ex_corrigir',{v:x.id,de:N,para,limpa})}catch(e){return aviso(erroN(e))}
+  N.sort((a,b)=>(b===de)-(a===de));poeNome(x,de,para,limpa);const u=x.ui.p;if(u&&u.ex===k)u.ex=exKey(para);await depoisN(x,r);
+  aviso('Agora é '+para+(q?'. O histórico foi junto.':'.'),async()=>{try{const z=await rpc('ex_corrigir',{v:x.id,de:N,para,limpa:false,volta:true,onde});poeNome(x,para,de,false,onde);if(u&&u.ex===exKey(para))u.ex=k;await depoisN(x,z);aviso('Voltou a ser '+de+'.')}catch(e){aviso(erroN(e))}})}
+const abreNome=de=>catalogo({t:'Corrigir o nome',d:'Escolha o nome certo de <b>'+esc(de)+'</b>. O histórico de '+esc(pri(A.d.nome))+' vai junto. Para mudar de exercício, use Trocar.',g:'',um:1,cru:1,f:n=>corrige(de,n)});
+AC.exnome=v=>abreNome(alvo(v).e[0]);AC.pnome=v=>{const e=indice(A).X.get(v.join('|'));if(e)abreNome(e.n)};
 
 /* =====================================================================
    Aba Progresso: exercícios, treinos feitos e cardio
@@ -2009,7 +2155,7 @@ AC.pex=v=>{up_().ex=v[0];up_().lim=12;pinta();if(innerWidth<900){const d=Q('#det
 const drTx=z=>z.dr&&z.dr.length?', dropset '+z.dr.map(q=>(q[0]?nb(q[0],2)+' kg × ':'')+q[1]).join(' e '):'';
 function serL(L,n){return'<ul class="srs">'+L.map(z=>'<li><b>'+esc(serTx(z,n))+'</b>'+(z.m?'<span>meta '+esc(z.m)+'</span>':'')+(z.i!=null&&isFinite(z.i)?'<span>RIR '+nb(z.i,0)+'</span>':'')+(z.dr&&z.dr.length?'<span>'+esc(drTx(z).slice(2))+'</span>':'')+(z.o?'<em>'+esc(z.o)+'</em>':'')+'</li>').join('')+'</ul>'}
 function detEx(x,e){const L=e.L,u=L[L.length-1],m=L.reduce((a,q)=>q.v>=a.v?q:a,L[0]),ev=evol(e),pa=parado(e),aj=ajud(e.n),lim=up_().lim,corpo=bwF(e.n)>0,so1=L.every(q=>q.b.p<=0);
-  return'<div class="deh">'+foto(e.n,'g')+'<div><h2>'+esc(e.n)+'</h2><p>'+esc(musN(e.n,...grupoDe(x,e.n)))+', '+plu(L.length,'treino','treinos')+' com este exercício</p></div></div><dl class="kp"><div><dt>Melhor série</dt><dd>'+esc(serTx(m.b,e.n))+'<small>'+dl(m.d)+'</small></dd></div><div><dt>Última vez</dt><dd>'+esc(serTx(u.b,e.n))+'<small>'+esc(ha(u.d))+'</small></dd></div><div><dt>No último mês</dt><dd>'+(ev?(ev.p>=0?'+':'−')+nb(Math.abs(ev.p),0)+'%':'Sem comparação')+'<small>'+(pa?'Sem marca nova há '+pa.s+' semanas':ev?'na carga estimada':'faltam semanas de treino')+'</small></dd></div></dl>'
+  return'<div class="deh">'+foto(e.n,'g')+'<div><h2>'+esc(e.n)+'</h2><p>'+esc(pegaTx(e.n,...grupoDe(x,e.n))||'Outros')+'. '+plu(L.length,'treino','treinos')+' com este exercício.</p>'+(podeNome()?'<button type="button" class="lk2" data-a="pnome|'+esc(e.k)+'">Corrigir o nome</button>':'')+'</div></div><dl class="kp"><div><dt>Melhor série</dt><dd>'+esc(serTx(m.b,e.n))+'<small>'+dl(m.d)+'</small></dd></div><div><dt>Última vez</dt><dd>'+esc(serTx(u.b,e.n))+'<small>'+esc(ha(u.d))+'</small></dd></div><div><dt>No último mês</dt><dd>'+(ev?(ev.p>=0?'+':'−')+nb(Math.abs(ev.p),0)+'%':'Sem comparação')+'<small>'+(pa?'Sem marca nova há '+pa.s+' semanas':ev?'na carga estimada':'faltam semanas de treino')+'</small></dd></div></dl>'
    +linhaG(L.slice(-60).map(q=>({x:q.d,y:q.v,r:serTx(q.b,e.n)})),{t:e.n,cor:'var(--t)',un:so1?' reps':' kg'})+'<p class="aj">'+(so1?'A linha mostra as repetições da melhor série de cada treino.':'A linha mostra a carga estimada para uma repetição, com base na melhor série de cada treino.'+(aj?' Aqui a ajuda da máquina já foi descontada do peso do corpo.':corpo?' O peso do corpo entra na conta, e o número é a carga extra.':''))+'</p>'
    +'<h3>Treino a treino</h3><ol class="tl">'+L.slice(-lim).reverse().map(q=>'<li><h4>'+dl(q.d)+(q===m?' <span class="tg">Melhor</span>':'')+'</h4>'+serL(q.s,e.n)+'</li>').join('')+'</ol>'+(L.length>lim?bt('pmais','Mostrar mais','s'):'')}
 AC.pmais=()=>{up_().lim+=20;pinta()};
