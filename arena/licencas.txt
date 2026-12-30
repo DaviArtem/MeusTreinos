@@ -10,7 +10,43 @@ Arena do Tripé: programas de terceiros usados nesta pasta
 2. As falas (voz.mp3) foram geradas por computador com o Supertonic, da Supertone Inc.
    https://github.com/supertone-inc/supertonic
 
+3. As músicas da dança (pasta m) são obras em domínio público, com arranjos novos feitos para o Tripé:
+   Ó Abre Alas, de Chiquinha Gonzaga (1899); Tico-Tico no Fubá, de Zequinha de Abreu (1917);
+   Can-Can, de Orfeu no Inferno, de Jacques Offenbach (1858); La Cucaracha, tradicional do México;
+   Marcha Turca, de Wolfgang Amadeus Mozart (1783); When the Saints Go Marching In, tradicional dos
+   Estados Unidos; Korobeiniki, tradicional da Rússia; Ode à Alegria, de Ludwig van Beethoven (1824).
+   Nenhuma gravação de outra pessoa foi usada.
+
+4. Os instrumentos dessas músicas foram tocados por computador com os timbres MuseScore General
+   (Copyright 2018-2021 S. Christian Collins, com partes de Michael Cowgill, Ethan Winer e Michael Schorsch)
+   e Fluid R3 GM (Copyright 2000-2002, 2008 Frank Wen), os dois com a licença MIT, copiada logo abaixo.
+
 Tudo roda dentro do aparelho de quem joga. Nenhuma imagem da câmera é enviada.
+
+------------------------------------------------------------------------------
+
+Licença MIT (item 4)
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
 
