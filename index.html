@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261231151807">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hNJVo/C5MVcUpq1PN/Y+EaswrzcKzJM+hDHmLtFZlRc=' 'sha256-lXl6LnNDLYMvaCTS0wcccsZPU3a5UBdRRkft/8AuIjw=' 'sha256-Qg8nBbNdj98Ma7IMsBpBt+K0BJaZUsOutw5gpi7ri/g=' 'sha256-SOrRc+mjK+seB/GuSyeXYrJWd6Mvmm7ezkCSSV50tZA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src 'self' blob: data:; connect-src 'self' blob: data: https://ldgljhfjhnvnutupmodm.supabase.co https://api.pwnedpasswords.com https://raw.githubusercontent.com https://world.openfoodfacts.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="build" content="20261231170204">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hNJVo/C5MVcUpq1PN/Y+EaswrzcKzJM+hDHmLtFZlRc=' 'sha256-lXl6LnNDLYMvaCTS0wcccsZPU3a5UBdRRkft/8AuIjw=' 'sha256-Qg8nBbNdj98Ma7IMsBpBt+K0BJaZUsOutw5gpi7ri/g=' 'sha256-UYtfqttQAgl8GVesnxFyK/G1aAgp9VrRAiPT7cbR0w0='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src 'self' blob: data:; connect-src 'self' blob: data: https://ldgljhfjhnvnutupmodm.supabase.co https://api.pwnedpasswords.com https://raw.githubusercontent.com https://world.openfoodfacts.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f1f4f8" id="thm">
 <script>
@@ -14831,12 +14831,14 @@ function falta(){try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUser
     if(!WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11])))return 'velho';return ''}catch(e){return 'velho'}}
 /* ---------- os ajudantes ----------
    O jeito de calcular (GPU ou CPU) e quantos ajudantes trabalham ao mesmo tempo são escolhidos medindo o próprio aparelho.
-   Sozinho: na CPU, dois ajudantes se revezam nos quadros. Em grupo: cada um cuida de uma pessoa. Na GPU, um só faz tudo. */
+   A meta é 30 leituras por segundo, que é o que a câmera entrega. Sozinho: os ajudantes se revezam nos quadros, e entra mais um
+   enquanto isso deixar mais rápido. Em grupo: cada um cuida de uma pessoa (na GPU, um só faz tudo). */
 const outro=d=>d==='CPU'?'GPU':'CPU',tipo=()=>NP>1?'g':'s',HC=()=>navigator.hardwareConcurrency||4,cabe=()=>Math.min(HC()>=6?4:HC()>=4?2:1,(navigator.deviceMemory||8)<4?2:4);
-const guardado=()=>{const g=J('ar_dev',null),x=g&&g.v===ARVO&&g[tipo()];return x&&(x.d==='CPU'||x.d==='GPU')?x:null};
-const quantos=()=>{const g=guardado();return g&&g.d==='CPU'&&g.k||1};
-function guarda(d,m){const g=J('ar_dev',null),n=g&&g.v===ARVO?g:{v:ARVO};n[tipo()]={d,ms:Math.round(m),k:A&&A.d===d?A.ws.length:1};S('ar_dev',n)}
-const meta=(d,k)=>d==='GPU'?1:NP>1?Math.min(NP,cabe()):Math.max(1,Math.min(k||1,2));
+const guardado=()=>{const g=J('ar_dev',null),x=g&&g.v===ARVO&&g[tipo()];return x&&x.a===2&&(x.d==='CPU'||x.d==='GPU')?x:null};
+const pouca=()=>(navigator.deviceMemory||8)<4,teto=d=>d==='GPU'?(iOS()||pouca()?1:2):Math.min(HC()>=8?4:HC()>=6?3:HC()>=4?2:1,pouca()?2:4);
+const quantos=d=>{const g=guardado();return g&&g.d===d?g.k||1:d==='CPU'?Math.min(2,teto(d)):1};
+function guarda(d,m){const g=J('ar_dev',null),n=g&&g.v===ARVO?g:{v:ARVO};n[tipo()]={a:2,d,ms:Math.round(m),k:A&&A.d===d?A.ws.length:1};S('ar_dev',n)}
+const meta=(d,k)=>NP>1?(d==='GPU'?1:Math.min(NP,cabe())):Math.max(1,Math.min(k||1,teto(d)));
 function ajudante(d,p){return new Promise((ok,no)=>{const h={w:new Worker(ARQ+'olho.js?'+ARVO),q:null,ck:0,p,n:null};
     h.w.onerror=e=>{no(new Error('ajudante'));if(e.preventDefault)e.preventDefault();h.morto=true};
     h.w.onmessage=e=>{const m=e.data;
@@ -14855,22 +14857,24 @@ const cria=async(d,k)=>{const p={d,ws:[],np:0,pula:3};try{return await ajusta(p,
 /* liga os ajudantes. A primeira vez baixa uns 8 MB; depois fica guardado no aparelho */
 function carrega(prog){bx=prog||bx;const n=NP,q=(guardado()||{}).d;if(PR&&PR.n===n)return PR;
   const r=PR=FILA.catch(()=>{}).then(async()=>{if(NP!==n&&PR!==r)return'';ms=[];const pd=q||(iOS()?'CPU':'GPU');if(prova){mata(prova);prova=null}
-      if(A&&A.d===pd&&!A.ruim){await ajusta(A,quantos());A.pula=3;return A.d}
-      const v=A;let a;try{a=await cria(pd,quantos())}catch(e){if(e instanceof TypeError)throw e;a=await cria(outro(pd))}mata(v);A=a;if(!PR){mata(a);A=null}return a.d});
+      if(A&&A.d===pd&&!A.ruim){await ajusta(A,quantos(A.d));A.pula=3;return A.d}
+      const v=A;let a;try{a=await cria(pd,quantos(pd))}catch(e){if(e instanceof TypeError)throw e;a=await cria(outro(pd),quantos(outro(pd)))}mata(v);A=a;if(!PR){mata(a);A=null}return a.d});
   r.n=n;FILA=r;r.catch(()=>{if(PR===r)PR=null});return r}
 const meio_=()=>{const a=ms.slice().sort((x,y)=>x-y);return a[a.length>>1]||0};
 /* o outro jeito é aberto à parte, enquanto o de agora continua trabalhando: a imagem não para */
-function experimenta(k){if(prova||!A)return;const v=A,ruim=v.ruim,n=NP;prova={ws:[]};if(k){const p=prova;ajusta2(v,k).catch(()=>{}).then(()=>{if(prova===p)prova=null});return}
+function experimenta(k){if(prova||!A)return;const v=A,ruim=v.ruim,n=NP;prova={ws:[]};if(k){const p=prova;ajusta2(v,k).catch(()=>{v.cheio=true}).then(()=>{if(prova===p)prova=null});return}
   if(med[tipo()+outro(v.d)]!==undefined&&!ruim){prova=null;return}const p=prova;
-  if(ruim&&++ruins>2){prova=null;return}cria(outro(v.d),HC()>=4?2:1).then(a=>{if(prova!==p||A!==v||NP!==n){mata(a);return}a.antes=v;A=a;ms=[];prova=null}).catch(()=>{med[tipo()+outro(v.d)]=1e6;if(prova===p)prova=null})}
+  if(ruim&&++ruins>2){prova=null;return}cria(outro(v.d),quantos(outro(v.d))).then(a=>{if(prova!==p||A!==v||NP!==n){mata(a);return}a.antes=v;A=a;ms=[];prova=null}).catch(()=>{med[tipo()+outro(v.d)]=1e6;if(prova===p)prova=null})}
 /* mais um ajudante para revezar, sem parar o primeiro */
-async function ajusta2(p,k){while(p.ws.length<k){const h=await ajudante(p.d,p);if(p.fim||NP!==1){h.w.terminate();return}p.ws.push(h);ms=[];p.pula=3}}
+async function ajusta2(p,k){const m=meio_(),h=await ajudante(p.d,p);if(p.fim||NP!==1||p!==A||p.ws.length>=k){h.w.terminate();return}p.ws.push(h);p.cres=m;ms=[];p.pula=k+2}
 function escolhe(){const p=A;if(!p)return;const m=meio_(),t=tipo();/* a prova está bem pior: nem termina */const cedo=p.antes&&!p.antes.ruim&&ms.length>2&&m>1.5*(med[t+p.antes.d]||1e6);if(!cedo&&ms.length<(p.antes?12:8))return;med[t+p.d]=m;
   if(p.antes){/* terminou a prova: fica o mais rápido */const v=p.antes,mv=med[t+v.d]||1e6;p.antes=null;if(!v.ruim&&mv<m*.9){A=v;ms=[];v.pula=3;mata(p);guarda(v.d,mv)}else{mata(v);guarda(p.d,m)}return}
-  if(trava&&m<70)return;
-  if(p.d==='CPU'&&NP===1&&p.ws.length<2&&m>30&&HC()>=4&&!p.dois){p.dois=true;return experimenta(2)}
+  /* o ajudante a mais ajudou? Se não, sai, e este é o melhor número para o aparelho */
+  if(p.cres){const a=p.cres;p.cres=0;if(NP===1&&p.ws.length>1&&m>a*.93){try{p.ws.pop().w.terminate()}catch(e){}p.cheio=true;ms=[];p.pula=3;med[tipo()+p.d]=a;return}}
+  if(trava&&m<45)return;
+  if(NP===1&&m>31&&!p.cheio&&!prova&&p.ws.length<teto(p.d)&&(p.d==='CPU'||m<75))return experimenta(p.ws.length+1);
   if(prova)return;const g=guardado();
-  if(m>(p.d==='CPU'?55:34)*(NP>1?1.5:1)&&med[t+outro(p.d)]===undefined&&!(g&&g.d===p.d&&g.ms<m*2))experimenta();else if(!g||Math.abs(g.ms-m)>g.ms*.3&&ms.length>30)guarda(p.d,m)}
+  if(m>(NP>1?p.d==='CPU'?82:51:36)&&med[t+outro(p.d)]===undefined&&!(g&&g.d===p.d&&g.ms<m*2))experimenta();else if(!g||g.d!==p.d||g.k!==p.ws.length||Math.abs(g.ms-m)>g.ms*.3&&ms.length>30)guarda(p.d,m)}
 /* chegou uma resposta: em grupo, espera todos os ajudantes do mesmo quadro */
 function volta(h,m){const q=h.q;h.q=null;if(!q||q.id!==m.id||h.p!==A||!on)return tenta();if(m.ms)h.ck=0;
   if(m.P){if(!q.P)q.P=m.P;else for(let a=0;a<m.P.length;a+=132)if(m.P[a+47]||m.P[a+3])q.P.set(m.P.subarray(a,a+132),a)}
@@ -14878,33 +14882,57 @@ function volta(h,m){const q=h.q;h.q=null;if(!q||q.id!==m.id||h.p!==A||!on)return
   const c=cb,ok=q.t>utd;if(ok){utd=q.t;lei.push(ag);if(lei.length>20)lei.shift()}tenta();if(ok&&c)c(q.P||null,q.t,VD&&VD.videoWidth?VD.videoWidth/VD.videoHeight:.75,m.ms);escolhe()}
 /* quantas pessoas acompanhar: uma nos exercícios, até quatro na dança. O acerto é feito em carrega() */
 function pessoas(n){NP=n}
-/* imagem menor chega mais rápido, e o reconhecimento é igual; em trio e quarteto cada pessoa fica pequena, então vai a maior.
-   30 quadros por segundo pedidos com firmeza: no escuro o celular costuma baixar para menos da metade */
-async function camera(video){VD=video;if(ST&&ST.active)return ST;const t=NP>2?{width:{ideal:640},height:{ideal:480}}:{width:{ideal:480},height:{ideal:360}},pede=v=>navigator.mediaDevices.getUserMedia({audio:false,video:v});
-  try{try{ST=await pede(Object.assign({facingMode:'user',frameRate:{ideal:30,min:24}},t))}catch(e){if(e&&e.name!=='OverconstrainedError'&&e.name!=='TypeError')throw e;ST=await pede(Object.assign({facingMode:'user',frameRate:{ideal:30}},t)).catch(x=>{if(x&&x.name!=='OverconstrainedError'&&x.name!=='TypeError')throw x;return pede(true)})}}
+/* ---------- a imagem ----------
+   A tela mostra a câmera em alta; o reconhecimento recebe uma cópia reduzida, que chega rápido e é lida igual.
+   Os tamanhos são 4:3, que é o sensor inteiro: em 16:9 a câmera corta os lados e a pessoa precisa ir mais longe.
+   Cada aparelho começa no maior tamanho que costuma aguentar e desce sozinho se a câmera ou a tela ficarem lentas. */
+const TAM=[[1920,1440],[1440,1080],[1280,960],[960,720],[640,480]],lado=()=>NP>2?800:NP>1?640:480;
+let nivel=2,escuro=false,troca=null,tn=0,lento=0,bom=0,RD=null,dir=true;
+const pode=()=>{const g=J('ar_dev',null);if(g&&g.v===ARVO&&g.r>=0&&g.r<TAM.length&&Date.now()-g.rd<12096e5)return g.r;const m=navigator.deviceMemory||4;return iOS()?0:HC()>=8&&m>=6?1:HC()>=6&&m>=4?2:3};
+const pedido=(n,min)=>({width:{ideal:TAM[n][0]},height:{ideal:TAM[n][1]},frameRate:min?{ideal:30,min:24}:{ideal:30}});
+const lembra=()=>{const g=J('ar_dev',null),n=g&&g.v===ARVO?g:{v:ARVO};if(n.r!==nivel||!(Date.now()-n.rd<6048e5)){n.r=nivel;n.rd=Date.now();S('ar_dev',n)}};
+async function muda(n){const t=ST&&ST.getVideoTracks()[0];if(!t||!t.applyConstraints||n<0||n>=TAM.length)return false;try{await t.applyConstraints(pedido(n));nivel=n;cam=[];tn=performance.now();return true}catch(e){return false}}
+/* 30 quadros por segundo pedidos com firmeza: no escuro o celular costuma baixar para menos da metade */
+async function camera(video){VD=video;if(ST&&ST.active)return ST;nivel=pode();escuro=false;troca=null;lento=bom=0;const pede=v=>navigator.mediaDevices.getUserMedia({audio:false,video:v}),passa=e=>{if(e&&e.name!=='OverconstrainedError'&&e.name!=='TypeError')throw e};
+  try{const u={facingMode:'user'};try{ST=await pede(Object.assign({},u,pedido(nivel,1)))}catch(e){passa(e);try{ST=await pede(Object.assign({},u,pedido(nivel)))}catch(x){passa(x);ST=await pede(true)}}}
   catch(e){const n=e&&e.name;throw Object.assign(new Error(n||'camera'),{cam:n==='NotAllowedError'||n==='SecurityError'?'negada':n==='NotFoundError'?'sem':n==='NotReadableError'||n==='AbortError'?'ocupada':'falhou'})}
-  VD=video;cam=[];video.srcObject=ST;video.muted=true;video.playsInline=true;await video.play().catch(()=>{});return ST}
+  VD=video;cam=[];tn=performance.now();video.srcObject=ST;video.muted=true;video.playsInline=true;await video.play().catch(()=>{});
+  /* veio cortada em 16:9 e tem mais gente: melhor a imagem menor, que mostra os lados */
+  if(NP>1&&video.videoWidth&&Math.max(video.videoWidth,video.videoHeight)/Math.min(video.videoWidth,video.videoHeight)>1.5&&nivel<4){const n=nivel;if(await muda(4))nivel=4;else nivel=n}
+  return ST}
+/* a câmera ficou lenta por alguns segundos seguidos? Tenta um tamanho bem menor. Se não ajudou, o motivo é pouca luz: volta para a imagem boa.
+   Se ajudou, ainda tenta um intermediário, para ficar com a melhor imagem que não trava */
+function mede(){if(troca==='espera'||trava||!ST)return;const ag=performance.now();if(ag-tn<(troca?2600:1300)||cam.length<20)return;tn=ag;const c=porS(cam),vai=(n,d)=>{troca='espera';muda(n).then(ok=>{troca=ok?d:null;if(!ok)escuro=true})};
+  if(troca){const a=troca;troca=null;lento=0;if(a.sobe){if(c<24)vai(a.n,null);else lembra();return}
+    if(c<a.c+3){escuro=true;vai(a.n,null)}else if(nivel-a.n>1)vai(nivel-1,{sobe:true,n:nivel});else lembra();return}
+  if(c<25){if(++lento>2&&!escuro&&nivel<TAM.length-1)vai(Math.max(3,nivel+1),{c,n:nivel})}else{lento=0;if(c>=24&&++bom>2)lembra()}}
+/* a tela não está dando conta: desce um tamanho e guarda */
+function alivia(){if(!ST||troca||nivel>=TAM.length-1||performance.now()-tn<2600)return;troca='espera';muda(nivel+1).then(ok=>{troca=null;if(ok)lembra()})}
+/* a cópia reduzida. O desenho é feito pela placa de vídeo; se o navegador não deixar, vai pelo caminho comum */
+function reduz(){const w=VD.videoWidth,h=VD.videoHeight,k=lado()/Math.max(w,h);if(k>=.95||!dir)return createImageBitmap(VD);
+  try{const a=Math.round(w*k),b=Math.round(h*k);if(!RD||RD.c.width!==a||RD.c.height!==b){const c=new OffscreenCanvas(a,b),x=c.getContext('2d',{alpha:false});if(!x||!c.transferToImageBitmap)throw 0;RD={c,x}}
+    RD.x.imageSmoothingEnabled=true;RD.x.imageSmoothingQuality='medium';RD.x.drawImage(VD,0,0,a,b);return Promise.resolve(RD.c.transferToImageBitmap())}catch(e){dir=false;RD=null;return createImageBitmap(VD)}}
 /* chegou imagem nova na câmera */
-function quadro(t){cam.push(performance.now());if(cam.length>24)cam.shift();ft=t;nv=true;vigia();tenta()}
+function quadro(t){cam.push(performance.now());if(cam.length>24)cam.shift();ft=t;nv=true;vigia();mede();tenta()}
 /* uma leitura que não volta: larga a prova e fica com o jeito anterior, ou abre o outro jeito */
 function vigia(){const p=A;if(!p)return;const ag=performance.now(),q=p.ws.map(h=>h.q).filter(Boolean).sort((a,b)=>a.em-b.em)[0];if(!q)return;const d=ag-q.em;
   if(p.antes&&!p.antes.ruim){if(d>2200){med[tipo()+p.d]=1e5;const v=p.antes;p.antes=null;A=v;ms=[];v.pula=3;v.ws.forEach(h=>{h.q=null});mata(p);guarda(v.d,med[tipo()+v.d]||99)}}
   else if(d>(ms.length?3000:6500)&&!prova&&!p.ruim){p.ruim=true;experimenta()}else if(d>15000)p.ws.forEach(h=>{h.q=null})}
 /* manda a imagem mais nova assim que houver ajudante livre, sem esperar a próxima. As do meio são puladas */
 function tenta(){if(!nv||!on||!VD||VD.readyState<2||!VD.videoWidth||!A||A.np!==NP)return;const p=A,ag=performance.now(),solto=h=>!h.q,L=NP>1?p.ws:p.ws.filter(solto).slice(0,1);if(!L.length||!L.every(solto))return;
-  /* dois se revezando: o segundo entra no meio do trabalho do primeiro, para as respostas saírem espaçadas */
-  if(NP===1&&p.ws.length>1){const o=p.ws.find(h=>h.q&&h!==L[0]);if(o&&ms.length&&ag-o.q.em<meio_()*.7)return}
+  /* revezando: cada um entra um pouco depois do outro, para as respostas saírem espaçadas */
+  if(NP===1&&p.ws.length>1){const o=Math.max(0,...p.ws.map(h=>h.q?h.q.em:0));if(o&&ms.length&&ag-o<Math.min(60,meio_())*.7)return}
   nv=false;const q={id:++id,t:ft,em:ag,falta:L.length,P:null};L.forEach(h=>{h.q=q});
-  Promise.all(L.map(()=>createImageBitmap(VD))).then(B=>{if(!on||p!==A||p.fim){B.forEach(b=>b.close());L.forEach(h=>{if(h.q===q)h.q=null});return}L.forEach((h,i)=>h.w.postMessage({k:'q',id:q.id,t:q.t,b:B[i]},[B[i]]))}).catch(()=>{L.forEach(h=>{if(h.q===q)h.q=null})})}
+  Promise.all(L.map(reduz)).then(B=>{if(!on||p!==A||p.fim){B.forEach(b=>b.close());L.forEach(h=>{if(h.q===q)h.q=null});return}L.forEach((h,i)=>h.w.postMessage({k:'q',id:q.id,t:q.t,b:B[i]},[B[i]]))}).catch(()=>{L.forEach(h=>{if(h.q===q)h.q=null})})}
 function laco(){cancela();if(!on||!VD)return;
   if(VD.requestVideoFrameCallback){const f=(a,m)=>{if(!on)return;rv=VD.requestVideoFrameCallback(f);const c=m&&m.captureTime,t=c&&c<=a+5&&a-c<400?c:a-45;quadro(t)};rv=VD.requestVideoFrameCallback(f)}
   else{let ut=-1;const f=()=>{if(!on)return;rv=requestAnimationFrame(f);if(VD.currentTime!==ut){ut=VD.currentTime;quadro(performance.now()-45)}};rv=requestAnimationFrame(f)}}
 function cancela(){try{if(VD&&VD.cancelVideoFrameCallback&&rv)VD.cancelVideoFrameCallback(rv);else if(rv)cancelAnimationFrame(rv)}catch(e){}rv=0}
 const liga=f=>{cb=f;if(!on){on=true;utd=-1;cam=[];lei=[];nv=false;laco()}},pausa=()=>{on=false;cancela();trava=false};
 const porS=a=>a.length<6?0:(a.length-1)*1000/Math.max(1,a[a.length-1]-a[0]);
-function desliga(){pausa();cb=null;if(ST){ST.getTracks().forEach(t=>t.stop());ST=null}if(VD){try{VD.srcObject=null}catch(e){}VD=null}}
+function desliga(){pausa();cb=null;troca=null;RD=null;if(ST){ST.getTracks().forEach(t=>t.stop());ST=null}if(VD){try{VD.srcObject=null}catch(e){}VD=null}}
 function fecha(){desliga();mata(A);if(A&&A.antes)mata(A.antes);A=null;prova=null;PR=null}
-return{falta,carrega,camera,pessoas,liga,pausa,desliga,fecha,iOS,jogando(v){trava=v},get disp(){return A?A.d:''},get n(){return A?A.ws.length:0},get ms(){return ms},get cada(){return meio_()},get cam(){return porS(cam)},get lei(){return porS(lei)}}})();
+return{falta,carrega,camera,pessoas,liga,pausa,desliga,fecha,iOS,jogando(v){trava=v},alivia,get nivel(){return nivel},get disp(){return A?A.d:''},get n(){return A?A.ws.length:0},get ms(){return ms},get cada(){return meio_()},get cam(){return porS(cam)},get lei(){return porS(lei)}}})();
 
 /* =====================================================================
    Arena: o palco, em tela cheia. Preparar, posicionar, jogar e ver o resultado.
@@ -14947,7 +14975,7 @@ function monta(){if(D)return;D=document.createElement('dialog');D.id='arp';D.set
 let DPM=2,LE=0,LN=0,TOQ=[],DIAG=false,LUZ=false;
 /* quanto o desenho da pessoa anda em direção ao último ponto lido: com leitura lenta, desliza até o próximo em vez de pular */
 const suave=dt=>1-Math.exp(-dt/Math.max(.042,.55/Math.max(3,OLHO.lei||30)));
-function folego(){LE+=(DT-LE)*.06;if(E!=='joga'||DP<=1){LN=0;return}if(++LN>40&&LE>(OLHO.cada>42?.043:.029)){DPM=Math.max(1,DP-.5);LN=0;LE=.016;mede()}}
+function folego(){LE+=(DT-LE)*.06;if(E!=='joga'||DP<=1){LN=0;return}if(++LN>40&&LE>(OLHO.cada>42?.043:.029)){DPM=Math.max(1,DP-.5);LN=0;LE=.016;mede();if(OLHO.alivia&&DP<=1.5)OLHO.alivia()}}
 function mede(){W=D.clientWidth||innerWidth;H=D.clientHeight||innerHeight;DP=Math.min(window.devicePixelRatio||1,2,DPM);while(W*H*DP*DP>1.7e6&&DP>1)DP-=.25;C.width=Math.round(W*DP);C.height=Math.round(H*DP);X.setTransform(DP,0,0,DP,0,0);G=null;poeVideo()}
 /* no posicionamento a câmera aparece inteira; no jogo ela vira um fundo bem apagado */
 function areaV(){const cab=Math.max(H*.075,56),w=Math.min(W,(H*.66)/(1/Ka)),h=w/Ka;return{x:(W-w)/2,y:cab,w,h}}
