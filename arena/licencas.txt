@@ -14,7 +14,11 @@ Arena do Tripé: programas de terceiros usados nesta pasta
    Ó Abre Alas, de Chiquinha Gonzaga (1899); Tico-Tico no Fubá, de Zequinha de Abreu (1917);
    Can-Can, de Orfeu no Inferno, de Jacques Offenbach (1858); La Cucaracha, tradicional do México;
    Marcha Turca, de Wolfgang Amadeus Mozart (1783); When the Saints Go Marching In, tradicional dos
-   Estados Unidos; Korobeiniki, tradicional da Rússia; Ode à Alegria, de Ludwig van Beethoven (1824).
+   Estados Unidos; Korobeiniki, tradicional da Rússia; Ode à Alegria, de Ludwig van Beethoven (1824);
+   Corta-Jaca, de Chiquinha Gonzaga (1895); Jingle Bells, de James Pierpont (1857); abertura de Carmen,
+   de Georges Bizet (1875); Dança Húngara nº 5, de Johannes Brahms (1869), sobre um tema de Béla Kéler;
+   abertura de Guilherme Tell, de Gioachino Rossini (1829); Na Gruta do Rei da Montanha, de Edvard Grieg
+   (1875); O Lago dos Cisnes (1877) e a Dança dos Mirlitons, de O Quebra-Nozes (1892), de Piotr Tchaikovsky.
    Nenhuma gravação de outra pessoa foi usada.
 
 4. Os instrumentos dessas músicas foram tocados por computador com os timbres MuseScore General
