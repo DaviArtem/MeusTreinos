@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20270101055050">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hNJVo/C5MVcUpq1PN/Y+EaswrzcKzJM+hDHmLtFZlRc=' 'sha256-lXl6LnNDLYMvaCTS0wcccsZPU3a5UBdRRkft/8AuIjw=' 'sha256-Qg8nBbNdj98Ma7IMsBpBt+K0BJaZUsOutw5gpi7ri/g=' 'sha256-nO3pRPA8xttt5eRVKm1IOFSPuqDveKeGsfPaZYPXl7w='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src 'self' blob: data:; connect-src 'self' blob: data: https://ldgljhfjhnvnutupmodm.supabase.co https://api.pwnedpasswords.com https://raw.githubusercontent.com https://world.openfoodfacts.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="build" content="20270101071410">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hNJVo/C5MVcUpq1PN/Y+EaswrzcKzJM+hDHmLtFZlRc=' 'sha256-lXl6LnNDLYMvaCTS0wcccsZPU3a5UBdRRkft/8AuIjw=' 'sha256-Qg8nBbNdj98Ma7IMsBpBt+K0BJaZUsOutw5gpi7ri/g=' 'sha256-ryLQqZ431jf9oqhKvd+/7DmWSWQ0vWIBvOVtLDvo3q0='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://tile.openstreetmap.org; media-src 'self' blob: data:; connect-src 'self' blob: data: https://ldgljhfjhnvnutupmodm.supabase.co https://api.pwnedpasswords.com https://raw.githubusercontent.com https://world.openfoodfacts.org; frame-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f1f4f8" id="thm">
 <script>
@@ -2669,6 +2669,8 @@ body[data-t=_p] #toast,body[data-t=_p] #toast.ud{bottom:calc(var(--navh) + 14px)
 .wdc p{flex:1}.wda{margin-top:10px;align-self:stretch}.wda .ik{width:20px;height:20px}
 .apkn{display:grid;gap:8px;margin:0 0 12px;text-align:left}.apkn>span{display:flex;gap:9px;align-items:flex-start}.apkn .ik{flex:none;width:19px;height:19px;color:var(--acct)}
 
+#lbx2{margin-top:18px}#dlg .lbx .lbn{margin:12px 0 0;font-size:calc(14px*var(--fz));color:color-mix(in srgb,var(--mut) 55%,var(--ink))}
+
 /* =====================================================================
    Peso de hoje, histórico do exercício e a janela que sobe de baixo
    ===================================================================== */
@@ -3720,7 +3722,8 @@ body.semrir #main .set{grid-template-columns:34px 1fr 14px 1fr}body.semrir #main
     <div id="ajbl" hidden><div class="ls" style="margin-top:14px"><label class="li" for="nbc"><svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span class="lt"><b>Avisar com a tela bloqueada</b><small>Também avisa quando você está em outro app.</small></span><input type="checkbox" role="switch" class="sw0" id="nbc"></label></div><div class="apkneg" hidden><p>Os avisos do app estão desligados neste celular.</p><button type="button" class="apkcf">Abrir as configurações</button></div><div class="apkhrx" id="apkex" hidden><p>Para o aviso tocar na hora certa, ligue Alarmes e lembretes para o Tripé nas configurações do Android.</p><button type="button" class="apkhr">Liberar</button></div></div></div>
   <div data-aj="lemb" hidden><p class="hint ajp">O celular avisa nos dias e no horário que você escolher. Se você já treinou no dia, ele não avisa.</p>
     <div class="ls"><label class="li" for="lbc"><svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.6 2H4.4zM10 20.5a2 2 0 0 0 4 0"/></svg><span class="lt"><b>Lembrar de treinar</b></span><input type="checkbox" role="switch" class="sw0" id="lbc"></label></div><div class="apkneg" hidden><p>Os avisos do app estão desligados neste celular.</p><button type="button" class="apkcf">Abrir as configurações</button></div>
-    <div id="lbx" class="lbx" hidden><div class="ajc"><h3 id="lbdt">Dias</h3><div class="chps" id="lbd" role="group" aria-labelledby="lbdt"></div><p id="lbr" role="alert"></p></div>
+    <div id="lbx" class="lbx" hidden><div class="ajc"><h3 id="lbdt">Dias</h3><div class="chps" id="lbd" role="group" aria-labelledby="lbdt"></div><div id="lbx2" hidden><h3 id="lbdt2">Semana que vem</h3><div class="chps" id="lbd2" role="group" aria-labelledby="lbdt2"></div><p class="lbn">Depois, as duas se alternam. A semana começa na segunda.</p></div><p id="lbr" role="alert"></p></div>
+    <div class="ls" style="margin-top:12px"><label class="li" for="lbal"><svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span class="lt"><b>Alternar as semanas</b><small>Dias diferentes em uma semana e na outra</small></span><input type="checkbox" role="switch" class="sw0" id="lbal"></label></div>
     <div class="ajc"><h3><label for="lbh">Horário</label></h3><input type="time" id="lbh"></div><button type="button" class="lbt" id="lbt">Mandar um exemplo agora</button></div></div>
   <div data-aj="wid" hidden><p class="hint ajp">Toque em Adicionar e confirme. Depois, segure o widget na tela inicial para mudar o tamanho: ele se ajusta.</p><div id="wdg"></div></div>
   <div data-aj="ind" hidden><p class="hint ajp">No supino, o peito faz a força principal e o tríceps ajuda. Aqui você escolhe quanto essa ajuda conta nas séries de cada músculo, no Painel e em Divisões.</p><div data-op="bis" role="radiogroup" aria-label="Contagem das séries"></div><select id="bis" hidden aria-hidden="true" tabindex="-1"><option value="d"></option><option value="p"></option><option value="a"></option></select>
@@ -10455,7 +10458,7 @@ function cartaoF(){const n=salva();if(n)return `<section class="lvc lvn"><span c
 /* ---------- lembrete: só existe no app Android ---------- */
 const temL=()=>{try{return !!(window.APKA&&APKA.pode())}catch(e){return false}};
 function cartaoL(){if(!temL()||T==='_p'||J('lbno',0)||temRasc(T))return'';const l=APKA.lemb(),s=est();if(l.on||!s||!s.days)return'';l.on=1;
-  return `<section class="lvc lvn"><span class="lvi">${ik('bell')}</span><div class="lvct"><b>Quer um lembrete de treino?</b><small>O celular avisa ${esc(APKA.lembTx(l).replace(/, (\d\d:\d\d)$/,' às $1').replace(/^T/,'t'))}. Dá para mudar os dias e a hora. Se você já treinou no dia, ele não avisa.</small></div><div class="lvb"><button type="button" data-vt="liga">Ligar o lembrete</button><button type="button" class="sec" data-vt="lbno">Agora não</button></div></section>`}
+  return `<section class="lvc lvn"><span class="lvi">${ik('bell')}</span><div class="lvct"><b>Quer um lembrete de treino?</b><small>O celular avisa ${esc(APKA.lembTx(l).replace(/, (\d\d:\d\d)$/,' às $1').replace(/^[TE]/,function(x){return x.toLowerCase()}))}. Dá para mudar os dias e a hora. Se você já treinou no dia, ele não avisa.</small></div><div class="lvb"><button type="button" data-vt="liga">Ligar o lembrete</button><button type="button" class="sec" data-vt="lbno">Agora não</button></div></section>`}
 const linhaL=()=>temL()?`<button type="button" class="li" data-vt="lemb">${ik('bell')}<span class="lt"><b>Lembrete de treino</b><small>${esc(APKA.lembTx(APKA.lemb()))}</small></span>${ik('r')}</button>`:'';
 
 /* um cartão por vez, do mais importante para o menos */
@@ -12111,7 +12114,7 @@ instalar:{t:'app',q:'Como coloco o app na tela inicial do celular?',r:'No Androi
  x:'<ul><li><b>Android:</b> em Ajustes, toque em Baixar o app Android. Quando terminar, abra o arquivo e confirme a instalação.</li><li><b>iPhone:</b> no Safari, toque em Compartilhar e depois em Adicionar à Tela de Início.</li></ul><p>No Android, só o app baixado tem tudo: cardio e aviso de descanso com a tela bloqueada, lembrete de treino e widgets.</p><p>No iPhone, treinos, dieta, evolução e amigos funcionam normalmente. No cardio com GPS e no descanso, deixe o app aberto e a tela ligada.</p>',
  s:'baixar instalar icone atalho android iphone play store apk',j:['offline','salvos','letras']},
 appandroid:{t:'app',q:'O que o app para Android tem a mais?',r:'Widgets, lembrete de treino, aviso com a tela bloqueada e GPS que não para.',h:()=>ios(),
- x:'<ul><li><b>Widgets:</b> próximo treino, sua semana, constância e cardio na tela inicial.</li><li><b>Lembrete:</b> o celular avisa nos dias e no horário que você escolher.</li><li><b>Descanso:</b> o aviso toca com a tela bloqueada ou em outro app.</li><li><b>Cardio:</b> o GPS continua gravando com o celular no bolso.</li></ul><p>O resto é igual. Entre com a mesma conta, e seus treinos aparecem lá.</p>',
+ x:'<ul><li><b>Widgets:</b> próximo treino, sua semana, constância e cardio na tela inicial.</li><li><b>Lembrete:</b> o celular avisa nos dias e no horário que você escolher. Dá para alternar: seg, qua e sex em uma semana, ter, qui e sáb na outra.</li><li><b>Descanso:</b> o aviso toca com a tela bloqueada ou em outro app.</li><li><b>Cardio:</b> o GPS continua gravando com o celular no bolso.</li></ul><p>O resto é igual. Entre com a mesma conta, e seus treinos aparecem lá.</p>',
  a:()=>andr()&&APD?[['apk','Baixar o app Android']]:nat()?[['lembrete','Escolher os dias do lembrete']]:[],s:'apk celular widget lembrete notificacao diferenca site navegador baixar',j:['aviso','salvos','cardioapp']},
 senha:{t:'app',q:'Esqueci minha senha. E agora?',r:'Na tela de entrar, toque em Esqueci a senha. O link chega no seu e-mail.',
  x:'<p>Não chegou em alguns minutos? Olhe na caixa de spam e confira se o e-mail é o mesmo da conta. O link vale por 1 hora.</p>'+(GCID?'<p>Criou a conta com o Google? Ela não tem senha: use o botão <b>Continuar com o Google</b>. Se ele não aparecer no app para Android, atualize o app ou toque em <b>Esqueci a senha</b> e crie uma.</p>':''),
@@ -12456,10 +12459,19 @@ function diasSug(){var n=[0,0,0,0,0,0,0,0],h=hoje(),m=+((P&&P.pf)||{}).dias||3;
   var L=[1,2,3,4,5,6,7].filter(function(i){return n[i]>1}).sort(function(a,b){return n[b]-n[a]||a-b}).slice(0,m);
   return (L.length?L:[1,3,5]).sort()}
 function lemb(){var l=J('lemb',null);if(!l||typeof l!=='object')l={on:0};
-  if(!Array.isArray(l.d))l.d=diasSug();if(!/^\d\d:\d\d$/.test(l.h||''))l.h='18:00';return l}
-function lembTx(l){if(!l.on)return 'Desligado';var a=l.d.map(function(i){return DIA[i]});
-  return (a.length===7?'Todo dia':a.length>1?a.slice(0,-1).join(', ')+' e '+a[a.length-1]:a[0]||'')+', '+l.h}
-function lembSync(){var l=lemb(),h=l.h.split(':');call('lembrete',{ligado:!!(l.on&&l.d.length),dias:l.d,hora:+h[0],min:+h[1]}).catch(nada)}
+  if(!Array.isArray(l.d))l.d=diasSug();if(!/^\d\d:\d\d$/.test(l.h||''))l.h='18:00';
+  if(l.alt&&(!Array.isArray(l.d2)||!/^\d{4}-\d\d-\d\d$/.test(l.a||'')))l.alt=0;return l}
+/* semanas alternadas: l.d vale na semana de l.a (uma segunda-feira) e de duas em duas; l.d2, nas outras */
+function lembDias(l,d){if(!l.alt)return l.d;var n=Math.round((pd(wkKey(d))-pd(l.a))/6048e5);return n%2?l.d2:l.d}
+function soma(d,n){var x=pd(d);x.setDate(x.getDate()+n);return iso(x)}
+function nomes(L){var a=L.map(function(i){return DIA[i]});return a.length===7?'todo dia':a.length>1?a.slice(0,-1).join(', ')+' e '+a[a.length-1]:a[0]||''}
+function lembTx(l){if(!l.on)return 'Desligado';var t=nomes(lembDias(l,hoje()));
+  if(l.alt)return 'Esta semana '+(t||'sem aviso')+', '+l.h;
+  return t.replace(/^todo/,'Todo')+', '+l.h}
+/* o celular guarda uma lista só de dias. Com semanas alternadas, vão os dias certos dos próximos 7 dias, e a lista é refeita sempre que o app abre */
+function lembProx(l){if(!l.alt)return l.d;var h=hoje(),n=new Date(),p=l.h.split(':'),ja=n.getHours()*60+n.getMinutes()>=+p[0]*60+ +p[1],L=[];
+  for(var i=ja?1:0;i<(ja?8:7);i++){var d=soma(h,i),q=(pd(d).getDay()+6)%7+1;if(lembDias(l,d).indexOf(q)>=0)L.push(q)}return L.sort()}
+function lembSync(){var l=lemb(),h=l.h.split(':'),d=l.on?lembProx(l):l.d;call('lembrete',{ligado:!!(l.on&&d.length),dias:d,hora:+h[0],min:+h[1]}).catch(nada)}
 
 /* ---- dados dos widgets ---- */
 var DK='',DV_=null;
@@ -12559,8 +12571,13 @@ function ui(pg){
   if(pg==='wid'&&tem)widUI()}
 function lembUI(l){
   document.getElementById('lbc').checked=!!l.on;document.getElementById('lbx').hidden=!l.on;document.getElementById('lbh').value=l.h;
-  document.getElementById('lbd').innerHTML=[1,2,3,4,5,6,7].map(function(i){return '<button type="button" class="chp" data-ld="'+i+'" aria-pressed="'+(l.d.indexOf(i)>=0)+'">'+DIA[i][0].toUpperCase()+DIA[i].slice(1)+'</button>'}).join('');
-  set('lbr',l.d.length?'':'Escolha pelo menos um dia.')}
+  var h=hoje(),g=function(w){var D=lembDias(l,soma(h,w*7));return [1,2,3,4,5,6,7].map(function(i){return '<button type="button" class="chp" data-ld="'+i+'" data-lw="'+w+'" aria-pressed="'+(D.indexOf(i)>=0)+'">'+DIA[i][0].toUpperCase()+DIA[i].slice(1)+'</button>'}).join('')};
+  document.getElementById('lbd').innerHTML=g(0);document.getElementById('lbd2').innerHTML=l.alt?g(1):'';
+  document.getElementById('lbx2').hidden=!l.alt;document.getElementById('lbal').checked=!!l.alt;set('lbdt',l.alt?'Esta semana':'Dias');
+  set('lbr',l.d.length||l.alt&&l.d2.length?'':'Escolha pelo menos um dia.')}
+/* liga ou desliga a alternância sem mudar os dias desta semana. A outra começa com os dias seguintes: seg, qua e sex viram ter, qui e sáb */
+function lembAlt(v){lembMuda(function(l){var d=lembDias(l,hoje()).slice();if(v){l.d2=Array.isArray(l.d3)?l.d3:d.map(function(i){return i%7+1}).sort();l.a=wkKey(hoje());l.alt=1}
+  else{l.d3=lembDias(l,soma(hoje(),7)).slice();l.alt=0;if(!d.length)d=l.d3.slice()}l.d=d})}
 function lembMuda(f){var l=lemb();f(l);S('lemb',l);lembSync();ui('lemb')}
 function widUI(){
   var g=document.getElementById('wdg'),esc_=document.documentElement.getAttribute('data-mode')==='dark';
@@ -12570,7 +12587,7 @@ function widUI(){
   WD.forEach(function(w){call('previa',{tipo:w[0],w:w[3],h:w[4],escuro:esc_}).then(function(r){var i=g.querySelector('[data-wp="'+w[0]+'"]');if(i&&r&&/^data:image\/png;base64,/.test(r.img||''))i.src=r.img}).catch(nada)})}
 document.addEventListener('click',function(e){
   var t=e.target,b;if(!t.closest)return;
-  if(b=t.closest('[data-ld]')){var d=+b.dataset.ld;lembMuda(function(l){var i=l.d.indexOf(d);if(i>=0)l.d.splice(i,1);else l.d.push(d);l.d.sort()});var n=document.querySelector('[data-ld="'+d+'"]');if(n)n.focus({preventScroll:true});return}
+  if(b=t.closest('[data-ld]')){var d=+b.dataset.ld,lw=+b.dataset.lw;lembMuda(function(l){var D=lembDias(l,soma(hoje(),lw*7)),i=D.indexOf(d);if(i>=0)D.splice(i,1);else D.push(d);D.sort()});var n=document.querySelector('[data-ld="'+d+'"][data-lw="'+lw+'"]');if(n)n.focus({preventScroll:true});return}
   if(t.closest('#lbt')){permissao().then(function(){if(INF&&INF.avisos===false){ui('lemb');return}return call('exemplo').then(function(){toast('Enviado. Puxe a barra de cima do celular para ver.',null,4000)})}).catch(nada);return}
   if(t.closest('.apkhr')){call('ajustesExato').catch(nada);return}
   if(t.closest('.apkcf')){call('ajustesAvisos').catch(nada);return}
@@ -12580,7 +12597,8 @@ function comoW(){toast('Segure um espaço vazio da tela inicial, toque em Widget
 document.addEventListener('change',function(e){
   var t=e.target;
   if(t.id==='nbc'){S('rt_nb',t.checked);descanso();if(t.checked)permissao().then(function(){ui('aviso')}).then(pedeHora);return}
-  if(t.id==='lbc'){lembMuda(function(l){l.on=t.checked?1:0;if(!l.d.length)l.d=diasSug()});if(t.checked)permissao().then(function(){ui('lemb')});return}
+  if(t.id==='lbc'){lembMuda(function(l){l.on=t.checked?1:0;if(!l.d.length&&!(l.alt&&l.d2.length))l.d=diasSug()});if(t.checked)permissao().then(function(){ui('lemb')});return}
+  if(t.id==='lbal'){lembAlt(t.checked);return}
   if(t.id==='lbh'){if(/^\d\d:\d\d$/.test(t.value))lembMuda(function(l){l.h=t.value});else t.value=lemb().h}});
 
 /* ---- começo ---- */
@@ -12591,7 +12609,7 @@ if(nat()){
     busca().then(function(){setTimeout(oferece,3500)})});
   var count0=count;count=function(){var v=count0.apply(this,arguments);depois();return v};
   var render0=render;render=function(){var v=render0.apply(this,arguments);depois();return v};
-  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')envia();else info().then(function(){ui();setTimeout(oferece,1200)})});
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')envia();else info().then(function(){ui('lemb');if(on()&&lemb().alt)lembSync();setTimeout(oferece,1200)})});
   addEventListener('pagehide',envia)}
 return{pode:function(){return !!on()},liga:function(){lembMuda(function(l){l.on=1;if(!l.d.length)l.d=diasSug()});permissao().then(function(){ui('lemb')}).catch(nada)},ui:ui,dados:dados,envia:envia,busca:busca,oferece:oferece,vai:vai,descanso:descanso,lemb:lemb,lembTx:lembTx,st:function(){return{inf:INF,novo:NEW,rs:RS}}}})();
 
